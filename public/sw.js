@@ -1,4 +1,4 @@
-// Menuly Service Worker for Offline Menu Browsing, Data Saving & Instant PWA Updates
+// Scanora Service Worker for Offline Menu Browsing, Data Saving & Instant PWA Updates
 const CACHE_NAME = "menuly-cache-v2";
 const STATIC_ASSETS = [
   "/",

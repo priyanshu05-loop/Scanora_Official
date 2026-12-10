@@ -16,7 +16,7 @@ export function NavCanvas({ className }: { className?: string }) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let width = 0;
     let height = 0;
-    const rgb: RGB = [46, 125, 82]; // Menuly warm emerald/forest green
+    const rgb: RGB = [46, 125, 82]; // Scanora warm emerald/forest green
     let frame = 0;
 
     const resize = () => {

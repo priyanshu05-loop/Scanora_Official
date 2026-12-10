@@ -28,9 +28,9 @@ export const Route = createFileRoute("/_authenticated/support")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Support & Help Desk — Menuly" },
+      { title: "Support & Help Desk — Scanora" },
       { name: "description", content: "Submit an inquiry or report an issue with your digital QR menu." },
-      { property: "og:title", content: "Support & Help Desk — Menuly" },
+      { property: "og:title", content: "Support & Help Desk — Scanora" },
     ],
   }),
   component: Support,
@@ -87,7 +87,7 @@ function Support() {
     {
       label: "Network Sync",
       ok: isOnline,
-      detail: isOnline ? "Online & connected to Menuly Cloud" : "Offline mode detected",
+      detail: isOnline ? "Online & connected to Scanora Cloud" : "Offline mode detected",
     },
   ];
 
@@ -323,7 +323,7 @@ function Support() {
 
             <div className="mt-5 flex flex-col gap-3">
               <Button variant="whatsapp" size="lg" asChild className="gap-2 shadow-soft">
-                <a href={whatsappLink(whatsappNum, "Hi, I need immediate help with my Menuly menu")} target="_blank" rel="noreferrer">
+                <a href={whatsappLink(whatsappNum, "Hi, I need immediate help with my Scanora menu")} target="_blank" rel="noreferrer">
                   <MessageCircle className="size-4" /> Chat on WhatsApp
                 </a>
               </Button>

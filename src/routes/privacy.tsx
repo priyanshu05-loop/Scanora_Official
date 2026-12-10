@@ -49,10 +49,10 @@ function PrivacyPolicyPage() {
       toc={TOC_ITEMS}
     >
       {/* Intro Summary Callout */}
-      <LegalCallout title="Key Privacy Principles at Menuly" variant="info">
+      <LegalCallout title="Key Privacy Principles at Scanora" variant="info">
         <p>
           We do not sell, rent, or trade your personal data or restaurant customer information to advertisers or data brokers.
-          Dining customers scanning Menuly QR codes are <strong>never required to create an account, download an app, or provide personal identity data</strong> merely to view a digital menu.
+          Dining customers scanning Scanora QR codes are <strong>never required to create an account, download an app, or provide personal identity data</strong> merely to view a digital menu.
         </p>
       </LegalCallout>
 
@@ -312,7 +312,7 @@ function PrivacyPolicyPage() {
         <div className="rounded-2xl border border-primary/30 bg-primary/5 p-5 space-y-2 mt-3">
           <p className="text-xs font-bold uppercase tracking-wider text-primary">Designated Grievance & Compliance Officer</p>
           <p className="font-display text-base font-bold text-foreground">Legal & Privacy Redressal Desk</p>
-          <p className="text-xs text-muted-foreground">Entity: Menuly Digital Technologies</p>
+          <p className="text-xs text-muted-foreground">Entity: Scanora Digital Technologies</p>
           <p className="text-xs text-muted-foreground">
             Email:{" "}
             <a href={`mailto:${SUPPORT_EMAIL}`} className="text-primary hover:underline font-bold">

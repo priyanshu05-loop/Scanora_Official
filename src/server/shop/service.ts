@@ -12,7 +12,7 @@ import {
   parseKotak811CreditAlert,
   calculateDynamicPaiseOffset,
   verifyPhonePeWebhookSignature,
-  getMenulyPayConfig,
+  getScanoraPayConfig,
   PHONEPE_SANDBOX_SALT_KEY,
 } from "../payments/menuly-pay";
 
@@ -24,7 +24,7 @@ const SETTING_KEY_PAYMENTS = "shop_payment_sessions";
 
 // Official Kotak Mahindra Bank Merchant Details
 export const KOTAK_UPI_ID = "9179878521@kotakbank";
-export const KOTAK_ACCOUNT_NAME = "Menuly India";
+export const KOTAK_ACCOUNT_NAME = "Scanora India";
 
 // Default initial 4 merchandise products with 0 initial reviews/ratings (populated only via real customer feedback)
 export const INITIAL_SHOP_PRODUCTS: ShopProduct[] = [
@@ -1222,7 +1222,7 @@ export async function handlePhonePeWebhook(params: {
   orderNumber?: string | undefined;
   session?: ShopPaymentSession | undefined;
 }> {
-  const config = getMenulyPayConfig();
+  const config = getScanoraPayConfig();
   const saltKey = config.phonepeSaltKey || PHONEPE_SANDBOX_SALT_KEY;
   const saltIndex = config.phonepeSaltIndex || 1;
 
@@ -1265,7 +1265,7 @@ export async function handlePhonePeWebhook(params: {
   if (!matchedSession) {
     return {
       success: false,
-      message: `Transaction ${txnId} not found in Menuly payment sessions.`,
+      message: `Transaction ${txnId} not found in Scanora payment sessions.`,
     };
   }
 

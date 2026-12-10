@@ -196,7 +196,7 @@ function RefundPolicyPage() {
             </a>
           </Button>
           <Button asChild variant="whatsapp" className="gap-2 font-bold text-xs rounded-xl">
-            <a href={whatsappLink(SUPPORT_WHATSAPP, "Hi Menuly team, I have a billing/refund query.")} target="_blank" rel="noreferrer">
+            <a href={whatsappLink(SUPPORT_WHATSAPP, "Hi Scanora team, I have a billing/refund query.")} target="_blank" rel="noreferrer">
               <MessageCircle className="size-4" /> WhatsApp Billing Desk (+{SUPPORT_WHATSAPP})
             </a>
           </Button>

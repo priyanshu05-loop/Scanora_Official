@@ -45,7 +45,7 @@ export interface CommunityRestaurantDetail extends CommunityRestaurantSummary {
 
 /**
  * 1. LIST COMMUNITY RESTAURANTS
- * Returns active, verified restaurants on Menuly with live menu & visit counts.
+ * Returns active, verified restaurants on Scanora with live menu & visit counts.
  */
 export async function getCommunityRestaurants(params: {
   search?: string;

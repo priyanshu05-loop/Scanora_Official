@@ -119,9 +119,9 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Dashboard & Analytics — Menuly" },
+      { title: "Dashboard & Analytics — Scanora" },
       { name: "description", content: "Track diner visits, QR scans, and manage your restaurant menu." },
-      { property: "og:title", content: "Dashboard & Analytics — Menuly" },
+      { property: "og:title", content: "Dashboard & Analytics — Scanora" },
     ],
   }),
   pendingComponent: DashboardSkeleton,
@@ -201,7 +201,7 @@ function Dashboard() {
 
   if (isError && isDeleted) {
     return (
-      <AppShell title="Account Notice — Menuly Official">
+      <AppShell title="Account Notice — Scanora Official">
         <div className="space-y-6">
           <div className="rounded-3xl border border-destructive/25 bg-card p-8 sm:p-12 text-center space-y-4 shadow-lift">
             <div className="size-16 rounded-2xl bg-destructive/10 text-destructive border border-destructive/20 flex items-center justify-center mx-auto shadow-soft">
@@ -209,14 +209,14 @@ function Dashboard() {
             </div>
             <div className="max-w-lg mx-auto space-y-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-destructive/10 text-destructive">
-                Menuly Official Notice
+                Scanora Official Notice
               </div>
               <h2 className="text-2xl font-bold font-display text-foreground">
                 Your Account Has Been Deleted
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Menuly Official: Your account and restaurant profile have been removed by platform administration.
-                If you believe this was an error, please reach out to Menuly Official Support.
+                Scanora Official: Your account and restaurant profile have been removed by platform administration.
+                If you believe this was an error, please reach out to Scanora Official Support.
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
@@ -245,7 +245,7 @@ function Dashboard() {
 
   if (isError && isBanned) {
     return (
-      <AppShell title="Account Notice — Menuly Official">
+      <AppShell title="Account Notice — Scanora Official">
         <div className="space-y-6">
           <div className="rounded-3xl border border-amber-500/25 bg-card p-8 sm:p-12 text-center space-y-4 shadow-lift">
             <div className="size-16 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 flex items-center justify-center mx-auto shadow-soft">
@@ -259,7 +259,7 @@ function Dashboard() {
                 Account Suspended
               </h2>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Your account has been suspended by Menuly Administration.
+                Your account has been suspended by Scanora Administration.
               </p>
               {anyErr?.banReason && (
                 <div className="rounded-xl border border-amber-500/30 bg-muted/40 p-3 text-xs text-foreground/90 font-mono text-left max-w-md mx-auto">

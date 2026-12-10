@@ -231,7 +231,7 @@ export async function handleGoogleAuth(params: {
       return {
         success: false,
         status: 403,
-        error: "Menuly Official: Your account has been deleted by administration.",
+        error: "Scanora Official: Your account has been deleted by administration.",
       };
     }
 
@@ -242,7 +242,7 @@ export async function handleGoogleAuth(params: {
         status: 403,
         error:
           user.banReason ||
-          "Your account has been suspended by Menuly Administration.",
+          "Your account has been suspended by Scanora Administration.",
       };
     }
 
@@ -332,7 +332,7 @@ export async function handleGoogleAuth(params: {
   return {
     success: true,
     status: 201,
-    message: `Account created successfully with Google! Welcome to Menuly, ${fallbackName}.`,
+    message: `Account created successfully with Google! Welcome to Scanora, ${fallbackName}.`,
     data: {
       user: {
         id: newUser.id,

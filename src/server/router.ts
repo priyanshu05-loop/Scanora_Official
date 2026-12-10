@@ -226,7 +226,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
       const dbStatus = await checkDatabaseConnection();
       return json({
         status: "ok",
-        platform: "Menuly",
+        platform: "Scanora",
         timestamp: new Date().toISOString(),
         database: dbStatus,
         smtp: {
@@ -906,14 +906,14 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
       }
       if (user.deletedAt) {
         return json({
-          error: "Menuly Official: Your account has been deleted by administration.",
+          error: "Scanora Official: Your account has been deleted by administration.",
           code: "ACCOUNT_DELETED",
           isDeleted: true,
         }, 403);
       }
       if (user.isBanned) {
         return json({
-          error: user.banReason || "Your account has been suspended by Menuly Administration.",
+          error: user.banReason || "Your account has been suspended by Scanora Administration.",
           code: "ACCOUNT_BANNED",
           isBanned: true,
           banReason: user.banReason,
@@ -955,14 +955,14 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
       }
       if (user.deletedAt) {
         return json({
-          error: "Menuly Official: Your account has been deleted by administration.",
+          error: "Scanora Official: Your account has been deleted by administration.",
           code: "ACCOUNT_DELETED",
           isDeleted: true,
         }, 403);
       }
       if (user.isBanned) {
         return json({
-          error: user.banReason || "Your account has been suspended by Menuly Administration.",
+          error: user.banReason || "Your account has been suspended by Scanora Administration.",
           code: "ACCOUNT_BANNED",
           isBanned: true,
           banReason: user.banReason,
@@ -1237,7 +1237,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
         return json(res, res.status);
       }
 
-      // 19b. POST /api/restaurant/restore-backup (1-Click Restore from Exported Menuly JSON Backup)
+      // 19b. POST /api/restaurant/restore-backup (1-Click Restore from Exported Scanora JSON Backup)
       if (pathname === "/api/restaurant/restore-backup" && request.method === "POST") {
         const rate = checkRateLimit(`restore_backup:${auth.userId}`, { windowMs: 60 * 1000, max: 10 });
         if (!rate.allowed) {
@@ -1261,7 +1261,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
 
         if (!Array.isArray(rawCategories) || rawCategories.length === 0) {
           return json(
-            { error: "Invalid backup file. Expected Menuly JSON backup containing categories and items." },
+            { error: "Invalid backup file. Expected Scanora JSON backup containing categories and items." },
             400
           );
         }
@@ -1331,7 +1331,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
           id: ticketId,
           userId,
           restaurantId,
-          restaurantName: (body.restaurantName?.trim() || body.restaurant?.trim() || "Menuly Guest / Partner").slice(0, 150),
+          restaurantName: (body.restaurantName?.trim() || body.restaurant?.trim() || "Scanora Guest / Partner").slice(0, 150),
           ownerEmail: (body.ownerEmail?.trim() || body.email?.trim() || "menulyofficial@gmail.com").slice(0, 150),
           ownerPhone: (body.ownerPhone?.trim() || body.phone?.trim() || "").slice(0, 30) || null,
           category: (body.category || "General Support").slice(0, 100),
@@ -1376,7 +1376,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
         name: (body.name?.trim() || "Verified Diner / Partner").slice(0, 100),
         email: (body.email?.trim() || "").slice(0, 150) || null,
         phone: (body.phone?.trim() || "").slice(0, 30) || null,
-        restaurantName: (body.restaurantName?.trim() || body.restaurant?.trim() || "Menuly Hospitality").slice(0, 150),
+        restaurantName: (body.restaurantName?.trim() || body.restaurant?.trim() || "Scanora Hospitality").slice(0, 150),
         rating,
         category: (body.category || "Overall Experience").slice(0, 100),
         message: message || "No written remarks provided.",
@@ -1984,7 +1984,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
         }
 
         const isBanned = body.isBanned !== undefined ? Boolean(body.isBanned) : true;
-        const banReason = body.banReason?.trim() || "Your account has been suspended by Menuly Administration.";
+        const banReason = body.banReason?.trim() || "Your account has been suspended by Scanora Administration.";
 
         await prisma.user.update({
           where: { id: body.userId },

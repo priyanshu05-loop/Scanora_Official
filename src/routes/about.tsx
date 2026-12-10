@@ -36,20 +36,20 @@ import digitalMenuImg from "@/assets/digital-menu.png";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Us — Menuly India | Empowering Indian Restaurants with Digital Menus" },
+      { title: "About Us — Scanora India | Empowering Indian Restaurants with Digital Menus" },
       {
         name: "description",
         content:
-          "Learn how Menuly empowers Indian restaurants, cafes, dhabas, and local food brands to replace printed paper menus with fast, interactive digital QR menus.",
+          "Learn how Scanora empowers Indian restaurants, cafes, dhabas, and local food brands to replace printed paper menus with fast, interactive digital QR menus.",
       },
       {
         name: "keywords",
         content:
-          "about Menuly, restaurant tech India, digital menu company India, contactless menu startup, Menuly India mission",
+          "about Scanora, restaurant tech India, digital menu company India, contactless menu startup, Scanora India mission",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Menuly India" },
-      { property: "og:title", content: "About Menuly India — Digital QR Menus for Food Businesses" },
+      { property: "og:site_name", content: "Scanora India" },
+      { property: "og:title", content: "About Scanora India — Digital QR Menus for Food Businesses" },
       {
         property: "og:description",
         content:
@@ -58,7 +58,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:url", content: "https://www.menulyindia.online/about" },
       { property: "og:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "About Menuly India — Smart Digital QR Menus" },
+      { name: "twitter:title", content: "About Scanora India — Smart Digital QR Menus" },
       {
         name: "twitter:description",
         content: "Helping Indian restaurants, cafes & dhabas thrive with high-speed digital menus.",
@@ -203,7 +203,7 @@ function About() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
           <div className="animate-rise space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary">
-              <Sparkles className="size-3.5" /> About Menuly · India's QR Menu Engine
+              <Sparkles className="size-3.5" /> About Scanora · India's QR Menu Engine
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-foreground leading-[1.1]">
@@ -212,7 +212,7 @@ function About() {
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
               Printed paper menus get old fast. Prices fluctuate, dishes sell out during dinner rush, and specials come and go.
-              We built <strong>Menuly</strong> so that every restaurant, café, dhaba, and street food corner across India can have a
+              We built <strong>Scanora</strong> so that every restaurant, café, dhaba, and street food corner across India can have a
               stunning, interactive digital menu on every customer's phone — updated whenever you want in seconds.
             </p>
 
@@ -295,7 +295,7 @@ function About() {
         </div>
       </section>
 
-      {/* 3. OLD PAPER VS MENULY COMPARISON */}
+      {/* 3. OLD PAPER VS SCANORA COMPARISON */}
       <section className="mx-auto max-w-6xl px-5 py-20">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
           <span className="rounded-full bg-accent/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
@@ -375,7 +375,7 @@ function About() {
             </div>
           </div>
 
-          {/* 2. Menuly Digital Menu Card */}
+          {/* 2. Scanora Digital Menu Card */}
           <div className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-primary/45 bg-gradient-to-b from-primary/[0.04] via-card to-primary/[0.02] p-5 sm:p-7 lg:p-8 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift hover:border-primary/70 motion-reduce:transform-none">
             {/* Small MODERN SOLUTION badge */}
             <div className="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-primary-foreground shadow-xs">
@@ -400,7 +400,7 @@ function About() {
                   <CheckCircle2 className="size-6" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-foreground">Menuly Digital QR Menu</h3>
+                  <h3 className="text-xl font-bold text-foreground">Scanora Digital QR Menu</h3>
                   <p className="text-xs text-muted-foreground mt-0.5">Instant, interactive, and ₹0 reprint forever</p>
                 </div>
               </div>
@@ -445,17 +445,17 @@ function About() {
         </div>
       </section>
 
-      {/* 4. WHO DOES MENULY HELP? (KIN-KIN BUSINESSES KE LIYE HELPFUL HAI) */}
+      {/* 4. WHO DOES SCANORA HELP? (KIN-KIN BUSINESSES KE LIYE HELPFUL HAI) */}
       <section className="mx-auto max-w-6xl px-5 py-16">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
           <span className="rounded-full bg-accent/30 px-3 py-1 text-xs font-bold uppercase tracking-wider text-accent-foreground">
             Tailored For Every Kitchen
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
-            Who Does Menuly Help?
+            Who Does Scanora Help?
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
-            Whether you run a 4-table neighborhood cafe or a 100-table highway dhaba, Menuly is crafted to fit your everyday workflow seamlessly.
+            Whether you run a 4-table neighborhood cafe or a 100-table highway dhaba, Scanora is crafted to fit your everyday workflow seamlessly.
           </p>
         </div>
 
@@ -531,10 +531,10 @@ function About() {
             Grow Your Local Brand
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
-            How Menuly Helps Local Brands Flourish
+            How Scanora Helps Local Brands Flourish
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
-            We don't put giant tech watermarks or hijack your diner relationships. Menuly is built to celebrate your brand.
+            We don't put giant tech watermarks or hijack your diner relationships. Scanora is built to celebrate your brand.
           </p>
         </div>
 
@@ -634,7 +634,7 @@ function About() {
             Our Guiding Philosophy
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
-            The Values Behind Menuly
+            The Values Behind Scanora
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
             We measure our success not by complex software bells and whistles, but by how easily a busy kitchen operates every single day.
@@ -694,10 +694,10 @@ function About() {
             "@graph": [
               {
                 "@type": "AboutPage",
-                name: "About Menuly India",
+                name: "About Scanora India",
                 url: "https://www.menulyindia.online/about",
                 description:
-                  "How Menuly empowers Indian restaurants, cafes, and dhabas with zero-commission digital QR menus and table ordering.",
+                  "How Scanora empowers Indian restaurants, cafes, and dhabas with zero-commission digital QR menus and table ordering.",
               },
               {
                 "@type": "BreadcrumbList",

@@ -10,7 +10,7 @@ import {
   createShopReview,
 } from "../server/shop/service";
 
-describe("Menuly E-Commerce Shop & Merchandise Engine Suite", () => {
+describe("Scanora E-Commerce Shop & Merchandise Engine Suite", () => {
   const testUserId = "test-buyer-" + Date.now();
   let createdOrderId: string = "";
   let createdOrderNumber: string = "";

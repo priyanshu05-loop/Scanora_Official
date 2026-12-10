@@ -90,13 +90,13 @@ export async function getOrCreateUserRestaurant(
       throw err;
     }
     if (user.deletedAt) {
-      const err = new Error("Menuly Official: Your account has been deleted by administration.");
+      const err = new Error("Scanora Official: Your account has been deleted by administration.");
       (err as any).code = "ACCOUNT_DELETED";
       (err as any).status = 403;
       throw err;
     }
     if (user.isBanned) {
-      const err = new Error(user.banReason || "Your account has been suspended by Menuly Administration.");
+      const err = new Error(user.banReason || "Your account has been suspended by Scanora Administration.");
       (err as any).code = "ACCOUNT_BANNED";
       (err as any).status = 403;
       throw err;
@@ -153,8 +153,14 @@ export async function getOrCreateUserRestaurant(
 
     const defaultName =
       role === "SUPER_ADMIN"
-        ? "Menuly HQ (Official Demo)"
+        ? "Scanora HQ (Official Demo)"
         : (userFullName ? `${userFullName}'s Restaurant` : "My Restaurant");
+
+    await prisma.plan.upsert({
+      where: { slug: "starter" },
+      update: {},
+      create: { name: "Free Starter", slug: "starter" },
+    });
 
     const createdRestaurant = await prisma.restaurant.create({
       data: {

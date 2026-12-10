@@ -1,5 +1,5 @@
 /**
- * Types for Menuly E-Commerce Shop & Merchandise System
+ * Types for Scanora E-Commerce Shop & Merchandise System
  */
 
 export interface ShopProduct {

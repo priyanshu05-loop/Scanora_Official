@@ -125,13 +125,13 @@ export const Route = createFileRoute("/admin")({
   pendingComponent: AdminSkeleton,
   head: () => ({
     meta: [
-      { title: "Executive Command Center — Menuly" },
+      { title: "Executive Command Center — Scanora" },
       {
         name: "description",
         content: "Platform business analytics, customer monitoring, and support resolution console.",
       },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Executive Command Center — Menuly" },
+      { property: "og:title", content: "Executive Command Center — Scanora" },
     ],
   }),
   component: AdminPage,
@@ -321,7 +321,7 @@ const DEFAULT_SETTINGS: PlatformSettings = {
   instagramUrl: "https://www.instagram.com/menulyofficial",
   instagramHandle: "@menulyofficial",
   facebookUrl: "https://www.facebook.com/profile.php?id=61595926229139",
-  facebookName: "Menuly Official",
+  facebookName: "Scanora Official",
   currency: "₹ (INR)",
   announcementTicker:
     "Scan the QR 💥 See the menu 💥 Update prices anytime 💥 Mark sold out in 1 tap 💥 Fast & Responsive 💥 Zero reprinting",
@@ -1148,7 +1148,7 @@ function AdminPage() {
     if (!isCurrentlyBanned) {
       const input = window.prompt(
         `Enter suspension reason for ${user.name} (${user.email}):`,
-        "Violation of Menuly Terms of Service & acceptable use policies"
+        "Violation of Scanora Terms of Service & acceptable use policies"
       );
       if (input === null) return;
       banReason = input.trim() || undefined;
@@ -3170,7 +3170,7 @@ function AdminPage() {
                 <div className="text-2xl sm:text-3xl font-bold font-display text-foreground">
                   {feedbackStats?.recommendPercent ?? 100}%
                 </div>
-                <p className="text-xs text-muted-foreground">Clients recommending Menuly to colleagues</p>
+                <p className="text-xs text-muted-foreground">Clients recommending Scanora to colleagues</p>
               </div>
             </div>
 
@@ -3419,7 +3419,7 @@ function AdminPage() {
                           <a
                             href={`https://wa.me/${res.phone}?text=Hello%20${encodeURIComponent(
                               res.name
-                            )},%20this%20is%20Menuly%20Support:`}
+                            )},%20this%20is%20Scanora%20Support:`}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex size-7 items-center justify-center rounded-lg bg-veg/10 text-veg hover:bg-veg hover:text-white transition-colors"
@@ -3679,7 +3679,7 @@ function AdminPage() {
                                 {p.phone && (
                                   <a
                                     href={`https://wa.me/${p.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                                      `Hi ${p.fullName || "there"}! We noticed you started setting up Menuly digital menu. Need any help completing your restaurant launch?`
+                                      `Hi ${p.fullName || "there"}! We noticed you started setting up Scanora digital menu. Need any help completing your restaurant launch?`
                                     )}`}
                                     target="_blank"
                                     rel="noreferrer"
@@ -3830,7 +3830,7 @@ function AdminPage() {
                                 <a
                                   href={`https://wa.me/${u.phone.replace(/[^0-9]/g, "")}?text=Hello%20${encodeURIComponent(
                                     u.name
-                                  )},%20this%20is%20Menuly%20Executive%20Support:`}
+                                  )},%20this%20is%20Scanora%20Executive%20Support:`}
                                   target="_blank"
                                   rel="noreferrer"
                                   className="inline-flex size-7 items-center justify-center rounded-lg bg-veg/10 text-veg hover:bg-veg hover:text-white transition-colors"
@@ -4381,7 +4381,7 @@ function AdminPage() {
                             value={settings.facebookName || ""}
                             onChange={(e) => setSettings({ ...settings, facebookName: e.target.value })}
                             className="h-9 px-3 text-xs rounded-lg border-border bg-background"
-                            placeholder="Menuly Official"
+                            placeholder="Scanora Official"
                           />
                         </div>
                       </div>
@@ -4485,7 +4485,7 @@ function AdminPage() {
                           <div className="min-w-0">
                             <p className="font-bold text-xs text-foreground">Facebook</p>
                             <p className="text-[11px] text-muted-foreground truncate">
-                              {settings.facebookName || "Menuly Official"}
+                              {settings.facebookName || "Scanora Official"}
                             </p>
                           </div>
                         </div>
@@ -4515,7 +4515,7 @@ function AdminPage() {
                         demoMenuUrl: "https://www.menulyindia.online/menu/menuly-official",
                       };
                       setSettings(updated);
-                      savePlatformSettings(updated, "Reset to Menuly Official Demo link!");
+                      savePlatformSettings(updated, "Reset to Scanora Official Demo link!");
                     }}
                     className="text-xs font-semibold self-start sm:self-auto shrink-0"
                   >
@@ -5240,7 +5240,7 @@ function AdminPage() {
                           <Copy className="size-3.5" />
                         </button>
                       </div>
-                      <span className="text-[10px] text-muted-foreground mt-0.5 block">Account Name: Menuly India</span>
+                      <span className="text-[10px] text-muted-foreground mt-0.5 block">Account Name: Scanora India</span>
                     </div>
 
                     <div className="rounded-xl border bg-muted/30 p-3 sm:col-span-2">
@@ -6276,7 +6276,7 @@ function AdminPage() {
                                 <a
                                   href={`https://wa.me/${inspectingRestaurant.phone.replace(/[^0-9]/g, "")}?text=Hello%20${encodeURIComponent(
                                     inspectingRestaurant.ownerName
-                                  )},%20this%20is%20Menuly%20Administration%20Support%20regarding%20${encodeURIComponent(
+                                  )},%20this%20is%20Scanora%20Administration%20Support%20regarding%20${encodeURIComponent(
                                     inspectingRestaurant.name
                                   )}:`}
                                   target="_blank"

@@ -119,7 +119,7 @@ export const Route = createFileRoute("/_authenticated/my-menu")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Easy Menu Setup — Menuly" },
+      { title: "Easy Menu Setup — Scanora" },
       { name: "description", content: "Create and manage your digital restaurant QR menu." },
     ],
   }),
@@ -512,7 +512,7 @@ function MyMenu() {
   const handleExportBackup = () => {
     if (!data?.restaurant) return;
     const backupPayload = {
-      app: "Menuly India",
+      app: "Scanora India",
       version: "2.0",
       exportedAt: new Date().toISOString(),
       restaurant: {
@@ -557,7 +557,7 @@ function MyMenu() {
     toast.success("Menu Backup downloaded! Keep this JSON file safe.");
   };
 
-  // 1-Click Menu Restore from Menuly JSON Backup
+  // 1-Click Menu Restore from Scanora JSON Backup
   const handleBackupFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
@@ -615,7 +615,7 @@ function MyMenu() {
         sourceName: parsed?.restaurant?.name || file.name,
       });
     } catch {
-      toast.error("Could not read JSON backup file. Please upload a valid Menuly backup (.json).");
+      toast.error("Could not read JSON backup file. Please upload a valid Scanora backup (.json).");
     }
   };
 
@@ -989,7 +989,7 @@ function MyMenu() {
             size="sm"
             onClick={() => restoreInputRef.current?.click()}
             className="gap-1.5 text-xs font-semibold"
-            title="Restore dishes & categories from a downloaded Menuly JSON backup"
+            title="Restore dishes & categories from a downloaded Scanora JSON backup"
           >
             <Upload className="size-3.5 text-primary" />
             <span className="hidden sm:inline">Restore JSON</span>
@@ -2435,7 +2435,7 @@ function MyMenu() {
             <div className="space-y-4 pt-1">
               <div className="rounded-2xl border border-primary/25 bg-primary/5 p-3.5 text-xs space-y-1">
                 <p className="font-bold text-foreground">
-                  Source: {pendingBackup.sourceName || "Menuly Backup"}
+                  Source: {pendingBackup.sourceName || "Scanora Backup"}
                 </p>
                 <p className="text-muted-foreground">
                   Ready to restore <strong>{pendingBackup.dishCount} dishes</strong> across{" "}

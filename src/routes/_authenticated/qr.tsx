@@ -71,9 +71,9 @@ export const Route = createFileRoute("/_authenticated/qr")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "QR Studio & Print Templates — Menuly" },
+      { title: "QR Studio & Print Templates — Scanora" },
       { name: "description", content: "Customize, download high-res PNG & SVG, and print professional table stands and wall posters for your restaurant." },
-      { property: "og:title", content: "QR Studio & Print Templates — Menuly" },
+      { property: "og:title", content: "QR Studio & Print Templates — Scanora" },
       { property: "og:description", content: "Customize and print your digital menu QR code." },
     ],
   }),
@@ -2670,7 +2670,7 @@ function QrPage() {
                 <Layers className="size-5 text-primary" /> Table-Specific QR Ordering
               </h3>
               <p className="mt-1 text-xs text-muted-foreground">
-                Each table gets its own QR tent stand. When customers scan, Menuly detects their table number and attaches it directly to their WhatsApp orders!
+                Each table gets its own QR tent stand. When customers scan, Scanora detects their table number and attaches it directly to their WhatsApp orders!
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">

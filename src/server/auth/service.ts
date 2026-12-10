@@ -296,7 +296,7 @@ export async function verifyUserOtp(params: {
     return {
       success: true,
       status: 200,
-      message: "Email verified successfully! Welcome to Menuly.",
+      message: "Email verified successfully! Welcome to Scanora.",
       data: {
         user: {
           id: user.id,
@@ -428,7 +428,7 @@ export async function sendPhoneVerificationOtp(params: {
     return {
       success: false,
       status: 400,
-      error: "This mobile number is already linked to another Menuly account. Please enter your own active mobile number.",
+      error: "This mobile number is already linked to another Scanora account. Please enter your own active mobile number.",
     };
   }
 
@@ -498,7 +498,7 @@ export async function verifyPhoneVerificationOtp(params: {
       return {
         success: false,
         status: 400,
-        error: "This mobile number is already linked to another Menuly account.",
+        error: "This mobile number is already linked to another Scanora account.",
       };
     }
 
@@ -758,7 +758,7 @@ export async function loginUser(params: {
     return {
       success: false,
       status: 403,
-      error: "Menuly Official: Your account has been deleted by administration.",
+      error: "Scanora Official: Your account has been deleted by administration.",
       data: {
         requiresVerification: false,
       },
@@ -770,7 +770,7 @@ export async function loginUser(params: {
     return {
       success: false,
       status: 403,
-      error: user.banReason || "Your account has been suspended by Menuly Administration.",
+      error: user.banReason || "Your account has been suspended by Scanora Administration.",
       data: {
         requiresVerification: false,
       },
@@ -896,10 +896,10 @@ export async function forgotPassword(params: {
   }
 
   if (user.deletedAt) {
-    return { success: false, status: 403, error: "Menuly Official: Your account has been deleted by administration." };
+    return { success: false, status: 403, error: "Scanora Official: Your account has been deleted by administration." };
   }
   if (user.isBanned) {
-    return { success: false, status: 403, error: user.banReason || "Your account has been suspended by Menuly Administration." };
+    return { success: false, status: 403, error: user.banReason || "Your account has been suspended by Scanora Administration." };
   }
 
   let devOtp: string | undefined;
@@ -1207,32 +1207,44 @@ export async function changeUserPassword(params: {
  * Safe script helper to create the initial Super Admin account without risking password overwrite.
  */
 export async function seedSuperAdmin(
-  adminEmail = process.env["SUPER_ADMIN_EMAIL"] || "menulyofficial@gmail.com",
-  adminPassword = process.env["SUPER_ADMIN_PASSWORD"] || "AdminPassword123!",
+  adminEmail = process.env["SUPER_ADMIN_EMAIL"] || "",
+  adminPassword = process.env["SUPER_ADMIN_PASSWORD"] || "",
   forceReset = false
 ): Promise<StoredUser> {
   const normalized = adminEmail.toLowerCase().trim();
+
+  if (!normalized || !adminPassword) {
+    throw new Error("Super Admin email and password are required.");
+  }
+
   const existing = await userStore.findByEmail(normalized);
 
   if (existing) {
-    // If account already exists and is already verified as SUPER_ADMIN, protect the password!
     if (existing.role === "SUPER_ADMIN" && !forceReset) {
-      console.log(`[Super Admin] Account ${normalized} is already initialized as SUPER_ADMIN. Existing credentials preserved.`);
+      console.log(
+        `[Super Admin] ${normalized} already exists. Credentials preserved.`
+      );
       return existing;
     }
 
-    const passwordHash = forceReset ? await hashPassword(adminPassword) : (existing.passwordHash || await hashPassword(adminPassword));
+    const passwordHash = forceReset
+      ? await hashPassword(adminPassword)
+      : existing.passwordHash || await hashPassword(adminPassword);
+
     const updated = await userStore.update(existing.id, {
       role: "SUPER_ADMIN",
       passwordHash,
       isVerified: true,
       fullName: existing.fullName || "Super Admin",
     });
-    console.log(`[Super Admin] Preserved and verified super admin account: ${normalized}`);
+
+    console.log(`[Super Admin] Account updated: ${normalized}`);
+
     return updated || existing;
   }
 
   const passwordHash = await hashPassword(adminPassword);
+
   const created = await userStore.create({
     email: normalized,
     passwordHash,
@@ -1240,6 +1252,10 @@ export async function seedSuperAdmin(
     role: "SUPER_ADMIN",
     isVerified: true,
   });
-  console.log(`[Super Admin] Created new super admin: ${normalized} (Role: SUPER_ADMIN)`);
+
+  console.log(
+    `[Super Admin] Created new super admin: ${normalized}`
+  );
+
   return created;
 }

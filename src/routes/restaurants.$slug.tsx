@@ -61,7 +61,7 @@ export const Route = createFileRoute("/restaurants/$slug")({
           content: `${name}, ${name} menu, ${name} ${city}, digital QR menu, ${APP_NAME}`,
         },
         { property: "og:type", content: "restaurant" },
-        { property: "og:site_name", content: "Menuly India" },
+        { property: "og:site_name", content: "Scanora India" },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:url", content: `https://www.menulyindia.online/restaurants/${slug}` },
@@ -246,7 +246,7 @@ function RestaurantStorefrontPage() {
       navigator
         .share({
           title: `${restaurant.name} — Live Digital Menu on ${APP_NAME}`,
-          text: `Check out ${restaurant.name}'s menu, specials, and QR ordering on Menuly!`,
+          text: `Check out ${restaurant.name}'s menu, specials, and QR ordering on Scanora!`,
           url,
         })
         .catch(() => {});
@@ -432,7 +432,7 @@ function RestaurantStorefrontPage() {
                   <div className="min-w-0 pb-0.5 sm:pb-1 text-white flex-1">
                     <h1 className="font-display text-lg sm:text-2xl md:text-3xl font-black drop-shadow-md flex items-center gap-1.5 sm:gap-2 truncate">
                       <span className="truncate">{restaurant.name}</span>
-                      <span title="Menuly Verified Partner">
+                      <span title="Scanora Verified Partner">
                         <CheckCircle2 className="size-4 sm:size-5 text-emerald-400 shrink-0 inline" />
                       </span>
                     </h1>
@@ -794,7 +794,7 @@ function RestaurantStorefrontPage() {
                 <div className="rounded-xl bg-muted/50 p-3 text-center border border-border/60">
                   <p className="text-[11px] text-muted-foreground leading-relaxed flex items-center justify-center gap-1.5">
                     <CheckCircle2 className="size-3.5 text-emerald-500 shrink-0" />
-                    <span>Dynamic Menuly QR — Always updated in real-time</span>
+                    <span>Dynamic Scanora QR — Always updated in real-time</span>
                   </p>
                 </div>
               </div>
@@ -862,7 +862,7 @@ function RestaurantStorefrontPage() {
             </h3>
 
             <p className="mt-2 max-w-lg mx-auto text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Join hundreds of restaurants on Menuly. Create your high-speed contactless QR menu, table stands, and storefront in 60 seconds.
+              Join hundreds of restaurants on Scanora. Create your high-speed contactless QR menu, table stands, and storefront in 60 seconds.
             </p>
 
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -918,7 +918,7 @@ function RestaurantStorefrontPage() {
                   url: `https://www.menulyindia.online/restaurants/${restaurant.slug}`,
                   hasMenu: `https://www.menulyindia.online/menu/${restaurant.slug}`,
                   image: restaurant.coverUrl || restaurant.logoUrl || "https://www.menulyindia.online/assets/menuly-banner.png",
-                  description: restaurant.description || `${restaurant.name} live QR digital menu powered by Menuly India.`,
+                  description: restaurant.description || `${restaurant.name} live QR digital menu powered by Scanora India.`,
                   servesCuisine: restaurant.isPureVeg ? "Pure Vegetarian Indian Cuisine" : "Multi-Cuisine Indian",
                   ...(restaurant.address
                     ? {

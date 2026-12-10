@@ -38,10 +38,10 @@ export const Route = createFileRoute("/restaurants/")({
       {
         name: "keywords",
         content:
-          "restaurants near me menu, digital restaurant directory India, cafe menu QR code, dhaba food list, Indian restaurants live menu, Menuly Community",
+          "restaurants near me menu, digital restaurant directory India, cafe menu QR code, dhaba food list, Indian restaurants live menu, Scanora Community",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Menuly India" },
+      { property: "og:site_name", content: "Scanora India" },
       { property: "og:title", content: `Verified Restaurants & Live QR Digital Menus — ${APP_NAME}` },
       {
         property: "og:description",
@@ -50,7 +50,7 @@ export const Route = createFileRoute("/restaurants/")({
       { property: "og:url", content: "https://www.menulyindia.online/restaurants" },
       { property: "og:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Explore Verified Restaurants & Live Digital Menus — Menuly" },
+      { name: "twitter:title", content: "Explore Verified Restaurants & Live Digital Menus — Scanora" },
       {
         name: "twitter:description",
         content: "Explore live digital menus and food prices from verified restaurants across India.",
@@ -175,7 +175,7 @@ function RestaurantCommunityPage() {
     if (navigator.share) {
       navigator.share({
         title: `${r.name} on ${APP_NAME}`,
-        text: `Check out ${r.name}'s live digital menu on Menuly!`,
+        text: `Check out ${r.name}'s live digital menu on Scanora!`,
         url: profileUrl,
       }).catch(() => {});
     } else {
@@ -196,7 +196,7 @@ function RestaurantCommunityPage() {
         <section className="relative px-4 sm:px-6 pt-10 sm:pt-16 pb-10 text-center max-w-5xl mx-auto">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-1.5 text-xs font-bold text-primary shadow-xs">
             <Compass className="size-3.5 animate-spin-slow" />
-            <span>Menuly Verified Restaurant Showcase</span>
+            <span>Scanora Verified Restaurant Showcase</span>
           </div>
 
           <h1 className="mt-4 font-display text-3xl sm:text-5xl lg:text-6xl font-black text-foreground tracking-tight leading-[1.15]">
@@ -207,7 +207,7 @@ function RestaurantCommunityPage() {
           </h1>
 
           <p className="mt-4 max-w-2xl mx-auto text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Discover food spots, rooftop cafes, fine dining, and pure veg eateries powered by Menuly. Browse live contactless menus, dish counts, locations, and visit storefronts in 1-click.
+            Discover food spots, rooftop cafes, fine dining, and pure veg eateries powered by Scanora. Browse live contactless menus, dish counts, locations, and visit storefronts in 1-click.
           </p>
 
           {/* Quick Platform Stats Pill Bar */}
@@ -476,7 +476,7 @@ function RestaurantCommunityPage() {
                       {/* Description / Ambience */}
                       <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed">
                         {restaurant.description ||
-                          `Explore delicious dishes, handcrafted beverages and chef specials at ${restaurant.name}. View digital contactless menu on Menuly.`}
+                          `Explore delicious dishes, handcrafted beverages and chef specials at ${restaurant.name}. View digital contactless menu on Scanora.`}
                       </p>
 
                       {/* Operating Hours */}
@@ -566,7 +566,7 @@ function RestaurantCommunityPage() {
             </h2>
 
             <p className="mt-2.5 max-w-xl mx-auto text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Join the Menuly Community. Get your instant luxury contactless QR digital menu, table-ordering stands, and a dedicated public storefront in less than 60 seconds.
+              Join the Scanora Community. Get your instant luxury contactless QR digital menu, table-ordering stands, and a dedicated public storefront in less than 60 seconds.
             </p>
 
             <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">

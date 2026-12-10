@@ -448,7 +448,7 @@ export function generateReceiptHtml(order: ReceiptOrderData, restaurant: Receipt
         <div class="thankyou">Thank You For Dining With Us!</div>
         <div class="footer-note">Please show this slip to your server or billing counter.</div>
         <div class="branding">
-          Powered by <strong>Menuly</strong> &bull; Smart Contactless QR Menu &amp; POS
+          Powered by <strong>Scanora</strong> &bull; Smart Contactless QR Menu &amp; POS
         </div>
       </div>
     </div>

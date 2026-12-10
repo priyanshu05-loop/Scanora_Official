@@ -12,7 +12,7 @@ import { AnnouncementMarquee } from "../components/AnnouncementMarquee";
 import { MenuView } from "../components/MenuView";
 import { INITIAL_DEMO_MENU, type FullMenu } from "../lib/restaurant";
 
-describe("Menuly Integration, Security, SEO & Responsive UI Suite", () => {
+describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
   let testUserId = "";
   let testUserToken = "";
   let otherUserToken = "";

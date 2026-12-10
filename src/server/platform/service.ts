@@ -30,7 +30,7 @@ export const DEFAULT_PLATFORM_SETTINGS: PlatformSettingsData = {
   instagramUrl: "https://www.instagram.com/menulyofficial",
   instagramHandle: "@menulyofficial",
   facebookUrl: "https://www.facebook.com/profile.php?id=61595926229139",
-  facebookName: "Menuly Official",
+  facebookName: "Scanora Official",
   currency: "₹ (INR)",
   announcementTicker:
     "Scan the QR 💥 See the menu 💥 Update prices anytime 💥 Mark sold out in 1 tap 💥 Fast & Responsive 💥 Zero reprinting",

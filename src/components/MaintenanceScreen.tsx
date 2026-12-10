@@ -31,7 +31,7 @@ export function MaintenanceScreen({ settings }: MaintenanceScreenProps) {
     }
   };
 
-  // Interactive Ambient Canvas Particle Animation (Matching Menuly Warm Theme)
+  // Interactive Ambient Canvas Particle Animation (Matching Scanora Warm Theme)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -64,9 +64,9 @@ export function MaintenanceScreen({ settings }: MaintenanceScreenProps) {
       pulseSpeed: number;
     }> = [];
 
-    // Warm Menuly Palette: Pine Green & Amber Gold
+    // Warm Scanora Palette: Pine Green & Amber Gold
     const colors = [
-      "rgba(30, 71, 56, ", // Menuly Forest Pine Green
+      "rgba(30, 71, 56, ", // Scanora Forest Pine Green
       "rgba(217, 119, 6, ", // Warm Amber Gold
       "rgba(245, 158, 11, ", // Warm Saffron Accent
     ];
@@ -186,7 +186,7 @@ export function MaintenanceScreen({ settings }: MaintenanceScreenProps) {
         style={{ opacity: 0.85 }}
       />
 
-      {/* Decorative ambient gradients matching Menuly theme */}
+      {/* Decorative ambient gradients matching Scanora theme */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute left-1/2 top-10 -translate-x-1/2 size-[32rem] rounded-full bg-accent/15 blur-3xl" />
         <div className="absolute right-10 top-1/4 size-72 rounded-full bg-primary/10 blur-2xl" />
@@ -222,7 +222,7 @@ export function MaintenanceScreen({ settings }: MaintenanceScreenProps) {
             </div>
 
             <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-              We're Upgrading Menuly
+              We're Upgrading Scanora
             </h1>
 
             <p className="text-sm sm:text-base text-muted-foreground max-w-md mx-auto leading-relaxed">
@@ -274,7 +274,7 @@ export function MaintenanceScreen({ settings }: MaintenanceScreenProps) {
             </div>
           </div>
 
-          {/* Action Buttons Matching Menuly Design */}
+          {/* Action Buttons Matching Scanora Design */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <Button
               size="lg"
@@ -291,7 +291,7 @@ export function MaintenanceScreen({ settings }: MaintenanceScreenProps) {
               className="w-full sm:w-auto font-bold gap-2 border-veg/40 text-veg hover:bg-veg/10"
             >
               <a
-                href={whatsappLink(whatsappNumber, "Hello Menuly Support, I have a query during platform maintenance.")}
+                href={whatsappLink(whatsappNumber, "Hello Scanora Support, I have a query during platform maintenance.")}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -312,7 +312,7 @@ export function MaintenanceScreen({ settings }: MaintenanceScreenProps) {
           </div>
 
           <p className="text-xs text-muted-foreground pt-1">
-            We appreciate your patience while we make Menuly even better!
+            We appreciate your patience while we make Scanora even better!
           </p>
         </div>
       </main>

@@ -136,7 +136,7 @@ export function AiMenuScannerModal({
 
       setScanStatus("Extracting dish names, categories & prices (INR)...");
 
-      // 3. Send to Menuly Backend AI Endpoint
+      // 3. Send to Scanora Backend AI Endpoint
       const res = await fetch("/api/restaurant/ai-menu/scan", {
         method: "POST",
         headers: {
@@ -824,7 +824,7 @@ export function AiMenuScannerModal({
                 className="h-9 text-xs rounded-xl"
               />
               <p className="text-[11px] text-muted-foreground">
-                Paste any image URL link, or click "Reset to AI Photo" to let Menuly choose an appetizing photo.
+                Paste any image URL link, or click "Reset to AI Photo" to let Scanora choose an appetizing photo.
               </p>
             </div>
 

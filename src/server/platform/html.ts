@@ -4,15 +4,15 @@ export function renderMaintenanceHtml(settings: PlatformSettingsData): string {
   const whatsapp = settings.supportWhatsApp || "919876543210";
   const email = settings.supportEmail || "menulyofficial@gmail.com";
   const cleanDigits = whatsapp.replace(/\D/g, "");
-  const waUrl = `https://wa.me/${cleanDigits}?text=${encodeURIComponent("Hello Menuly Support, I have a query during platform maintenance.")}`;
+  const waUrl = `https://wa.me/${cleanDigits}?text=${encodeURIComponent("Hello Scanora Support, I have a query during platform maintenance.")}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Scheduled Maintenance &mdash; Menuly</title>
-  <meta name="description" content="Menuly is currently undergoing scheduled platform upgrades and maintenance." />
+  <title>Scheduled Maintenance &mdash; Scanora</title>
+  <meta name="description" content="Scanora is currently undergoing scheduled platform upgrades and maintenance." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -339,7 +339,7 @@ export function renderMaintenanceHtml(settings: PlatformSettingsData): string {
           <rect x="3" y="14" width="7" height="7"></rect>
         </svg>
       </div>
-      <span>Menuly</span>
+      <span>Scanora</span>
     </a>
     <div class="badge">
       <span class="dot"></span>
@@ -359,7 +359,7 @@ export function renderMaintenanceHtml(settings: PlatformSettingsData): string {
         <span>⚡ Platform Infrastructure Upgrades</span>
       </div>
 
-      <h1>We're Upgrading Menuly</h1>
+      <h1>We're Upgrading Scanora</h1>
       <p class="lead">
         Our core platform is undergoing scheduled performance enhancements and database optimization.
         Public website pages and account dashboards will be back online shortly.
@@ -426,13 +426,13 @@ export function renderMaintenanceHtml(settings: PlatformSettingsData): string {
       </div>
 
       <p style="font-size:0.75rem; color:var(--text-muted); margin-top:0.75rem;">
-        We appreciate your patience while we make Menuly even better!
+        We appreciate your patience while we make Scanora even better!
       </p>
     </div>
   </main>
 
   <footer>
-    <div>&copy; ${new Date().getFullYear()} Menuly. Digital QR menus for restaurants.</div>
+    <div>&copy; ${new Date().getFullYear()} Scanora. Digital QR menus for restaurants.</div>
     <div>Platform administrator? <a href="/admin">Open Admin Console &rarr;</a></div>
   </footer>
 

@@ -1,6 +1,6 @@
 /**
- * Menuly Branded HTML Email Templates for OTP Authentication
- * High-end luxury culinary executive SaaS styling with Menuly Logo, Mascot Banner,
+ * Scanora Branded HTML Email Templates for OTP Authentication
+ * High-end luxury culinary executive SaaS styling with Scanora Logo, Mascot Banner,
  * high-contrast OTP digits, security advisory, and legal links (Terms & Conditions, Privacy Policy).
  */
 
@@ -23,23 +23,23 @@ export function renderOtpEmail({
   let heading = "Confirm your email address";
   let subtitle = "Smart Digital QR Menus for Restaurants & Cafes";
   let description =
-    "Thank you for choosing Menuly. Enter the single-use verification code below to verify your email and activate your live digital menu dashboard:";
-  let subject = "Verify your email address for Menuly";
+    "Thank you for choosing Scanora. Enter the single-use verification code below to verify your email and activate your live digital menu dashboard:";
+  let subject = "Verify your email address for Scanora";
 
   if (type === "PASSWORD_RESET") {
     title = "Reset Your Password";
     heading = "Password Reset Request";
     subtitle = "Account Security & Recovery";
     description =
-      "We received a request to reset your Menuly password. Enter the single-use verification code below to set a new password:";
-    subject = "Reset your password for Menuly";
+      "We received a request to reset your Scanora password. Enter the single-use verification code below to set a new password:";
+    subject = "Reset your password for Scanora";
   } else if (type === "LOGIN") {
     title = "Sign-In Code";
     heading = "Two-Factor Verification";
     subtitle = "Account Sign-In Security";
     description =
-      "Use this single-use verification code to securely sign in to your Menuly restaurant account:";
-    subject = "Sign in to your Menuly account";
+      "Use this single-use verification code to securely sign in to your Scanora restaurant account:";
+    subject = "Sign in to your Scanora account";
   }
 
   const siteUrl = "https://www.menulyindia.online";
@@ -226,7 +226,7 @@ export function renderOtpEmail({
 <body>
   <!-- Hidden Preheader for clean Gmail snippet preview and spam filter trust -->
   <div style="display: none; font-size: 1px; color: #fefefe; line-height: 1px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all;">
-    Your Menuly verification code is ${otp}. Valid for ${expiresInMinutes} minutes.
+    Your Scanora verification code is ${otp}. Valid for ${expiresInMinutes} minutes.
   </div>
 
   <div class="email-wrapper">
@@ -235,13 +235,13 @@ export function renderOtpEmail({
       <div class="email-header">
         <img
           src="${logoUrl}"
-          alt="Menuly Official Logo"
+          alt="Scanora Official Logo"
           class="logo-img"
           width="82"
           height="82"
           style="width: 82px; height: 82px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.35); display: block; margin: 0 auto 12px auto; object-fit: cover;"
         />
-        <h1 class="brand-title">Menuly</h1>
+        <h1 class="brand-title">Scanora</h1>
         <div class="badge-pill">DIGITAL QR MENUS</div>
       </div>
 
@@ -249,7 +249,7 @@ export function renderOtpEmail({
       <div class="mascot-banner">
         <img
           src="${bannerUrl}"
-          alt="Menuly - Your Menu. One Scan Away."
+          alt="Scanora - Your Menu. One Scan Away."
           class="mascot-img"
           width="540"
           style="width: 100%; max-width: 540px; height: auto; border-radius: 14px; display: block; border: 1px solid #e2e8f0; margin: 0 auto;"
@@ -271,7 +271,7 @@ export function renderOtpEmail({
         <!-- Security Advisory Notice -->
         <div class="security-notice">
           <div class="security-title">Security Reminder</div>
-          This verification code was requested for <b>${email}</b>. Menuly team members will never ask for your verification code or password. If you did not initiate this request, you can safely disregard this email.
+          This verification code was requested for <b>${email}</b>. Scanora team members will never ask for your verification code or password. If you did not initiate this request, you can safely disregard this email.
         </div>
       </div>
 
@@ -281,14 +281,14 @@ export function renderOtpEmail({
           <a href="${termsUrl}" target="_blank" rel="noreferrer">Terms &amp; Conditions</a> •
           <a href="${privacyUrl}" target="_blank" rel="noreferrer">Privacy Policy</a> •
           <a href="${contactUrl}" target="_blank" rel="noreferrer">Support Desk</a> •
-          <a href="${siteUrl}" target="_blank" rel="noreferrer">Visit Menuly</a>
+          <a href="${siteUrl}" target="_blank" rel="noreferrer">Visit Scanora</a>
         </div>
         <p style="margin: 0 0 6px 0;">
-          Sent by <b>Menuly</b> · Digital Dining &amp; QR Solutions<br>
+          Sent by <b>Scanora</b> · Digital Dining &amp; QR Solutions<br>
           Need assistance? Contact us at <a href="mailto:menulyofficial@gmail.com" style="color: #047857; font-weight: 600; text-decoration: none;">menulyofficial@gmail.com</a>
         </p>
         <p style="margin: 0; opacity: 0.85;">
-          &copy; ${new Date().getFullYear()} Menuly Technologies. All rights reserved.
+          &copy; ${new Date().getFullYear()} Scanora Technologies. All rights reserved.
         </p>
       </div>
     </div>
@@ -297,7 +297,7 @@ export function renderOtpEmail({
 </html>`;
 
   const text = `
-Menuly — Digital QR Menus
+Scanora — Digital QR Menus
 ${title}
 ========================================
 
@@ -318,7 +318,7 @@ Legal & Support Links:
 • Support: ${contactUrl}
 
 Contact Support: menulyofficial@gmail.com
-© ${new Date().getFullYear()} Menuly Technologies. All rights reserved.
+© ${new Date().getFullYear()} Scanora Technologies. All rights reserved.
 `.trim();
 
   return { subject, html, text };

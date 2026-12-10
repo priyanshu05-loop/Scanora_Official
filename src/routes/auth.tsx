@@ -79,10 +79,10 @@ export const Route = createFileRoute("/auth")({
   }),
   head: () => ({
     meta: [
-      { title: "Restaurant Sign In & Registration — Menuly" },
+      { title: "Restaurant Sign In & Registration — Scanora" },
       { name: "description", content: "Access your restaurant's digital menu dashboard and live analytics." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Restaurant Sign In & Registration — Menuly" },
+      { property: "og:title", content: "Restaurant Sign In & Registration — Scanora" },
     ],
   }),
   component: AuthPage,
@@ -320,7 +320,7 @@ function AuthPage() {
         const data = await res.json();
         if (data.success && data.data?.exists && data.data?.isVerified) {
           setEmailCheckStatus("exists");
-          setEmailCheckMsg("This email is already registered with Menuly.");
+          setEmailCheckMsg("This email is already registered with Scanora.");
         } else if (data.success && (!data.data?.exists || !data.data?.isVerified)) {
           setEmailCheckStatus("available");
           setEmailCheckMsg("Email is available for registration.");
@@ -351,7 +351,7 @@ function AuthPage() {
         const data = await res.json();
         if (data.success && data.data?.exists && data.data?.isVerified) {
           setEmailCheckStatus("exists");
-          setEmailCheckMsg("This email is already registered with Menuly.");
+          setEmailCheckMsg("This email is already registered with Scanora.");
         } else if (data.success && (!data.data?.exists || !data.data?.isVerified)) {
           setEmailCheckStatus("available");
           setEmailCheckMsg("Email is available for registration.");
@@ -608,7 +608,7 @@ function AuthPage() {
       if (data.data?.token && data.data?.user) {
         saveAuthSession(data.data.token, data.data.user);
       }
-      toast.success("WhatsApp linked successfully! Welcome to Menuly.");
+      toast.success("WhatsApp linked successfully! Welcome to Scanora.");
       const targetDestination = safeSearchRedirect || "/dashboard";
       navigateToDestination(targetDestination);
     } catch (err: unknown) {
@@ -831,7 +831,7 @@ function AuthPage() {
           <div className="hidden lg:relative lg:block lg:col-span-6 h-full overflow-hidden bg-muted border-r border-border/50 select-none">
             <img
               src={authImage}
-              alt="Menuly Digital Dining"
+              alt="Scanora Digital Dining"
               className="absolute inset-0 size-full object-cover object-right select-none pointer-events-none"
               loading="eager"
             />
@@ -1132,7 +1132,7 @@ function AuthPage() {
                   <div className="text-center text-xs text-muted-foreground pt-1">
                     {mode === "login" ? (
                       <p>
-                        New to Menuly?{" "}
+                        New to Scanora?{" "}
                         <button
                           type="button"
                           onClick={() => {

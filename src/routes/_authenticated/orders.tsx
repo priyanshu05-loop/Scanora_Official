@@ -37,9 +37,9 @@ export const Route = createFileRoute("/_authenticated/orders")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Live Orders & Kitchen POS — Menuly" },
+      { title: "Live Orders & Kitchen POS — Scanora" },
       { name: "description", content: "Real-time table orders, kitchen ticket management, and order fulfillment." },
-      { property: "og:title", content: "Live Orders & Kitchen POS — Menuly" },
+      { property: "og:title", content: "Live Orders & Kitchen POS — Scanora" },
     ],
   }),
   pendingComponent: OrdersSkeleton,

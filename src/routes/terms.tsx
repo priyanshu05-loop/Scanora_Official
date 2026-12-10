@@ -51,7 +51,7 @@ function TermsOfServicePage() {
       toc={TOC_ITEMS}
     >
       {/* Intro Summary Callout */}
-      <LegalCallout title="Important Notice regarding Menuly's Role" variant="warning">
+      <LegalCallout title="Important Notice regarding Scanora's Role" variant="warning">
         <p>
           {APP_NAME} provides cloud-based software tools for food and beverage establishments to publish digital menus and print QR collateral.
           <strong> {APP_NAME} is not a restaurant, cloud kitchen, food preparer, delivery aggregator, or payment escrow agent.</strong> Food preparation, menu pricing accuracy, allergen disclosure, and customer order fulfillment are the sole and exclusive responsibility of the respective restaurant partner.
@@ -112,7 +112,7 @@ function TermsOfServicePage() {
             <strong>Pricing & Tax Transparency:</strong> All dish prices, applicable taxes (such as GST or VAT), and mandatory service charges displayed on your digital menu are accurate, fair, and adhere to local consumer protection regulations.
           </li>
           <li>
-            <strong>Real-Time Dish Availability:</strong> You will utilize the Menuly Dashboard to toggle sold-out dishes off promptly, avoiding diner frustration or misleading advertising.
+            <strong>Real-Time Dish Availability:</strong> You will utilize the Scanora Dashboard to toggle sold-out dishes off promptly, avoiding diner frustration or misleading advertising.
           </li>
           <li>
             <strong>Statutory Food Compliance:</strong> All food preparation, handling, kitchen sanitation, and raw ingredients comply with applicable food safety standards, including the Food Safety and Standards Authority of India (FSSAI) guidelines.
@@ -295,7 +295,7 @@ function TermsOfServicePage() {
         <p>If you have any questions or require legal clarification regarding these Terms of Service, please contact us:</p>
         <div className="rounded-2xl border border-border/80 bg-muted/20 p-5 space-y-2 mt-2">
           <p className="font-bold text-foreground">{APP_NAME} Legal & Commercial Compliance</p>
-          <p className="text-xs text-muted-foreground">Entity: Menuly Digital Technologies</p>
+          <p className="text-xs text-muted-foreground">Entity: Scanora Digital Technologies</p>
           <p className="text-xs text-muted-foreground">
             Email:{" "}
             <a href={`mailto:${SUPPORT_EMAIL}`} className="text-primary hover:underline font-bold">

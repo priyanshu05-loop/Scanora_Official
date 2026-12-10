@@ -485,7 +485,7 @@ export const userStore = {
           where: { id: userId },
           data: {
             isBanned,
-            banReason: isBanned ? (banReason || "Your account has been suspended by Menuly Administration.") : null,
+            banReason: isBanned ? (banReason || "Your account has been suspended by Scanora Administration.") : null,
           },
         });
         if (isBanned) {
@@ -512,7 +512,7 @@ export const userStore = {
     for (const u of devUsers.values()) {
       if (u.id === userId) {
         u.isBanned = isBanned;
-        u.banReason = isBanned ? (banReason || "Your account has been suspended by Menuly Administration.") : null;
+        u.banReason = isBanned ? (banReason || "Your account has been suspended by Scanora Administration.") : null;
         return u;
       }
     }

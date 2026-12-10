@@ -10,7 +10,7 @@ import {
 } from "../server/security/sanitize";
 import { checkRateLimit } from "../server/auth/rate-limiter";
 
-describe("Menuly Comprehensive Security Audit & Hardening Tests", () => {
+describe("Scanora Comprehensive Security Audit & Hardening Tests", () => {
   describe("Input Sanitization & XSS Defense", () => {
     it("strips harmful <script> tags and embedded event handlers", () => {
       const maliciousName = "Paneer Butter Masala<script>alert('pwned')</script>";

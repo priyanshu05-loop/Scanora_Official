@@ -19,6 +19,7 @@
     "prisma:migrate": "prisma migrate deploy",
     "prisma:push": "prisma db push",
     "seed:admin": "tsx scripts/seed-admin.ts",
+    "reset:admin-password": "tsx scripts/reset-admin.ts",
     "whatsapp:bot": "node services/whatsapp-bot/index.mjs"
   },
   "overrides": {
@@ -64,6 +65,7 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
+    "dotenv": "^18.0.10",
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.4.2",
     "jsonwebtoken": "^9.0.3",

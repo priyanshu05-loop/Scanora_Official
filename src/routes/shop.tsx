@@ -70,7 +70,7 @@ import type {
 export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
-      { title: "Buy Restaurant QR Code Stands, Acrylic Displays & Posters | Menuly Shop" },
+      { title: "Buy Restaurant QR Code Stands, Acrylic Displays & Posters | Scanora Shop" },
       {
         name: "description",
         content:
@@ -79,11 +79,11 @@ export const Route = createFileRoute("/shop")({
       {
         name: "keywords",
         content:
-          "buy acrylic QR stand India, restaurant table tent QR code, custom printed QR code stand, restaurant QR stickers, restaurant merchandise India, buy table QR display COD, Menuly Shop",
+          "buy acrylic QR stand India, restaurant table tent QR code, custom printed QR code stand, restaurant QR stickers, restaurant merchandise India, buy table QR display COD, Scanora Shop",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Menuly India" },
-      { property: "og:title", content: "Restaurant Merch & Printed QR Table Stands — Menuly Shop" },
+      { property: "og:site_name", content: "Scanora India" },
+      { property: "og:title", content: "Restaurant Merch & Printed QR Table Stands — Scanora Shop" },
       {
         property: "og:description",
         content:
@@ -92,7 +92,7 @@ export const Route = createFileRoute("/shop")({
       { property: "og:url", content: "https://www.menulyindia.online/shop" },
       { property: "og:image", content: "https://www.menulyindia.online/assets/shop-stand.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Buy Restaurant QR Code Stands & Table Merchandise — Menuly Shop" },
+      { name: "twitter:title", content: "Buy Restaurant QR Code Stands & Table Merchandise — Scanora Shop" },
       {
         name: "twitter:description",
         content:
@@ -112,7 +112,7 @@ export const FLAT_DELIVERY_FEE = 80;
 
 // Official Kotak Mahindra Bank Merchant Details
 export const KOTAK_UPI_ID = "9179878521@kotakbank";
-export const KOTAK_ACCOUNT_NAME = "Menuly India";
+export const KOTAK_ACCOUNT_NAME = "Scanora India";
 
 // 100% Offline Locally Generated Vector SVG UPI QR Code
 function LocalUpiQrCode({ upiUri }: { upiUri: string }) {
@@ -1861,7 +1861,7 @@ function ShopPublic() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Store",
-            name: "Menuly Merchandise & QR Stand Store",
+            name: "Scanora Merchandise & QR Stand Store",
             description:
               "Official store for custom-printed acrylic QR stands, laser-engraved table tents, stickers and merchandise for restaurants across India.",
             url: "https://www.menulyindia.online/shop",
@@ -1894,7 +1894,7 @@ function ShopPublic() {
                       : "https://schema.org/OutOfStock",
                   seller: {
                     "@type": "Organization",
-                    name: "Menuly India",
+                    name: "Scanora India",
                   },
                 },
               },

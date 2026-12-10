@@ -3,7 +3,7 @@ export function renderErrorPage(): string {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Menuly — Something went wrong</title>
+    <title>Scanora — Something went wrong</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -157,7 +157,7 @@ export function renderErrorPage(): string {
           <path d="M21 12v.01"/>
           <path d="M12 21v-1"/>
         </svg>
-        Menuly
+        Scanora
       </div>
       <div class="icon-wrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
@@ -186,7 +186,7 @@ export function renderErrorPage(): string {
           Go home
         </a>
       </div>
-      <div class="footer-text">Error code 500 &bull; Menuly Digital Menus</div>
+      <div class="footer-text">Error code 500 &bull; Scanora Digital Menus</div>
     </main>
   </body>
 </html>`;

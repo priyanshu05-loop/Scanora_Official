@@ -180,7 +180,7 @@ export const Route = createFileRoute("/menu/$slug")({
     const name = r?.name ?? "Restaurant Menu";
     const address = r?.address ? `, ${r.address}` : "";
     const desc = loaderData
-      ? `Browse live food menu, prices, and specials for ${name}${address}. Instant contactless ordering on Menuly.`
+      ? `Browse live food menu, prices, and specials for ${name}${address}. Instant contactless ordering on Scanora.`
       : "Explore contactless food menu and dish prices.";
     const slug = r?.slug ?? "";
     const canonicalUrl = `https://www.menulyindia.online/menu/${slug}`;
@@ -188,14 +188,14 @@ export const Route = createFileRoute("/menu/$slug")({
 
     return {
       meta: [
-        { title: `${name} — Digital Food Menu & Online Prices | Menuly` },
+        { title: `${name} — Digital Food Menu & Online Prices | Scanora` },
         { name: "description", content: desc },
         {
           name: "keywords",
-          content: `${name} menu, ${name} food prices, ${name} online menu, ${name} dishes, digital menu ${name}, contactless menu India, Menuly`,
+          content: `${name} menu, ${name} food prices, ${name} online menu, ${name} dishes, digital menu ${name}, contactless menu India, Scanora`,
         },
         { property: "og:type", content: "restaurant.menu" },
-        { property: "og:site_name", content: "Menuly India" },
+        { property: "og:site_name", content: "Scanora India" },
         { property: "og:title", content: `${name} — Interactive Digital Food Menu` },
         { property: "og:description", content: desc },
         { property: "og:url", content: canonicalUrl },
@@ -247,7 +247,7 @@ function MenuNotFound() {
         <div className="mt-6 flex flex-col gap-2.5">
           <Button size="lg" asChild className="gap-2 shadow-soft">
             <Link to="/">
-              <Home className="size-4" /> Go to Menuly
+              <Home className="size-4" /> Go to Scanora
             </Link>
           </Button>
         </div>
@@ -283,7 +283,7 @@ function MenuNotFound() {
           rel="noreferrer"
           className="hover:text-primary transition-colors inline-block"
         >
-          Powered by Menuly &bull; Smart QR menus for modern dining
+          Powered by Scanora &bull; Smart QR menus for modern dining
         </a>
       </footer>
     </div>

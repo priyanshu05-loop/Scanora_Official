@@ -80,7 +80,7 @@ describe("Custom Authentication & Security Suite", () => {
     expect(checkRateLimit(testKey, opts).allowed).toBe(false);
   });
 
-  it("renders professional Menuly HTML email templates", () => {
+  it("renders professional Scanora HTML email templates", () => {
     const email = renderOtpEmail({
       otp: "582910",
       email: "diner@example.com",
@@ -88,9 +88,9 @@ describe("Custom Authentication & Security Suite", () => {
       expiresInMinutes: 10,
     });
 
-    expect(email.subject).toBe("Verify your email address for Menuly");
+    expect(email.subject).toBe("Verify your email address for Scanora");
     expect(email.subject).not.toContain("582910");
-    expect(email.subject).not.toContain("[Menuly]");
+    expect(email.subject).not.toContain("[Scanora]");
     expect(email.html).toContain("VERIFICATION CODE");
     expect(email.html).toContain("582910");
     expect(email.html).toContain("menulyofficial@gmail.com");
@@ -375,13 +375,13 @@ describe("Custom Authentication & Security Suite", () => {
     const loginAttempt = await loginUser({ email: trashEmail, password, clientIp: `trash-login-ip-${Date.now()}` });
     expect(loginAttempt.success).toBe(false);
     expect(loginAttempt.status).toBe(403);
-    expect(loginAttempt.error).toContain("Menuly Official: Your account has been deleted by administration.");
+    expect(loginAttempt.error).toContain("Scanora Official: Your account has been deleted by administration.");
 
     // 3. Attempt forgot password -> Must fail with 403
     const forgotAttempt = await forgotPassword({ email: trashEmail, clientIp: `trash-forgot-ip-${Date.now()}` });
     expect(forgotAttempt.success).toBe(false);
     expect(forgotAttempt.status).toBe(403);
-    expect(forgotAttempt.error).toContain("Menuly Official: Your account has been deleted by administration.");
+    expect(forgotAttempt.error).toContain("Scanora Official: Your account has been deleted by administration.");
 
     // 4. Restore user from Trash
     const restored = await userStore.restore(user!.id);
@@ -490,7 +490,7 @@ describe("Custom Authentication & Security Suite", () => {
     });
     expect(conflictRes.success).toBe(false);
     expect(conflictRes.status).toBe(400);
-    expect(conflictRes.error).toContain("already linked to another Menuly account");
+    expect(conflictRes.error).toContain("already linked to another Scanora account");
   }, 30000);
 
   it("supports Google One-Click Auth: registers new user with auto-verified status, logs into existing account if already registered, and enforces ban/delete policies", async () => {

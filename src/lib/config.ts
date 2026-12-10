@@ -1,5 +1,5 @@
 // App-wide branding and support contacts. Replace the placeholders with real details.
-export const APP_NAME = "Menuly";
+export const APP_NAME = "Scanora";
 export const SUPPORT_WHATSAPP = "919999999999"; // digits only, with country code
 export const SUPPORT_EMAIL = "menulyofficial@gmail.com";
 export const INSTAGRAM_URL = "https://www.instagram.com/menulyofficial";

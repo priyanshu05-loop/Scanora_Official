@@ -1,5 +1,5 @@
 /**
- * MenulyPay — In-House Native Indian UPI Payment Gateway Engine
+ * ScanoraPay — In-House Native Indian UPI Payment Gateway Engine
  * 
  * Features:
  * 1. Official PhonePe Business Merchant PG v1 (Dynamic QR, Web Pay Page, Mobile Intent)
@@ -11,7 +11,7 @@
 
 import crypto from "node:crypto";
 
-export interface MenulyPayConfig {
+export interface ScanoraPayConfig {
   phonepeMerchantId?: string | undefined;
   phonepeSaltKey?: string | undefined;
   phonepeSaltIndex?: number | undefined;
@@ -23,7 +23,7 @@ export interface MenulyPayConfig {
 
 // Default Kotak VPA
 export const DEFAULT_KOTAK_UPI_ID = "9179878521@kotakbank";
-export const DEFAULT_KOTAK_ACCOUNT_NAME = "Menuly India";
+export const DEFAULT_KOTAK_ACCOUNT_NAME = "Scanora India";
 
 // Official PhonePe Pre-Prod / Sandbox Test Credentials (works out-of-the-box for instant testing)
 export const PHONEPE_SANDBOX_MID = "PGTESTPAYUAT";
@@ -46,7 +46,7 @@ export const PHONEPE_URLS = {
 /**
  * Get active configuration from environment or defaults
  */
-export function getMenulyPayConfig(): MenulyPayConfig {
+export function getScanoraPayConfig(): ScanoraPayConfig {
   const envMid = process.env["PHONEPE_MERCHANT_ID"];
   const envSaltKey = process.env["PHONEPE_SALT_KEY"];
   const envSaltIndex = process.env["PHONEPE_SALT_INDEX"]
@@ -122,7 +122,7 @@ export async function initiatePhonePePayment(params: {
   rawResponse?: any;
   error?: string | undefined;
 }> {
-  const config = getMenulyPayConfig();
+  const config = getScanoraPayConfig();
   const mid = config.phonepeMerchantId || PHONEPE_SANDBOX_MID;
   const saltKey = config.phonepeSaltKey || PHONEPE_SANDBOX_SALT_KEY;
   const saltIndex = config.phonepeSaltIndex || 1;
@@ -212,7 +212,7 @@ export async function queryPhonePeStatus(transactionId: string): Promise<{
   message?: string | undefined;
   rawResponse?: any;
 }> {
-  const config = getMenulyPayConfig();
+  const config = getScanoraPayConfig();
   const mid = config.phonepeMerchantId || PHONEPE_SANDBOX_MID;
   const saltKey = config.phonepeSaltKey || PHONEPE_SANDBOX_SALT_KEY;
   const saltIndex = config.phonepeSaltIndex || 1;

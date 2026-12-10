@@ -13,7 +13,7 @@ const DEFAULT_DEMO_URL = "https://www.menulyindia.online/menu/menuly-official";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Menuly India — Free QR Code Digital Menu Maker for Restaurants, Cafes & Dhabas" },
+      { title: "Scanora India — Free QR Code Digital Menu Maker for Restaurants, Cafes & Dhabas" },
       {
         name: "description",
         content:
@@ -22,12 +22,12 @@ export const Route = createFileRoute("/")({
       {
         name: "keywords",
         content:
-          "digital menu for restaurant India, free QR code menu maker, contactless QR menu card, restaurant menu online, cafe digital menu, dhaba digital menu, QR code table ordering, WhatsApp food ordering, acrylic table stand QR code, Menuly India",
+          "digital menu for restaurant India, free QR code menu maker, contactless QR menu card, restaurant menu online, cafe digital menu, dhaba digital menu, QR code table ordering, WhatsApp food ordering, acrylic table stand QR code, Scanora India",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Menuly India" },
+      { property: "og:site_name", content: "Scanora India" },
       { property: "og:locale", content: "en_IN" },
-      { property: "og:title", content: "Menuly India — #1 QR Digital Menu Platform for Restaurants & Cafes" },
+      { property: "og:title", content: "Scanora India — #1 QR Digital Menu Platform for Restaurants & Cafes" },
       {
         property: "og:description",
         content:
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://www.menulyindia.online/" },
       { property: "og:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Menuly India — Free QR Code Digital Menu Maker for Restaurants" },
+      { name: "twitter:title", content: "Scanora India — Free QR Code Digital Menu Maker for Restaurants" },
       {
         name: "twitter:description",
         content:
@@ -87,7 +87,7 @@ function PhoneMockup() {
               🍽
             </div>
             <div className="min-w-0">
-              <p className="text-[9px] font-black leading-none truncate max-w-[140px]">Menuly HQ (Official Demo)</p>
+              <p className="text-[9px] font-black leading-none truncate max-w-[140px]">Scanora HQ (Official Demo)</p>
               <p className="text-[8px] opacity-70 leading-none mt-0.5">Open · 10 AM – 11 PM</p>
             </div>
           </div>
@@ -176,7 +176,7 @@ function Index() {
             {
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "name": "Menuly India",
+              "name": "Scanora India",
               "url": "https://www.menulyindia.online",
               "potentialAction": {
                 "@type": "SearchAction",
@@ -187,7 +187,7 @@ function Index() {
             {
               "@context": "https://schema.org",
               "@type": "Organization",
-              "name": "Menuly India",
+              "name": "Scanora India",
               "url": "https://www.menulyindia.online",
               "logo": "https://www.menulyindia.online/assets/menuly-logo.png",
               "sameAs": ["https://twitter.com/menulyindia"],
@@ -202,7 +202,7 @@ function Index() {
             {
               "@context": "https://schema.org",
               "@type": "WebApplication",
-              "name": "Menuly - Contactless Digital Menu Maker",
+              "name": "Scanora - Contactless Digital Menu Maker",
               "url": "https://www.menulyindia.online",
               "applicationCategory": "BusinessApplication",
               "operatingSystem": "All",
@@ -224,11 +224,11 @@ function Index() {
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "How do I create a digital QR menu for my restaurant on Menuly?",
+                  "name": "How do I create a digital QR menu for my restaurant on Scanora?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text":
-                      "Creating a digital menu takes under 60 seconds. Sign up for free on Menuly, choose a 1-click starter cuisine pack (Dhaba, Cafe, South Indian, Street Food) or type your dishes, customize your logo and colours, and download your high-resolution QR code instantly.",
+                      "Creating a digital menu takes under 60 seconds. Sign up for free on Scanora, choose a 1-click starter cuisine pack (Dhaba, Cafe, South Indian, Street Food) or type your dishes, customize your logo and colours, and download your high-resolution QR code instantly.",
                   },
                 },
                 {
@@ -251,11 +251,11 @@ function Index() {
                 },
                 {
                   "@type": "Question",
-                  "name": "Can customers place direct food orders on WhatsApp through Menuly?",
+                  "name": "Can customers place direct food orders on WhatsApp through Scanora?",
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text":
-                      "Yes, Menuly features direct 1-tap WhatsApp food ordering. When customers finalize their cart, the exact order summary with table number and dish quantities is sent straight to your restaurant WhatsApp number.",
+                      "Yes, Scanora features direct 1-tap WhatsApp food ordering. When customers finalize their cart, the exact order summary with table number and dish quantities is sent straight to your restaurant WhatsApp number.",
                   },
                 },
                 {
@@ -264,7 +264,7 @@ function Index() {
                   "acceptedAnswer": {
                     "@type": "Answer",
                     "text":
-                      "Yes, Menuly offers an integrated Merchandise Shop with custom-printed acrylic table stands, laser-engraved wooden table tents, wall posters, and waterproof vinyl QR stickers shipped Pan-India with Cash on Delivery and Kotak UPI.",
+                      "Yes, Scanora offers an integrated Merchandise Shop with custom-printed acrylic table stands, laser-engraved wooden table tents, wall posters, and waterproof vinyl QR stickers shipped Pan-India with Cash on Delivery and Kotak UPI.",
                   },
                 },
               ],
@@ -357,7 +357,7 @@ function Index() {
                   See exactly what your <em className="text-primary">customers</em> will see
                 </h2>
                 <p className="mt-3 text-muted-foreground">
-                  Point your phone camera at this QR code — it opens a real Menuly digital menu instantly. No app, no login needed for customers.
+                  Point your phone camera at this QR code — it opens a real Scanora digital menu instantly. No app, no login needed for customers.
                 </p>
               </div>
 
@@ -465,13 +465,13 @@ function Index() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="max-w-xl space-y-2 text-center md:text-left">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                <Compass className="size-3.5" /> Menuly Verified Community
+                <Compass className="size-3.5" /> Scanora Verified Community
               </span>
               <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight">
                 Discover Restaurants with Live Digital Menus
               </h2>
               <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed">
-                Explore cafes, rooftops, pure veg diners, and food shops powered by Menuly. Browse live menus, check real-time dish counts, scan table QRs, and visit dedicated storefronts.
+                Explore cafes, rooftops, pure veg diners, and food shops powered by Scanora. Browse live menus, check real-time dish counts, scan table QRs, and visit dedicated storefronts.
               </p>
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 pt-1 text-xs font-semibold text-foreground">
                 <div className="flex items-center gap-1.5">
@@ -570,7 +570,7 @@ function Index() {
                     {/* Card Body */}
                     <div className="p-3.5 flex-1 flex flex-col justify-between space-y-3">
                       <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed">
-                        {r.description || `Explore digital contactless menu at ${r.name}. Powered by Menuly.`}
+                        {r.description || `Explore digital contactless menu at ${r.name}. Powered by Scanora.`}
                       </p>
 
                       {/* Metrics */}

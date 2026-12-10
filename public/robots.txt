@@ -1,4 +1,4 @@
-# robots.txt for Menuly India (https://www.menulyindia.online)
+# robots.txt for Scanora India (https://www.menulyindia.online)
 User-agent: *
 Allow: /
 Allow: /shop

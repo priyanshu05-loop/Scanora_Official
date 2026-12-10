@@ -1,6 +1,6 @@
 /**
- * Menuly WhatsApp OTP Sender Client
- * Dispatches verification OTPs to diners and restaurant owners via the Menuly WhatsApp Gateway (Baileys/Koyeb).
+ * Scanora WhatsApp OTP Sender Client
+ * Dispatches verification OTPs to diners and restaurant owners via the Scanora WhatsApp Gateway (Baileys/Koyeb).
  * Includes strict safety guards to prevent dispatching test OTPs to random numbers.
  */
 
@@ -76,7 +76,7 @@ export async function sendWhatsAppOtp(
 
   if (restrictToTest && !isAuthorized) {
     console.log("================================================================");
-    console.log("📱 [MENULY WHATSAPP OTP — SAFETY GUARD ACTIVE]");
+    console.log("📱 [SCANORA WHATSAPP OTP — SAFETY GUARD ACTIVE]");
     console.log(`Recipient:   ${formattedPhone} (SIMULATED — Not in test whitelist)`);
     console.log(`Type:        ${type}`);
     console.log(`🔑 OTP:      >>> ${otp} <<<`);

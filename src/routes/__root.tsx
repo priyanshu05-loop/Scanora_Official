@@ -48,7 +48,7 @@ function NotFoundComponent() {
         <div className="flex flex-col items-center gap-3">
           <div className="size-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
           <p className="text-xs font-semibold text-muted-foreground animate-pulse">
-            Loading {pathname.startsWith("/admin") ? "Executive Console" : "Menuly"}...
+            Loading {pathname.startsWith("/admin") ? "Executive Console" : "Scanora"}...
           </p>
         </div>
       </div>
@@ -135,7 +135,7 @@ function NotFoundComponent() {
 
       {/* Footer copyright */}
       <footer className="relative z-10 text-xs text-muted-foreground text-center pt-4">
-        &copy; {new Date().getFullYear()} Menuly. Digital QR menus for restaurants.
+        &copy; {new Date().getFullYear()} Scanora. Digital QR menus for restaurants.
       </footer>
     </div>
   );
@@ -262,7 +262,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Menuly India — Free QR Code Digital Menu Maker for Restaurants, Cafes & Dhabas" },
+      { title: "Scanora India — Free QR Code Digital Menu Maker for Restaurants, Cafes & Dhabas" },
       {
         name: "description",
         content:
@@ -271,15 +271,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "keywords",
         content:
-          "digital menu for restaurant India, free QR code menu maker, contactless QR menu card, restaurant menu online, cafe digital menu, dhaba digital menu, QR code table ordering, WhatsApp food ordering, acrylic table stand QR code, Menuly India",
+          "digital menu for restaurant India, free QR code menu maker, contactless QR menu card, restaurant menu online, cafe digital menu, dhaba digital menu, QR code table ordering, WhatsApp food ordering, acrylic table stand QR code, Scanora India",
       },
-      { name: "author", content: "Menuly India" },
+      { name: "author", content: "Scanora India" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { name: "googlebot", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Menuly India" },
+      { property: "og:site_name", content: "Scanora India" },
       { property: "og:locale", content: "en_IN" },
-      { property: "og:title", content: "Menuly India — #1 QR Digital Menu Platform for Restaurants & Cafes" },
+      { property: "og:title", content: "Scanora India — #1 QR Digital Menu Platform for Restaurants & Cafes" },
       {
         property: "og:description",
         content:
@@ -288,10 +288,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Menuly India — Digital QR Menu Platform for Restaurants" },
+      { property: "og:image:alt", content: "Scanora India — Digital QR Menu Platform for Restaurants" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@menulyindia" },
-      { name: "twitter:title", content: "Menuly India — Free QR Code Digital Menu Maker" },
+      { name: "twitter:title", content: "Scanora India — Free QR Code Digital Menu Maker" },
       {
         name: "twitter:description",
         content:

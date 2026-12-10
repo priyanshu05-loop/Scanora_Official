@@ -1,6 +1,6 @@
 {
-  "name": "Menuly - Contactless Digital Menu",
-  "short_name": "Menuly",
+  "name": "Scanora - Contactless Digital Menu",
+  "short_name": "Scanora",
   "description": "Smart QR contactless menus for restaurants, cafes, and highway dhabas.",
   "start_url": "/",
   "display": "standalone",

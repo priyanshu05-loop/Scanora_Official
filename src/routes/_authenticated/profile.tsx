@@ -58,9 +58,9 @@ export const Route = createFileRoute("/_authenticated/profile")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "My Profile & Account Security — Menuly" },
+      { title: "My Profile & Account Security — Scanora" },
       { name: "description", content: "Manage your restaurant owner profile, update email and password, and review account security." },
-      { property: "og:title", content: "My Profile & Account Security — Menuly" },
+      { property: "og:title", content: "My Profile & Account Security — Scanora" },
     ],
   }),
   component: ProfilePage,
@@ -1205,7 +1205,7 @@ function ProfilePage() {
                   Verify WhatsApp Number
                 </DialogTitle>
                 <DialogDescription className="text-xs text-muted-foreground">
-                  Menuly Security: Verify ownership before saving this mobile number.
+                  Scanora Security: Verify ownership before saving this mobile number.
                 </DialogDescription>
               </div>
             </div>

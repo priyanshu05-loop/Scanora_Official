@@ -9,7 +9,7 @@ import {
   PHONEPE_SANDBOX_SALT_KEY,
 } from "../server/payments/menuly-pay";
 
-describe("MenulyPay In-House Native UPI Payment Gateway Suite", () => {
+describe("ScanoraPay In-House Native UPI Payment Gateway Suite", () => {
   it("calculates correct PhonePe SHA256 checksum for initiate payment", () => {
     const payload = {
       merchantId: PHONEPE_SANDBOX_MID,
@@ -121,12 +121,12 @@ View balance: https://kotak811.com/mbapp/pay
       transactionId: "MNL-TXN-9988",
       orderNumber: "MNL-ORD-9988",
       upiId: "9179878521@kotakbank",
-      accountName: "Menuly India",
+      accountName: "Scanora India",
     });
 
     expect(uri).toContain("pa=9179878521@kotakbank");
     expect(uri).toContain("am=409");
-    expect(uri).toContain("pn=Menuly%20India");
+    expect(uri).toContain("pn=Scanora%20India");
     expect(uri).toContain("tr=MNL-TXN-9988");
     expect(uri).toContain("tn=Order_MNL-ORD-9988");
   });

@@ -28,20 +28,20 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us & Restaurant Support Desk — Menuly India" },
+      { title: "Contact Us & Restaurant Support Desk — Scanora India" },
       {
         name: "description",
         content:
-          "Need help setting up your restaurant digital QR menu or ordering table stands? Contact the Menuly India support team via WhatsApp, phone or email.",
+          "Need help setting up your restaurant digital QR menu or ordering table stands? Contact the Scanora India support team via WhatsApp, phone or email.",
       },
       {
         name: "keywords",
         content:
-          "contact Menuly, Menuly phone number, Menuly customer care, restaurant QR support India, Menuly WhatsApp helpline",
+          "contact Scanora, Scanora phone number, Scanora customer care, restaurant QR support India, Scanora WhatsApp helpline",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Menuly India" },
-      { property: "og:title", content: "Contact & Support Desk — Menuly India" },
+      { property: "og:site_name", content: "Scanora India" },
+      { property: "og:title", content: "Contact & Support Desk — Scanora India" },
       {
         property: "og:description",
         content: "Get rapid assistance with your restaurant digital QR menu setup and table stand orders.",
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:url", content: "https://www.menulyindia.online/contact" },
       { property: "og:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Contact Menuly India Support" },
+      { name: "twitter:title", content: "Contact Scanora India Support" },
       {
         name: "twitter:description",
         content: "Get rapid assistance with your restaurant digital QR menu setup.",
@@ -99,7 +99,7 @@ function ContactPage() {
   const instagramUrl = settings?.instagramUrl || INSTAGRAM_URL;
   const instagramHandle = settings?.instagramHandle || "@menulyofficial";
   const facebookUrl = settings?.facebookUrl || FACEBOOK_URL;
-  const facebookName = settings?.facebookName || "Menuly Official";
+  const facebookName = settings?.facebookName || "Scanora Official";
 
   const [activeTab, setActiveTab] = useState<"support" | "feedback">("support");
 
@@ -150,7 +150,7 @@ function ContactPage() {
           name: supportForm.name.trim(),
           email: supportForm.email.trim(),
           phone: supportForm.phone.trim() || null,
-          restaurantName: supportForm.restaurant.trim() || "Menuly Guest Partner",
+          restaurantName: supportForm.restaurant.trim() || "Scanora Guest Partner",
           category: supportForm.category,
           subject: supportForm.subject.trim() || supportForm.category,
           message: supportForm.message.trim(),
@@ -201,7 +201,7 @@ function ContactPage() {
         body: JSON.stringify({
           name: feedbackForm.name.trim(),
           email: feedbackForm.email.trim() || null,
-          restaurantName: feedbackForm.restaurant.trim() || "Menuly Hospitality",
+          restaurantName: feedbackForm.restaurant.trim() || "Scanora Hospitality",
           rating: feedbackForm.rating,
           category: feedbackForm.category,
           message: feedbackForm.message.trim(),
@@ -301,7 +301,7 @@ function ContactPage() {
         {/* LEFT COLUMN: Channels & Quick Contacts */}
         <aside className="space-y-4">
           <a
-            href={whatsappLink(whatsappNum, "Hi Menuly team, I need support with my restaurant menu.")}
+            href={whatsappLink(whatsappNum, "Hi Scanora team, I need support with my restaurant menu.")}
             target="_blank"
             rel="noreferrer"
             className="group flex items-center gap-4 rounded-2xl border border-border/80 bg-card p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-soft"
@@ -440,7 +440,7 @@ function ContactPage() {
                       <a
                         href={whatsappLink(
                           whatsappNum,
-                          `Hi Menuly team, I just created ticket #${supportSuccessTicket}. Please check it.`
+                          `Hi Scanora team, I just created ticket #${supportSuccessTicket}. Please check it.`
                         )}
                         target="_blank"
                         rel="noreferrer"
@@ -777,7 +777,7 @@ function ContactPage() {
                       id="fbMessage"
                       required
                       rows={4}
-                      placeholder="What do you think of Menuly? How has it helped your business, or what can we improve?"
+                      placeholder="What do you think of Scanora? How has it helped your business, or what can we improve?"
                       value={feedbackForm.message}
                       onChange={(e) => setFeedbackForm({ ...feedbackForm, message: e.target.value })}
                       className="rounded-xl text-sm resize-y"
@@ -787,7 +787,7 @@ function ContactPage() {
                   {/* Recommend Radio/Toggle */}
                   <div className="rounded-2xl border border-border/80 bg-muted/20 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                      <p className="text-xs font-bold text-foreground">Would you recommend Menuly to other restaurateurs?</p>
+                      <p className="text-xs font-bold text-foreground">Would you recommend Scanora to other restaurateurs?</p>
                       <p className="text-[11px] text-muted-foreground">Your recommendation rating helps fellow food business owners.</p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -853,10 +853,10 @@ function ContactPage() {
             "@graph": [
               {
                 "@type": "ContactPage",
-                name: "Contact Menuly India Support",
+                name: "Contact Scanora India Support",
                 url: "https://www.menulyindia.online/contact",
                 description:
-                  "Reach Menuly India restaurant support desk via WhatsApp, email, or feedback portal.",
+                  "Reach Scanora India restaurant support desk via WhatsApp, email, or feedback portal.",
               },
               {
                 "@type": "BreadcrumbList",

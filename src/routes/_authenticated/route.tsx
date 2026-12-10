@@ -130,7 +130,7 @@ function AuthenticatedLayout() {
               return;
             }
             if (data.code === "ACCOUNT_BANNED" || data.isBanned) {
-              setBanReason(data.banReason || data.error || "Your account has been suspended by Menuly Administration.");
+              setBanReason(data.banReason || data.error || "Your account has been suspended by Scanora Administration.");
               setAccountStatus("BANNED");
               return;
             }
@@ -172,20 +172,20 @@ function AuthenticatedLayout() {
           </div>
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-destructive/10 text-destructive">
-              Menuly Official Notice
+              Scanora Official Notice
             </div>
             <h1 className="text-2xl font-bold font-display text-foreground tracking-tight">
               Your Account Has Been Deleted
             </h1>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Menuly Official: Your restaurant account has been deleted by administration. If you believe this is an error or wish to request restoration, please contact Menuly Support.
+              Scanora Official: Your restaurant account has been deleted by administration. If you believe this is an error or wish to request restoration, please contact Scanora Support.
             </p>
           </div>
           <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
             <Button asChild variant="destructive" className="gap-2 rounded-xl">
               <a href="mailto:menulyofficial@gmail.com">
                 <Mail className="size-4" />
-                Contact Menuly Support
+                Contact Scanora Support
               </a>
             </Button>
             <Button
@@ -220,7 +220,7 @@ function AuthenticatedLayout() {
               Account Suspended
             </h1>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              Your Menuly account has been suspended by Administration. You are restricted from accessing dashboard operations.
+              Your Scanora account has been suspended by Administration. You are restricted from accessing dashboard operations.
             </p>
             {banReason && (
               <div className="rounded-xl border border-amber-500/30 bg-muted/40 p-3 text-xs text-foreground/90 font-mono text-left">

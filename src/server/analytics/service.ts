@@ -409,7 +409,7 @@ export async function getExecutiveAnalytics(period: AnalyticsPeriod = "7d"): Pro
       label: "Direct & Organic Navigation",
       visits: sourceCounts["direct"] || 0,
       percent: totalVisits > 0 ? Math.round(((sourceCounts["direct"] || 0) / totalVisits) * 100) : 0,
-      color: "#15803d", // Menuly forest green
+      color: "#15803d", // Scanora forest green
     },
   ].sort((a, b) => b.visits - a.visits);
 
@@ -460,7 +460,7 @@ export async function getExecutiveAnalytics(period: AnalyticsPeriod = "7d"): Pro
       count: topLevelAudience,
       percentOfTop: 100,
       dropoffPercent: 0,
-      description: period === "today" ? "Visitors landed on Menuly today (IST)" : "Visitors landed on Menuly from Meta Ads & campaigns",
+      description: period === "today" ? "Visitors landed on Scanora today (IST)" : "Visitors landed on Scanora from Meta Ads & campaigns",
     },
     {
       stage: "2. Explored Features & Pricing",

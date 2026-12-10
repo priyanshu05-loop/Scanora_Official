@@ -8,7 +8,7 @@ import {
   PRIMARY_TEST_WHATSAPP_PHONE,
 } from "../server/whatsapp/sender";
 
-describe("Menuly OTP Security & Policy Verification Suite", () => {
+describe("Scanora OTP Security & Policy Verification Suite", () => {
   const testEmail = "policy-check@menuly.app";
 
   beforeEach(() => {

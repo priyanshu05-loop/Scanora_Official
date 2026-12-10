@@ -19,7 +19,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 export const Route = createFileRoute("/how-to-use")({
   head: () => ({
     meta: [
-      { title: "How to Create a QR Menu in 5 Minutes — Step-by-Step Guide | Menuly India" },
+      { title: "How to Create a QR Menu in 5 Minutes — Step-by-Step Guide | Scanora India" },
       {
         name: "description",
         content:
@@ -28,11 +28,11 @@ export const Route = createFileRoute("/how-to-use")({
       {
         name: "keywords",
         content:
-          "how to make QR menu for restaurant, create digital menu India, setup QR code food menu, restaurant QR tutorial, offline digital menu dhaba, Menuly guide",
+          "how to make QR menu for restaurant, create digital menu India, setup QR code food menu, restaurant QR tutorial, offline digital menu dhaba, Scanora guide",
       },
       { property: "og:type", content: "article" },
-      { property: "og:site_name", content: "Menuly India" },
-      { property: "og:title", content: "How to Create a Restaurant QR Menu in 5 Minutes — Menuly Guide" },
+      { property: "og:site_name", content: "Scanora India" },
+      { property: "og:title", content: "How to Create a Restaurant QR Menu in 5 Minutes — Scanora Guide" },
       {
         property: "og:description",
         content:
@@ -75,11 +75,11 @@ const offlineSolutions = [
   },
   {
     icon: QrCode,
-    badge: "Built into Menuly",
+    badge: "Built into Scanora",
     title: "2. Offline Plain Text QR Mode",
     subtitle: "Menu text appears directly in phone camera app",
     description:
-      "In Menuly QR Studio, switch to 'Offline Plain Text QR'. This encodes your top categories, dishes, and prices directly inside the QR code pixels. When a customer scans with any smartphone camera (iPhone, Samsung, Xiaomi, Vivo), the camera immediately displays the menu on screen — no web browser, no mobile data, and no recharge needed!",
+      "In Scanora QR Studio, switch to 'Offline Plain Text QR'. This encodes your top categories, dishes, and prices directly inside the QR code pixels. When a customer scans with any smartphone camera (iPhone, Samsung, Xiaomi, Vivo), the camera immediately displays the menu on screen — no web browser, no mobile data, and no recharge needed!",
     benefits: ["Works with 0 mobile data / no recharge", "Native phone camera popup", "Zero dependence on servers"],
   },
   {
@@ -88,7 +88,7 @@ const offlineSolutions = [
     title: "3. PWA & Automatic Device Caching",
     subtitle: "Previously loaded menu stays saved on customer phones",
     description:
-      "Menuly is built with progressive offline caching. When a customer opens your menu, the dishes and prices are automatically cached to their phone storage. If their mobile data fluctuates or disconnects while eating, they can continue browsing categories and dishes seamlessly.",
+      "Scanora is built with progressive offline caching. When a customer opens your menu, the dishes and prices are automatically cached to their phone storage. If their mobile data fluctuates or disconnects while eating, they can continue browsing categories and dishes seamlessly.",
     benefits: ["Zero disruption during network drops", "Ambient offline mode indicator", "Saves mobile data for customers"],
   },
   {
@@ -110,7 +110,7 @@ const faqs: [string, string][] = [
   ["Can I use it on my phone?", "Yes, the whole dashboard works on mobile, tablet and laptop."],
   [
     "What if my dhaba or restaurant has no internet or zero network coverage?",
-    "Use Menuly's built-in 'Offline Plain Text QR' mode in QR Studio, or set up a local ₹800 Wi-Fi hotspot router with no internet connection. When guests scan, the menu appears natively on their phone camera screen without requiring any mobile data pack or SIM recharge.",
+    "Use Scanora's built-in 'Offline Plain Text QR' mode in QR Studio, or set up a local ₹800 Wi-Fi hotspot router with no internet connection. When guests scan, the menu appears natively on their phone camera screen without requiring any mobile data pack or SIM recharge.",
   ],
   [
     "What if a customer has a switched-off phone or dead battery?",
@@ -126,7 +126,7 @@ function HowTo() {
           Setup guide
         </span>
         <h1 className="mt-4 text-4xl sm:text-5xl font-semibold tracking-tight text-foreground">
-          How to use Menuly
+          How to use Scanora
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-base sm:text-lg text-muted-foreground">
           Follow these 6 easy steps — your digital menu will be live in about 5 minutes.
@@ -252,7 +252,7 @@ function HowTo() {
             "@graph": [
               {
                 "@type": "HowTo",
-                name: "How to Create a Restaurant QR Digital Menu on Menuly",
+                name: "How to Create a Restaurant QR Digital Menu on Scanora",
                 description:
                   "Create, customize, and print a contactless QR code menu for your restaurant, cafe, or dhaba in under 5 minutes.",
                 totalTime: "PT5M",
@@ -260,7 +260,7 @@ function HowTo() {
                   {
                     "@type": "HowToStep",
                     name: "Create your free restaurant account",
-                    text: "Sign up with Google, Email, or WhatsApp OTP on Menuly.",
+                    text: "Sign up with Google, Email, or WhatsApp OTP on Scanora.",
                     url: "https://www.menulyindia.online/auth?mode=signup",
                   },
                   {

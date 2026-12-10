@@ -222,7 +222,7 @@ export function LegalLayout({
                 </div>
                 <div>
                   <p className="text-xs font-bold text-foreground">Official Legal Entity</p>
-                  <p className="text-[11px] text-muted-foreground">Menuly Digital Technologies</p>
+                  <p className="text-[11px] text-muted-foreground">Scanora Digital Technologies</p>
                 </div>
               </div>
               <p className="text-[11px] text-muted-foreground leading-relaxed">
@@ -252,7 +252,7 @@ export function LegalLayout({
                   </a>
                 </Button>
                 <Button asChild size="sm" variant="whatsapp" className="w-full text-xs font-bold gap-1.5">
-                  <a href={whatsappLink(whatsappNum, "Hi Menuly team, I have a legal/policy question.")} target="_blank" rel="noreferrer">
+                  <a href={whatsappLink(whatsappNum, "Hi Scanora team, I have a legal/policy question.")} target="_blank" rel="noreferrer">
                     <MessageCircle className="size-3.5" /> WhatsApp Support
                   </a>
                 </Button>

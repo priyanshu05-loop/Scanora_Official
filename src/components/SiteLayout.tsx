@@ -368,7 +368,7 @@ export function SiteFooter() {
   const instagramUrl = settings?.instagramUrl || INSTAGRAM_URL;
   const instagramHandle = settings?.instagramHandle || "@menulyofficial";
   const facebookUrl = settings?.facebookUrl || FACEBOOK_URL;
-  const facebookName = settings?.facebookName || "Menuly Official";
+  const facebookName = settings?.facebookName || "Scanora Official";
 
   return (
     <footer className="relative mt-20 overflow-hidden bg-primary text-primary-foreground">
@@ -426,7 +426,7 @@ export function SiteFooter() {
               href={instagramUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="Menuly on Instagram"
+              aria-label="Scanora on Instagram"
               className="inline-flex items-center gap-2.5 text-sm opacity-85 hover:opacity-100 transition-opacity group"
             >
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-rose-500 via-fuchsia-500 to-amber-400 text-white shadow-xs group-hover:scale-110 transition-transform">
@@ -438,7 +438,7 @@ export function SiteFooter() {
               href={facebookUrl}
               target="_blank"
               rel="noreferrer"
-              aria-label="Menuly on Facebook"
+              aria-label="Scanora on Facebook"
               className="inline-flex items-center gap-2.5 text-sm opacity-85 hover:opacity-100 transition-opacity group"
             >
               <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white shadow-xs group-hover:scale-110 transition-transform">
