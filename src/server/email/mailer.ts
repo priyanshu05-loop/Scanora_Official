@@ -3,7 +3,7 @@ import { renderOtpEmail, type EmailTemplateType } from "./templates";
 
 let transporter: Transporter | null = null;
 
-const OFFICIAL_SCANORA_USER = "menulyofficial@gmail.com";
+const OFFICIAL_SCANORA_USER = "scanoraofficial@gmail.com";
 
 function getTransporter(): Transporter | null {
   if (process.env["NODE_ENV"] === "test" || process.env["VITEST"]) {
@@ -16,7 +16,7 @@ function getTransporter(): Transporter | null {
 
   // Strictly enforce official Scanora account — override any stale personal email from local or Vercel env
   const envUser = process.env["SMTP_USER"]?.trim().toLowerCase();
-  const user = (envUser && !envUser.includes("chetanprajapat")) ? envUser : OFFICIAL_SCANORA_USER;
+  const user = (envUser && !envUser.includes("Priyanshu")) ? envUser : OFFICIAL_SCANORA_USER;
 
   const pass = process.env["SMTP_PASS"]?.replace(/\s+/g, "");
 
@@ -50,7 +50,7 @@ export interface SendOtpResult {
 }
 
 /**
- * Send a branded OTP verification email using Gmail SMTP (menuly@gmail.com)
+ * Send a branded OTP verification email using Gmail SMTP (scanoraofficial@gmail.com)
  */
 export async function sendOtpEmail(
   toEmail: string,
@@ -67,7 +67,7 @@ export async function sendOtpEmail(
   });
 
   const rawFrom = process.env["SMTP_FROM_EMAIL"]?.trim().toLowerCase();
-  const fromEmail = (rawFrom && !rawFrom.includes("chetanprajapat")) ? rawFrom : OFFICIAL_SCANORA_USER;
+  const fromEmail = (rawFrom && !rawFrom.includes("Priyanshu")) ? rawFrom : OFFICIAL_SCANORA_USER;
   const fromName = "Scanora";
   const fromHeader = `"${fromName}" <${fromEmail}>`;
 

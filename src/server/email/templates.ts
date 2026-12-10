@@ -42,12 +42,12 @@ export function renderOtpEmail({
     subject = "Sign in to your Scanora account";
   }
 
-  const siteUrl = "https://www.menulyindia.online";
+  const siteUrl = "https://scanora-official.vercel.app/";
   const termsUrl = `${siteUrl}/terms`;
   const privacyUrl = `${siteUrl}/privacy`;
   const contactUrl = `${siteUrl}/contact`;
-  const logoUrl = `${siteUrl}/assets/menuly-badge.png`;
-  const bannerUrl = `${siteUrl}/assets/menuly-banner.png`;
+  const logoUrl = `${siteUrl}/assets/scanora-badge.png`;
+  const bannerUrl = `${siteUrl}/assets/scanora-banner.png`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
