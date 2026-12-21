@@ -43,7 +43,7 @@ export function isDemoMode(): boolean {
 
 export function setDemoMode(_active: boolean) {
   if (typeof window === "undefined") return;
-  localStorage.removeItem("menuly_demo_mode");
+  localStorage.removeItem("scanora_demo_mode");
 }
 
 export const INITIAL_DEMO_MENU: FullMenu = {
@@ -181,7 +181,7 @@ export const INITIAL_DEMO_MENU: FullMenu = {
 export function getLocalDemoMenu(): FullMenu {
   if (typeof window === "undefined") return INITIAL_DEMO_MENU;
   try {
-    const raw = localStorage.getItem("menuly_demo_menu");
+    const raw = localStorage.getItem("scanora_demo_menu");
     if (raw) return JSON.parse(raw) as FullMenu;
   } catch {
     // fallback
@@ -191,7 +191,7 @@ export function getLocalDemoMenu(): FullMenu {
 
 export function saveLocalDemoMenu(menu: FullMenu) {
   if (typeof window === "undefined") return;
-  localStorage.setItem("menuly_demo_menu", JSON.stringify(menu));
+  localStorage.setItem("scanora_demo_menu", JSON.stringify(menu));
 }
 
 export { type PresetTemplate, STARTER_PRESETS } from "./presets";
@@ -219,17 +219,17 @@ export function applyStarterPreset(presetId: string): FullMenu {
 
 function getAuthHeader(): Record<string, string> {
   if (typeof window === "undefined") return {};
-  const token = localStorage.getItem("menuly_token");
+  const token = localStorage.getItem("scanora_token");
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 /** Loads the signed-in owner's restaurant, creating one on first visit (or returns demo data if in demo mode). */
 export async function loadMyMenu(): Promise<FullMenu> {
-  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("menuly_token")) {
+  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("scanora_token")) {
     return getLocalDemoMenu();
   }
 
-  const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+  const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
   if (!token) {
     if (typeof window !== "undefined") {
       return getLocalDemoMenu();
@@ -260,8 +260,8 @@ export async function loadMyMenu(): Promise<FullMenu> {
 
   if (typeof window !== "undefined") {
     try {
-      localStorage.setItem("menuly_cached_full_menu", JSON.stringify(fullMenu));
-      localStorage.setItem("menuly_cached_full_menu_ts", String(Date.now()));
+      localStorage.setItem("scanora_cached_full_menu", JSON.stringify(fullMenu));
+      localStorage.setItem("scanora_cached_full_menu_ts", String(Date.now()));
     } catch {}
   }
 
@@ -284,7 +284,7 @@ export async function updateRestaurantHelper(updates: {
   qrBg?: string;
   qrCorner?: string;
 }): Promise<void> {
-  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("menuly_token")) {
+  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("scanora_token")) {
     const cur = getLocalDemoMenu();
     cur.restaurant = {
       ...cur.restaurant,
@@ -323,10 +323,10 @@ export const myMenuQuery = queryOptions({
   queryFn: loadMyMenu,
   initialData: () => {
     if (typeof window === "undefined") return undefined;
-    const token = localStorage.getItem("menuly_token");
+    const token = localStorage.getItem("scanora_token");
     if (!token) return undefined;
     try {
-      const cached = localStorage.getItem("menuly_cached_full_menu");
+      const cached = localStorage.getItem("scanora_cached_full_menu");
       if (cached) {
         return JSON.parse(cached) as FullMenu;
       }
@@ -336,7 +336,7 @@ export const myMenuQuery = queryOptions({
   initialDataUpdatedAt: () => {
     if (typeof window === "undefined") return 0;
     try {
-      const ts = localStorage.getItem("menuly_cached_full_menu_ts");
+      const ts = localStorage.getItem("scanora_cached_full_menu_ts");
       return ts ? Number(ts) : 0;
     } catch {
       return 0;
@@ -393,7 +393,7 @@ export async function uploadImage(
 }
 
 export async function renameCategoryHelper(id: string, name: string): Promise<void> {
-  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("menuly_token")) {
+  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("scanora_token")) {
     const cur = getLocalDemoMenu();
     cur.categories = cur.categories.map((c) => (c.id === id ? { ...c, name } : c));
     saveLocalDemoMenu(cur);
@@ -410,7 +410,7 @@ export async function renameCategoryHelper(id: string, name: string): Promise<vo
 }
 
 export async function addCategoryHelper(rid: string, name: string): Promise<Category> {
-  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("menuly_token")) {
+  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("scanora_token")) {
     const cur = getLocalDemoMenu();
     const newCat: Category = {
       id: `cat-${Date.now()}`,
@@ -435,7 +435,7 @@ export async function addCategoryHelper(rid: string, name: string): Promise<Cate
 }
 
 export async function deleteCategoryHelper(id: string): Promise<void> {
-  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("menuly_token")) {
+  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("scanora_token")) {
     const cur = getLocalDemoMenu();
     cur.categories = cur.categories.filter((c) => c.id !== id);
     cur.items = cur.items.filter((i) => i.category_id !== id);
@@ -460,7 +460,7 @@ export async function addDishHelper(dish: {
   description?: string | null | undefined;
   image_url?: string | null | undefined;
 }): Promise<MenuItem> {
-  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("menuly_token")) {
+  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("scanora_token")) {
     const cur = getLocalDemoMenu();
     const newItem: MenuItem = {
       id: `item-${Date.now()}`,
@@ -497,7 +497,7 @@ export async function addDishHelper(dish: {
 }
 
 export async function updateDishHelper(id: string, updates: Partial<MenuItem>): Promise<void> {
-  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("menuly_token")) {
+  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("scanora_token")) {
     const cur = getLocalDemoMenu();
     cur.items = cur.items.map((i) => (i.id === id ? { ...i, ...updates } : i));
     saveLocalDemoMenu(cur);
@@ -525,7 +525,7 @@ export async function updateDishHelper(id: string, updates: Partial<MenuItem>): 
 }
 
 export async function deleteDishHelper(id: string): Promise<void> {
-  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("menuly_token")) {
+  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("scanora_token")) {
     const cur = getLocalDemoMenu();
     cur.items = cur.items.filter((i) => i.id !== id);
     saveLocalDemoMenu(cur);
@@ -542,7 +542,7 @@ export async function deleteDishHelper(id: string): Promise<void> {
 }
 
 export async function toggleItemAvailableHelper(id: string): Promise<void> {
-  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("menuly_token")) {
+  if (isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("scanora_token")) {
     const cur = getLocalDemoMenu();
     cur.items = cur.items.map((i) => (i.id === id ? { ...i, available: !i.available } : i));
     saveLocalDemoMenu(cur);

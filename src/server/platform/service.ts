@@ -23,12 +23,12 @@ export const DEFAULT_PLATFORM_SETTINGS: PlatformSettingsData = {
   maintenanceMode: false,
   strictVegOnly: true,
   supportWhatsApp: "919999999999",
-  supportEmail: "menulyofficial@gmail.com",
+  supportEmail: "scanoraofficial@gmail.com",
   supportHours: "Mon–Sat, 10:00 AM – 7:00 PM IST",
   supportSlaText:
     "All bug reports and tickets submitted via this form are dispatched directly to our priority queue and reviewed by engineers within 2 to 4 business hours.",
-  instagramUrl: "https://www.instagram.com/menulyofficial",
-  instagramHandle: "@menulyofficial",
+  instagramUrl: "https://www.instagram.com/scanoraofficial",
+  instagramHandle: "@scanoraofficial",
   facebookUrl: "https://www.facebook.com/profile.php?id=61595926229139",
   facebookName: "Scanora Official",
   currency: "₹ (INR)",
@@ -36,7 +36,7 @@ export const DEFAULT_PLATFORM_SETTINGS: PlatformSettingsData = {
     "Scan the QR 💥 See the menu 💥 Update prices anytime 💥 Mark sold out in 1 tap 💥 Fast & Responsive 💥 Zero reprinting",
   announcementTickerEnabled: true,
   allowNewSignups: true,
-  demoMenuUrl: "https://www.menulyindia.online/menu/menuly-official",
+  demoMenuUrl: "https://scanora-official.vercel.app/menu/scanora-official",
   defaultStarterPreset: "dhaba",
 };
 

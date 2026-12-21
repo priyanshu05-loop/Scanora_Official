@@ -56,7 +56,7 @@ export async function compareOtp(candidateOtp: string, storedHash: string): Prom
  * Generate a JWT access token
  */
 export function signAccessToken(payload: TokenPayload): string {
-  const secret = process.env["JWT_SECRET"] || "menuly-dev-secret-key-fallback-32chars";
+  const secret = process.env["JWT_SECRET"] || "scanora-dev-secret-key-fallback-32chars";
   const expiresIn = process.env["JWT_EXPIRES_IN"] || "7d";
   return jwt.sign(payload, secret, { expiresIn: expiresIn as "7d" });
 }
@@ -66,7 +66,7 @@ export function signAccessToken(payload: TokenPayload): string {
  */
 export function verifyAccessToken(token: string): TokenPayload | null {
   try {
-    const secret = process.env["JWT_SECRET"] || "menuly-dev-secret-key-fallback-32chars";
+    const secret = process.env["JWT_SECRET"] || "scanora-dev-secret-key-fallback-32chars";
     return jwt.verify(token, secret) as TokenPayload;
   } catch {
     return null;

@@ -1,6 +1,6 @@
-# Menuly Backend & Custom OTP Authentication Setup Guide
+# Scanora Backend & Custom OTP Authentication Setup Guide
 
-This comprehensive guide walks you through setting up **Menuly** with **Supabase PostgreSQL**, **Prisma ORM**, and **Custom Gmail OTP Authentication** using your `menulyoffcial@gmail.com` account.
+This comprehensive guide walks you through setting up **Scanora** with **Supabase PostgreSQL**, **Prisma ORM**, and **Custom Gmail OTP Authentication** using your `scanoraofficial@gmail.com` account.
 
 ---
 
@@ -23,8 +23,8 @@ This comprehensive guide walks you through setting up **Menuly** with **Supabase
 
 - **Database**: Supabase Hosted PostgreSQL with Prisma ORM.
 - **Custom Auth System**: No third-party auth lock-in (zero Supabase Auth/Firebase Auth reliance).
-- **OTP Delivery**: Native Nodemailer transport using Gmail SMTP (`menuly@gmail.com`).
-- **Templates**: Custom Menuly branded responsive HTML emails with professional security badges.
+- **OTP Delivery**: Native Nodemailer transport using Gmail SMTP (`scanora@gmail.com`).
+- **Templates**: Custom Scanora branded responsive HTML emails with professional security badges.
 - **Security**: 
   - Passwords hashed with `bcryptjs` (salt rounds: 10).
   - OTPs hashed with `bcryptjs` before database persistence (raw OTPs never stored in plaintext).
@@ -39,7 +39,7 @@ This comprehensive guide walks you through setting up **Menuly** with **Supabase
 - **Node.js**: `v20.x` or `v22.x` (Recommended: `v22.20.0`)
 - **Package Manager**: `npm` (included with Node.js)
 - **Supabase Account**: Free or Pro tier at [https://supabase.com](https://supabase.com)
-- **Google Account**: Access to `menulyoffcial@gmail.com`
+- **Google Account**: Access to `scanoraofficial@gmail.com`
 
 ---
 
@@ -47,7 +47,7 @@ This comprehensive guide walks you through setting up **Menuly** with **Supabase
 
 1. Go to [https://supabase.com](https://supabase.com) and log in.
 2. Click **New Project**:
-   - **Name**: `menuly` (or your choice)
+   - **Name**: `scanora` (or your choice)
    - **Database Password**: Choose a strong password and **copy it safely**. (You will need this in your connection string).
    - **Region**: Choose the region closest to your customers (e.g., `South Asia (Mumbai)` for India).
    - Click **Create new project** and wait ~1-2 minutes for provisioning.
@@ -70,15 +70,15 @@ This comprehensive guide walks you through setting up **Menuly** with **Supabase
 
 ## Step 2: Generating Gmail App Password for OTPs
 
-To send verification emails securely from `menulyoffcial@gmail.com` without sharing your main Google password:
+To send verification emails securely from `scanoraofficial@gmail.com` without sharing your main Google password:
 
-1. Open your browser and log into `menulyoffcial@gmail.com`.
+1. Open your browser and log into `scanoraofficial@gmail.com`.
 2. Go to **Google Account Settings**: [https://myaccount.google.com/](https://myaccount.google.com/)
 3. Click on the **Security** tab on the left.
 4. Under *"How you sign in to Google"*:
    - Ensure **2-Step Verification** is turned **ON**. (Required by Google to generate App Passwords).
 5. Search for or click on **App passwords**: [https://myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords)
-6. In the App name input, type: `Menuly OTP Backend`
+6. In the App name input, type: `Scanora OTP Backend`
 7. Click **Create**.
 8. A modal will appear showing a **16-character password** (e.g., `abcd efgh ijkl mnop`).
 9. Copy this 16-character code (without spaces: `abcdefghijklmnop`). This is your `SMTP_PASS`.
@@ -104,22 +104,22 @@ DATABASE_URL="postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@aws-0-[REGION]
 DIRECT_URL="postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@aws-0-[REGION].pooler.supabase.com:5432/postgres"
 
 # ==============================================================================
-# 2. GMAIL SMTP CONFIGURATION (menulyoffcial@gmail.com)
+# 2. GMAIL SMTP CONFIGURATION (scanoraofficial@gmail.com)
 # ==============================================================================
 SMTP_HOST="smtp.gmail.com"
 SMTP_PORT=465
 SMTP_SECURE=true
-SMTP_USER="menulyoffcial@gmail.com"
+SMTP_USER="scanoraofficial@gmail.com"
 SMTP_PASS="abcdefghijklmnop" # <-- Paste your 16-char Gmail App Password here
-SMTP_FROM_NAME="Menuly"
-SMTP_FROM_EMAIL="menulyoffcial@gmail.com"
+SMTP_FROM_NAME="Scanora"
+SMTP_FROM_EMAIL="scanoraofficial@gmail.com"
 
 # ==============================================================================
 # 3. JWT & AUTHENTICATION SECURITY
 # ==============================================================================
-JWT_SECRET="menuly-production-super-secret-key-at-least-32-chars-long"
+JWT_SECRET="scanora-production-super-secret-key-at-least-32-chars-long"
 JWT_EXPIRES_IN="7d"
-REFRESH_TOKEN_SECRET="menuly-refresh-token-secret-key-at-least-32-chars-long"
+REFRESH_TOKEN_SECRET="scanora-refresh-token-secret-key-at-least-32-chars-long"
 REFRESH_TOKEN_EXPIRES_IN="30d"
 
 OTP_EXPIRY_MINUTES=10
@@ -129,7 +129,7 @@ OTP_RESEND_COOLDOWN_SECONDS=60
 # ==============================================================================
 # 4. INITIAL SUPER ADMIN CREDENTIALS
 # ==============================================================================
-SUPER_ADMIN_EMAIL="admin@menuly.com"
+SUPER_ADMIN_EMAIL="admin@scanora.com"
 SUPER_ADMIN_PASSWORD="YourSuperSecureAdminPassword123!"
 
 # ==============================================================================
@@ -176,13 +176,13 @@ npm run seed:admin
 Expected Terminal Output:
 ```text
 ==================================================
-🛡️  Menuly Super Admin Provisioning
+🛡️  Scanora Super Admin Provisioning
 ==================================================
-Target Email: admin@menuly.com
-[Super Admin] Created new super admin: admin@menuly.com (Role: SUPER_ADMIN)
+Target Email: admin@scanora.com
+[Super Admin] Created new super admin: admin@scanora.com (Role: SUPER_ADMIN)
 ✅ Super Admin Account Ready:
    ID:    usr-xxxxxxx
-   Email: admin@menuly.com
+   Email: admin@scanora.com
    Role:  SUPER_ADMIN
 ==================================================
 You can now log in at http://localhost:3000/auth
@@ -219,10 +219,10 @@ Response:
 ```json
 {
   "status": "ok",
-  "platform": "Menuly",
+  "platform": "Scanora",
   "timestamp": "2026-10-20T...",
   "database": { "connected": true },
-  "smtp": { "user": "menulyoffcial@gmail.com", "configured": true }
+  "smtp": { "user": "scanoraofficial@gmail.com", "configured": true }
 }
 ```
 
@@ -251,7 +251,7 @@ Response:
 }
 ```
 
-> **Note**: An email with your 6-digit OTP is sent via `menulyoffcial@gmail.com`. If `SMTP_PASS` is empty during local testing, the OTP will be displayed directly in your server terminal log.
+> **Note**: An email with your 6-digit OTP is sent via `scanoraofficial@gmail.com`. If `SMTP_PASS` is empty during local testing, the OTP will be displayed directly in your server terminal log.
 
 ---
 
@@ -271,7 +271,7 @@ Response:
 {
   "success": true,
   "status": 200,
-  "message": "Email verified successfully! Welcome to Menuly.",
+  "message": "Email verified successfully! Welcome to Scanora.",
   "data": {
     "user": {
       "id": "usr-...",
@@ -393,7 +393,7 @@ Invoke-RestMethod -Uri 'http://localhost:3000/api/admin/users' -Method Get -Head
 
 ### 4. `403 Forbidden on /admin`
 - **Cause**: Logged-in user has role `RESTAURANT_OWNER` instead of `SUPER_ADMIN`.
-- **Fix**: Run `npm run seed:admin` to provision an admin account, then log in with `admin@menuly.com`.
+- **Fix**: Run `npm run seed:admin` to provision an admin account, then log in with `admin@scanora.com`.
 
 ---
 

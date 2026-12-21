@@ -57,7 +57,7 @@ export default {
 
       // 0. Dynamic XML Sitemap for search engines (never gated by maintenance)
       if (pathname === "/sitemap.xml" && (request.method === "GET" || request.method === "HEAD")) {
-        const xml = await generateDynamicSitemapXml("https://www.menulyindia.online");
+        const xml = await generateDynamicSitemapXml("https://scanora-official.vercel.app");
         return applySecurityHeaders(
           new Response(request.method === "HEAD" ? null : xml, {
             status: 200,

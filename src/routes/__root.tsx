@@ -285,19 +285,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "High-speed contactless QR menus. No customer app download needed. Update dishes, prices & photos anytime from your phone.",
       },
-      { property: "og:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
+      { property: "og:image", content: "https://scanora-official.vercel.app/assets/scanora-banner.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Scanora India — Digital QR Menu Platform for Restaurants" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@menulyindia" },
+      { name: "twitter:site", content: "@scanoraindia" },
       { name: "twitter:title", content: "Scanora India — Free QR Code Digital Menu Maker" },
       {
         name: "twitter:description",
         content:
           "Create a contactless digital QR menu in under 60 seconds. Live dish updates, WhatsApp ordering & Pan-India printed acrylic QR stands.",
       },
-      { name: "twitter:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
+      { name: "twitter:image", content: "https://scanora-official.vercel.app/assets/scanora-banner.png" },
       { name: "theme-color", content: "#0f5132" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },

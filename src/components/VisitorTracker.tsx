@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useRouterState } from "@tanstack/react-router";
 
-const SESSION_KEY = "menuly_vid";
-const CAMPAIGN_KEY = "menuly_campaign_data";
+const SESSION_KEY = "scanora_vid";
+const CAMPAIGN_KEY = "scanora_campaign_data";
 
 export function VisitorTracker() {
   const routerState = useRouterState();

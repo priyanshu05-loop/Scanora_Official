@@ -477,13 +477,13 @@ export function printReceipt(order: ReceiptOrderData, restaurant: ReceiptRestaur
 
   // Method 1: Invisible iframe for seamless, 1-page clean printing
   try {
-    const existing = document.getElementById("menuly-receipt-print-frame");
+    const existing = document.getElementById("scanora-receipt-print-frame");
     if (existing) {
       existing.remove();
     }
 
     const iframe = document.createElement("iframe");
-    iframe.setAttribute("id", "menuly-receipt-print-frame");
+    iframe.setAttribute("id", "scanora-receipt-print-frame");
     iframe.style.position = "fixed";
     iframe.style.right = "0";
     iframe.style.bottom = "0";

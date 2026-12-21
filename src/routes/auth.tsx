@@ -160,9 +160,9 @@ function AuthPage() {
       return;
     }
 
-    const token = localStorage.getItem("menuly_token");
+    const token = localStorage.getItem("scanora_token");
     if (token) {
-      const userStr = localStorage.getItem("menuly_user");
+      const userStr = localStorage.getItem("scanora_user");
       let destination = safeSearchRedirect || "/dashboard";
       try {
         const u = userStr ? JSON.parse(userStr) : null;
@@ -364,9 +364,9 @@ function AuthPage() {
 
   const saveAuthSession = (token: string, user: unknown) => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("menuly_token", token);
-      localStorage.setItem("menuly_user", JSON.stringify(user));
-      document.cookie = `menuly_token=${encodeURIComponent(token)}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
+      localStorage.setItem("scanora_token", token);
+      localStorage.setItem("scanora_user", JSON.stringify(user));
+      document.cookie = `scanora_token=${encodeURIComponent(token)}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
     }
   };
 

@@ -30,7 +30,7 @@ export interface StoredOtp {
 }
 
 // Pre-seed dev store with default Super Admin so local tests and dashboard access work out of the box
-const defaultAdminEmail = (process.env["SUPER_ADMIN_EMAIL"] || "admin@menuly.com").toLowerCase().trim();
+const defaultAdminEmail = (process.env["SUPER_ADMIN_EMAIL"] || "admin@scanora.com").toLowerCase().trim();
 const defaultAdminPass = process.env["SUPER_ADMIN_PASSWORD"] || "AdminPassword123!";
 const defaultAdminHash = bcrypt.hashSync(defaultAdminPass, 10);
 

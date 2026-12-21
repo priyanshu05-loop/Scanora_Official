@@ -82,7 +82,7 @@ export function AiMenuScannerModal({
 
   const getAuthHeader = () => {
     if (typeof window === "undefined") return {};
-    const token = localStorage.getItem("menuly_token");
+    const token = localStorage.getItem("scanora_token");
     return token ? { Authorization: `Bearer ${token}` } : {};
   };
 
@@ -334,8 +334,8 @@ export function AiMenuScannerModal({
 
       // Clear client caches so live menu refreshes everywhere immediately
       if (typeof window !== "undefined") {
-        localStorage.removeItem("menuly_cached_full_menu");
-        localStorage.removeItem("menuly_cached_full_menu_ts");
+        localStorage.removeItem("scanora_cached_full_menu");
+        localStorage.removeItem("scanora_cached_full_menu_ts");
       }
       await qc.invalidateQueries({ queryKey: myMenuQuery.queryKey });
       await qc.refetchQueries({ queryKey: myMenuQuery.queryKey });

@@ -8,7 +8,7 @@ import { AnimatedQR } from "@/components/AnimatedQR";
 import { getOptimizedBannerUrl, getDefaultBanner } from "@/lib/banner-presets";
 import hero from "@/assets/hero.png";
 
-const DEFAULT_DEMO_URL = "https://www.menulyindia.online/menu/menuly-official";
+const DEFAULT_DEMO_URL = "https://scanora-official.vercel.app/menu/scanora-official";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,8 +33,8 @@ export const Route = createFileRoute("/")({
         content:
           "Boost dine-in revenue and delight guests with high-speed digital QR menus. No customer app download needed. Update dishes, prices & photos anytime from your phone.",
       },
-      { property: "og:url", content: "https://www.menulyindia.online/" },
-      { property: "og:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
+      { property: "og:url", content: "https://scanora-official.vercel.app/" },
+      { property: "og:image", content: "https://scanora-official.vercel.app/assets/scanora-banner.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Scanora India — Free QR Code Digital Menu Maker for Restaurants" },
       {
@@ -42,10 +42,10 @@ export const Route = createFileRoute("/")({
         content:
           "Create a stunning contactless digital QR menu in 60 seconds. Live dish updates, WhatsApp ordering & Pan-India printed acrylic QR stands.",
       },
-      { name: "twitter:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
+      { name: "twitter:image", content: "https://scanora-official.vercel.app/assets/scanora-banner.png" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.menulyindia.online/" },
+      { rel: "canonical", href: "https://scanora-official.vercel.app/" },
     ],
   }),
   component: Index,
@@ -177,10 +177,10 @@ function Index() {
               "@context": "https://schema.org",
               "@type": "WebSite",
               "name": "Scanora India",
-              "url": "https://www.menulyindia.online",
+              "url": "https://scanora-official.vercel.app",
               "potentialAction": {
                 "@type": "SearchAction",
-                "target": "https://www.menulyindia.online/restaurants?q={search_term_string}",
+                "target": "https://scanora-official.vercel.app/restaurants?q={search_term_string}",
                 "query-input": "required name=search_term_string",
               },
             },
@@ -188,9 +188,9 @@ function Index() {
               "@context": "https://schema.org",
               "@type": "Organization",
               "name": "Scanora India",
-              "url": "https://www.menulyindia.online",
-              "logo": "https://www.menulyindia.online/assets/menuly-logo.png",
-              "sameAs": ["https://twitter.com/menulyindia"],
+              "url": "https://scanora-official.vercel.app",
+              "logo": "https://scanora-official.vercel.app/assets/scanora-logo.png",
+              "sameAs": ["https://twitter.com/scanoraindia"],
               "contactPoint": {
                 "@type": "ContactPoint",
                 "telephone": "+91-9179878521",
@@ -203,7 +203,7 @@ function Index() {
               "@context": "https://schema.org",
               "@type": "WebApplication",
               "name": "Scanora - Contactless Digital Menu Maker",
-              "url": "https://www.menulyindia.online",
+              "url": "https://scanora-official.vercel.app",
               "applicationCategory": "BusinessApplication",
               "operatingSystem": "All",
               "browserRequirements": "Requires JavaScript. Requires HTML5.",

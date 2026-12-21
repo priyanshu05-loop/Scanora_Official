@@ -29,7 +29,7 @@ export function getSafeRedirectPath(raw: string | null | undefined, fallback = "
   }
 
   try {
-    const sentinel = "https://menulyindia.online";
+    const sentinel = "https://scanora-official.vercel.app";
     const parsed = new URL(trimmed, sentinel);
     if (parsed.origin !== sentinel) {
       return fallback;

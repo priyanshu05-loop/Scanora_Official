@@ -41,10 +41,10 @@ export function applySecurityHeaders(response: Response, request?: Request): Res
 
 export function buildSessionCookieHeader(token: string, request?: Request): string {
   const secureFlag = isSecureRequest(request) ? "; Secure" : "";
-  return `menuly_token=${encodeURIComponent(token)}; Path=/; Max-Age=${7 * 24 * 60 * 60}; SameSite=Lax${secureFlag}`;
+  return `scanora_token=${encodeURIComponent(token)}; Path=/; Max-Age=${7 * 24 * 60 * 60}; SameSite=Lax${secureFlag}`;
 }
 
 export function buildClearSessionCookieHeader(request?: Request): string {
   const secureFlag = isSecureRequest(request) ? "; Secure" : "";
-  return `menuly_token=; Path=/; Max-Age=0; SameSite=Lax${secureFlag}`;
+  return `scanora_token=; Path=/; Max-Age=0; SameSite=Lax${secureFlag}`;
 }

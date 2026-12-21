@@ -47,18 +47,18 @@ export const Route = createFileRoute("/restaurants/")({
         property: "og:description",
         content: "Explore live digital menus, food prices and locations from verified restaurants across India.",
       },
-      { property: "og:url", content: "https://www.menulyindia.online/restaurants" },
-      { property: "og:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
+      { property: "og:url", content: "https://scanora-official.vercel.app/restaurants" },
+      { property: "og:image", content: "https://scanora-official.vercel.app/assets/scanora-banner.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Explore Verified Restaurants & Live Digital Menus — Scanora" },
       {
         name: "twitter:description",
         content: "Explore live digital menus and food prices from verified restaurants across India.",
       },
-      { name: "twitter:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
+      { name: "twitter:image", content: "https://scanora-official.vercel.app/assets/scanora-banner.png" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.menulyindia.online/restaurants" },
+      { rel: "canonical", href: "https://scanora-official.vercel.app/restaurants" },
     ],
   }),
   component: RestaurantCommunityPage,
@@ -600,15 +600,15 @@ function RestaurantCommunityPage() {
                 {
                   "@type": "CollectionPage",
                   name: `Verified Restaurants & Live QR Digital Menus — ${APP_NAME}`,
-                  url: "https://www.menulyindia.online/restaurants",
+                  url: "https://scanora-official.vercel.app/restaurants",
                   description:
                     "Explore live digital menus, food prices, locations, and QR storefronts from verified restaurants, cafes, and dhabas across India.",
                 },
                 {
                   "@type": "BreadcrumbList",
                   itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.menulyindia.online/" },
-                    { "@type": "ListItem", position: 2, name: "Restaurants", item: "https://www.menulyindia.online/restaurants" },
+                    { "@type": "ListItem", position: 1, name: "Home", item: "https://scanora-official.vercel.app/" },
+                    { "@type": "ListItem", position: 2, name: "Restaurants", item: "https://scanora-official.vercel.app/restaurants" },
                   ],
                 },
               ],

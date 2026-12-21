@@ -87,7 +87,7 @@ class OrdersSyncManager {
   constructor() {
     if (typeof window !== "undefined") {
       try {
-        const stored = sessionStorage.getItem("menuly_announced_voice_ids");
+        const stored = sessionStorage.getItem("scanora_announced_voice_ids");
         if (stored) {
           const parsed = JSON.parse(stored);
           if (Array.isArray(parsed)) {
@@ -97,7 +97,7 @@ class OrdersSyncManager {
       } catch {}
 
       try {
-        const resolved = sessionStorage.getItem("menuly_resolved_service_calls");
+        const resolved = sessionStorage.getItem("scanora_resolved_service_calls");
         if (resolved) {
           const parsed = JSON.parse(resolved);
           if (Array.isArray(parsed)) {
@@ -112,14 +112,14 @@ class OrdersSyncManager {
     if (typeof window === "undefined") return;
     try {
       sessionStorage.setItem(
-        "menuly_announced_voice_ids",
+        "scanora_announced_voice_ids",
         JSON.stringify(Array.from(this.announcedIds).slice(-250))
       );
     } catch {}
 
     try {
       sessionStorage.setItem(
-        "menuly_resolved_service_calls",
+        "scanora_resolved_service_calls",
         JSON.stringify(Array.from(this.optimisticResolvedCalls.keys()).slice(-100))
       );
     } catch {}
@@ -127,7 +127,7 @@ class OrdersSyncManager {
 
   private getAuthHeader(): Record<string, string> {
     if (typeof window === "undefined") return {};
-    const token = localStorage.getItem("menuly_token");
+    const token = localStorage.getItem("scanora_token");
     return token ? { Authorization: `Bearer ${token}` } : {};
   }
 
@@ -193,7 +193,7 @@ class OrdersSyncManager {
     if (this.isPolling) return;
     if (typeof window === "undefined") return;
 
-    const token = localStorage.getItem("menuly_token");
+    const token = localStorage.getItem("scanora_token");
     if (!token) return;
 
     this.isPolling = true;

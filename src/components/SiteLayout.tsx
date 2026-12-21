@@ -98,10 +98,10 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setHasSession(Boolean(localStorage.getItem("menuly_token")));
+      setHasSession(Boolean(localStorage.getItem("scanora_token")));
       try {
-        const u = JSON.parse(localStorage.getItem("menuly_user") || "{}");
-        setIsSuperAdmin(u?.role === "SUPER_ADMIN" || u?.email === "menulyofficial@gmail.com");
+        const u = JSON.parse(localStorage.getItem("scanora_user") || "{}");
+        setIsSuperAdmin(u?.role === "SUPER_ADMIN" || u?.email === "scanoraofficial@gmail.com");
       } catch {
         setIsSuperAdmin(false);
       }
@@ -157,12 +157,12 @@ export function SiteHeader() {
 
   const signOut = () => {
     if (typeof window !== "undefined") {
-      localStorage.removeItem("menuly_token");
-      localStorage.removeItem("menuly_user");
-      localStorage.removeItem("menuly_demo_mode");
-      localStorage.removeItem("menuly_demo_menu");
-      sessionStorage.removeItem("menuly_admin_auth");
-      document.cookie = "menuly_token=; path=/; max-age=0";
+      localStorage.removeItem("scanora_token");
+      localStorage.removeItem("scanora_user");
+      localStorage.removeItem("scanora_demo_mode");
+      localStorage.removeItem("scanora_demo_menu");
+      sessionStorage.removeItem("scanora_admin_auth");
+      document.cookie = "scanora_token=; path=/; max-age=0";
     }
     setHasSession(false);
     navigate({ to: "/auth", replace: true });
@@ -366,7 +366,7 @@ export function SiteFooter() {
   const whatsappNum = settings?.supportWhatsApp || SUPPORT_WHATSAPP;
   const supportEmail = settings?.supportEmail || SUPPORT_EMAIL;
   const instagramUrl = settings?.instagramUrl || INSTAGRAM_URL;
-  const instagramHandle = settings?.instagramHandle || "@menulyofficial";
+  const instagramHandle = settings?.instagramHandle || "@scanoraofficial";
   const facebookUrl = settings?.facebookUrl || FACEBOOK_URL;
   const facebookName = settings?.facebookName || "Scanora Official";
 
@@ -400,7 +400,7 @@ export function SiteFooter() {
                 type="button"
                 onClick={() => {
                   if (typeof window !== "undefined") {
-                    window.dispatchEvent(new Event("menuly-open-cookie-banner"));
+                    window.dispatchEvent(new Event("scanora-open-cookie-banner"));
                   }
                 }}
                 className="opacity-85 hover:opacity-100 hover:underline text-left cursor-pointer"

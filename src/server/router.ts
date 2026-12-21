@@ -110,10 +110,10 @@ function isOriginAllowed(origin: string | null): boolean {
     const parsed = new URL(origin);
     const host = parsed.hostname.toLowerCase();
     if (host === "localhost" || host === "127.0.0.1") return true;
-    if (host === "menuly.app" || host.endsWith(".menuly.app")) return true;
-    if (host === "menuly.in" || host.endsWith(".menuly.in")) return true;
-    if (host === "menulyindia.online" || host.endsWith(".menulyindia.online")) return true;
-    if (host === "menuly-app-blush.vercel.app" || (host.startsWith("menuly-") && host.endsWith(".vercel.app"))) {
+    if (host === "scanora.app" || host.endsWith(".scanora.app")) return true;
+    if (host === "scanora.in" || host.endsWith(".scanora.in")) return true;
+    if (host === "scanora-official.vercel.app" || host.endsWith(".scanora-official.vercel.app")) return true;
+    if (host === "scanora-app-blush.vercel.app" || (host.startsWith("scanora-") && host.endsWith(".vercel.app"))) {
       return true;
     }
     return false;
@@ -168,7 +168,7 @@ function extractBearerToken(req: Request): string | null {
   // Also check cookie if present
   const cookie = req.headers.get("cookie");
   if (cookie) {
-    const match = cookie.match(/menuly_token=([^;]+)/);
+    const match = cookie.match(/scanora_token=([^;]+)/);
     if (match && match[1]) return decodeURIComponent(match[1]);
   }
   return null;
@@ -1332,7 +1332,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
           userId,
           restaurantId,
           restaurantName: (body.restaurantName?.trim() || body.restaurant?.trim() || "Scanora Guest / Partner").slice(0, 150),
-          ownerEmail: (body.ownerEmail?.trim() || body.email?.trim() || "menulyofficial@gmail.com").slice(0, 150),
+          ownerEmail: (body.ownerEmail?.trim() || body.email?.trim() || "scanoraofficial@gmail.com").slice(0, 150),
           ownerPhone: (body.ownerPhone?.trim() || body.phone?.trim() || "").slice(0, 30) || null,
           category: (body.category || "General Support").slice(0, 100),
           subject: subjectContent,
@@ -1385,11 +1385,11 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
         createdAt: new Date().toISOString(),
       };
 
-      // 1. Store in PlatformSetting under key "menuly_feedbacks"
+      // 1. Store in PlatformSetting under key "scanora_feedbacks"
       let existingFeedbacks: any[] = [];
       try {
         const setting = await prisma.platformSetting.findUnique({
-          where: { key: "menuly_feedbacks" },
+          where: { key: "scanora_feedbacks" },
         });
         if (setting && Array.isArray(setting.value)) {
           existingFeedbacks = setting.value;
@@ -1400,9 +1400,9 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
 
       const updatedFeedbacks = [feedbackItem, ...existingFeedbacks];
       await prisma.platformSetting.upsert({
-        where: { key: "menuly_feedbacks" },
+        where: { key: "scanora_feedbacks" },
         create: {
-          key: "menuly_feedbacks",
+          key: "scanora_feedbacks",
           value: updatedFeedbacks,
         },
         update: {
@@ -1416,7 +1416,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
           data: {
             id: `TKT-${feedbackId.slice(-6)}`,
             restaurantName: feedbackItem.restaurantName,
-            ownerEmail: feedbackItem.email || "feedback@menuly.app",
+            ownerEmail: feedbackItem.email || "feedback@scanora.app",
             ownerPhone: feedbackItem.phone,
             category: "Customer Feedback",
             subject: `[${rating}★ Feedback] ${feedbackItem.category}`,
@@ -1903,7 +1903,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
 
       // POST /api/admin/users/update-role
       if (pathname === "/api/admin/users/update-role" && request.method === "POST") {
-        if (payload.email !== "menulyofficial@gmail.com") {
+        if (payload.email !== "scanoraofficial@gmail.com") {
           return json({ error: "Access Denied: Only the Master Platform Administrator can assign or modify administrative roles." }, 403);
         }
 
@@ -1917,7 +1917,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
         const target = await prisma.user.findUnique({ where: { id: body.userId } });
         if (!target) return json({ error: "User not found" }, 404);
 
-        if (target.email === "menulyofficial@gmail.com" && body.role !== "SUPER_ADMIN") {
+        if (target.email === "scanoraofficial@gmail.com" && body.role !== "SUPER_ADMIN") {
           return json({ error: "Primary Platform Administrator cannot be demoted." }, 403);
         }
 
@@ -1931,7 +1931,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
 
       // POST /api/admin/users/delete (Soft delete -> Moves account & restaurant to Trash for 30 days)
       if (pathname === "/api/admin/users/delete" && request.method === "POST") {
-        if (payload.email !== "menulyofficial@gmail.com") {
+        if (payload.email !== "scanoraofficial@gmail.com") {
           return json({ error: "Access Denied: Only the Master Platform Administrator can delete user accounts." }, 403);
         }
 
@@ -1941,7 +1941,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
         const target = await prisma.user.findUnique({ where: { id: body.userId } });
         if (!target) return json({ error: "User not found" }, 404);
 
-        if (target.email === "menulyofficial@gmail.com") {
+        if (target.email === "scanoraofficial@gmail.com") {
           return json({ error: "Primary Platform Administrator cannot be deleted." }, 403);
         }
         if (target.id === payload.userId) {
@@ -1969,7 +1969,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
 
       // POST /api/admin/users/ban (Suspend or Unsuspend User Account)
       if (pathname === "/api/admin/users/ban" && request.method === "POST") {
-        if (payload.email !== "menulyofficial@gmail.com" && payload.role !== "SUPER_ADMIN") {
+        if (payload.email !== "scanoraofficial@gmail.com" && payload.role !== "SUPER_ADMIN") {
           return json({ error: "Access Denied: Only Platform Administrators can suspend accounts." }, 403);
         }
 
@@ -1979,7 +1979,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
         const target = await prisma.user.findUnique({ where: { id: body.userId } });
         if (!target) return json({ error: "User not found" }, 404);
 
-        if (target.email === "menulyofficial@gmail.com") {
+        if (target.email === "scanoraofficial@gmail.com") {
           return json({ error: "Primary Platform Administrator cannot be suspended." }, 403);
         }
 
@@ -2009,7 +2009,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
 
       // POST /api/admin/users/update-phone (Super Admin direct phone update or removal without OTP)
       if (pathname === "/api/admin/users/update-phone" && request.method === "POST") {
-        if (payload.email !== "menulyofficial@gmail.com" && payload.role !== "SUPER_ADMIN") {
+        if (payload.email !== "scanoraofficial@gmail.com" && payload.role !== "SUPER_ADMIN") {
           return json({ error: "Access Denied: Only Platform Administrators can manage user phone numbers directly." }, 403);
         }
 
@@ -2167,7 +2167,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
 
       // POST /api/admin/trash/purge (Immediate permanent hard delete)
       if (pathname === "/api/admin/trash/purge" && request.method === "POST") {
-        if (payload.email !== "menulyofficial@gmail.com") {
+        if (payload.email !== "scanoraofficial@gmail.com") {
           return json({ error: "Access Denied: Only Master Admin can permanently purge records." }, 403);
         }
 
@@ -2177,7 +2177,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
         const target = await prisma.user.findUnique({ where: { id: body.userId } });
         if (!target) return json({ error: "User not found" }, 404);
 
-        if (target.email === "menulyofficial@gmail.com") {
+        if (target.email === "scanoraofficial@gmail.com") {
           return json({ error: "Primary Platform Administrator cannot be purged." }, 403);
         }
 
@@ -2194,7 +2194,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
 
       // POST /api/admin/restaurants/delete
       if (pathname === "/api/admin/restaurants/delete" && request.method === "POST") {
-        const isMasterAdmin = payload.role === "SUPER_ADMIN" || payload.email?.toLowerCase().trim() === "menulyofficial@gmail.com";
+        const isMasterAdmin = payload.role === "SUPER_ADMIN" || payload.email?.toLowerCase().trim() === "scanoraofficial@gmail.com";
         if (!isMasterAdmin) {
           return json({ error: "Access Denied: Only the Master Platform Administrator can delete restaurants." }, 403);
         }
@@ -2266,7 +2266,7 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
         let feedbacks: any[] = [];
         try {
           const setting = await prisma.platformSetting.findUnique({
-            where: { key: "menuly_feedbacks" },
+            where: { key: "scanora_feedbacks" },
           });
           if (setting && Array.isArray(setting.value)) {
             feedbacks = setting.value;
@@ -2314,12 +2314,12 @@ export async function handleApiRoute(request: Request): Promise<Response | null>
         if (!body.id) return json({ error: "Feedback ID required" }, 400);
 
         const setting = await prisma.platformSetting.findUnique({
-          where: { key: "menuly_feedbacks" },
+          where: { key: "scanora_feedbacks" },
         });
         if (setting && Array.isArray(setting.value)) {
           const filtered = setting.value.filter((f: any) => f.id !== body.id);
           await prisma.platformSetting.update({
-            where: { key: "menuly_feedbacks" },
+            where: { key: "scanora_feedbacks" },
             data: { value: filtered },
           });
         }

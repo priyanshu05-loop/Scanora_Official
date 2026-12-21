@@ -12,8 +12,8 @@ type MenuSearch = {
   table?: string | undefined;
 };
 
-const CACHE_PREFIX = "menuly_cached_menu_";
-const CACHE_TIME_PREFIX = "menuly_cached_menu_time_";
+const CACHE_PREFIX = "scanora_cached_menu_";
+const CACHE_TIME_PREFIX = "scanora_cached_menu_time_";
 
 function MenuComponent() {
   const menu = Route.useLoaderData();
@@ -49,7 +49,7 @@ function MenuComponent() {
       "@context": "https://schema.org",
       "@type": "Restaurant",
       "name": r.name,
-      "url": `https://www.menulyindia.online/menu/${r.slug}`,
+      "url": `https://scanora-official.vercel.app/menu/${r.slug}`,
       "telephone": r.phone || undefined,
       "servesCuisine": r.isPureVeg ? "Pure Vegetarian" : "Multi-Cuisine",
       "image": r.cover_url || r.logo_url || undefined,
@@ -183,8 +183,8 @@ export const Route = createFileRoute("/menu/$slug")({
       ? `Browse live food menu, prices, and specials for ${name}${address}. Instant contactless ordering on Scanora.`
       : "Explore contactless food menu and dish prices.";
     const slug = r?.slug ?? "";
-    const canonicalUrl = `https://www.menulyindia.online/menu/${slug}`;
-    const cover = r?.cover_url || r?.logo_url || "https://www.menulyindia.online/assets/menuly-banner.png";
+    const canonicalUrl = `https://scanora-official.vercel.app/menu/${slug}`;
+    const cover = r?.cover_url || r?.logo_url || "https://scanora-official.vercel.app/assets/scanora-banner.png";
 
     return {
       meta: [
@@ -278,7 +278,7 @@ function MenuNotFound() {
       {/* Footer */}
       <footer className="relative z-10 text-xs text-muted-foreground text-center pt-4">
         <a
-          href="https://www.menulyindia.online/"
+          href="https://scanora-official.vercel.app/"
           target="_blank"
           rel="noreferrer"
           className="hover:text-primary transition-colors inline-block"

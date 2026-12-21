@@ -17,7 +17,7 @@ export const Route = createFileRoute("/privacy")({
       },
     ],
     links: [
-      { rel: "canonical", href: "https://www.menulyindia.online/privacy" },
+      { rel: "canonical", href: "https://scanora-official.vercel.app/privacy" },
     ],
   }),
   component: PrivacyPolicyPage,
@@ -61,8 +61,8 @@ function PrivacyPolicyPage() {
         <p>
           Welcome to {APP_NAME} ("<strong>Company</strong>", "<strong>we</strong>", "<strong>our</strong>", or "<strong>us</strong>").
           This Privacy Policy explains how {APP_NAME} collects, utilizes, discloses, stores, and protects information when you access or use our website (
-          <a href="https://www.menulyindia.online" className="text-primary hover:underline font-medium">
-            www.menulyindia.online
+          <a href="https://scanora-official.vercel.app" className="text-primary hover:underline font-medium">
+            scanora-official.vercel.app
           </a>
           ), our cloud-based restaurant administrative console, our digital menu viewers, and our QR table stand ordering solutions (collectively, the "<strong>Services</strong>").
         </p>
@@ -175,10 +175,10 @@ function PrivacyPolicyPage() {
         </p>
         <ul className="list-disc pl-5 space-y-1">
           <li>
-            <code>menuly_token</code>: Secure authentication token stored in an encrypted cookie / localStorage to preserve your login session.
+            <code>scanora_token</code>: Secure authentication token stored in an encrypted cookie / localStorage to preserve your login session.
           </li>
           <li>
-            <code>menuly_user</code>: Minimal profile caching to eliminate redundant database queries and ensure lightning-fast dashboard navigation.
+            <code>scanora_user</code>: Minimal profile caching to eliminate redundant database queries and ensure lightning-fast dashboard navigation.
           </li>
           <li>
             <strong>Zero Invasive Tracking:</strong> We do not deploy third-party advertising cookies, cross-site trackers, or surveillance pixels that follow users across the internet.

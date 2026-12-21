@@ -14,7 +14,7 @@ import {
   verifyPhonePeWebhookSignature,
   getScanoraPayConfig,
   PHONEPE_SANDBOX_SALT_KEY,
-} from "../payments/menuly-pay";
+} from "../payments/scanora-pay";
 
 // Key constants for PlatformSetting JSON storage
 const SETTING_KEY_PRODUCTS = "shop_products";

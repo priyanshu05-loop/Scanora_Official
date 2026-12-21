@@ -62,7 +62,7 @@ export function getScanoraPayConfig(): ScanoraPayConfig {
     appBaseUrl:
       process.env["APP_URL"] ||
       process.env["VERCEL_URL"] ||
-      "https://menulyindia.online",
+      "https://scanora-official.vercel.app",
     kotakUpiId: process.env["KOTAK_UPI_ID"] || DEFAULT_KOTAK_UPI_ID,
     kotakAccountName: process.env["KOTAK_ACCOUNT_NAME"] || DEFAULT_KOTAK_ACCOUNT_NAME,
   };
@@ -135,7 +135,7 @@ export async function initiatePhonePePayment(params: {
 
   const baseUrl = config.appBaseUrl?.startsWith("http")
     ? config.appBaseUrl
-    : `https://${config.appBaseUrl || "menulyindia.online"}`;
+    : `https://${config.appBaseUrl || "scanora-official.vercel.app"}`;
 
   const callbackUrl =
     params.callbackUrl || `${baseUrl}/api/shop/payments/phonepe-webhook`;

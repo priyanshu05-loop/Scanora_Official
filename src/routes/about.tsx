@@ -55,18 +55,18 @@ export const Route = createFileRoute("/about")({
         content:
           "Helping local food brands go digital simply: instant camera scan, real-time price updates, zero reprint costs, and direct WhatsApp ordering.",
       },
-      { property: "og:url", content: "https://www.menulyindia.online/about" },
-      { property: "og:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
+      { property: "og:url", content: "https://scanora-official.vercel.app/about" },
+      { property: "og:image", content: "https://scanora-official.vercel.app/assets/scanora-banner.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "About Scanora India — Smart Digital QR Menus" },
       {
         name: "twitter:description",
         content: "Helping Indian restaurants, cafes & dhabas thrive with high-speed digital menus.",
       },
-      { name: "twitter:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
+      { name: "twitter:image", content: "https://scanora-official.vercel.app/assets/scanora-banner.png" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.menulyindia.online/about" },
+      { rel: "canonical", href: "https://scanora-official.vercel.app/about" },
     ],
   }),
   component: About,
@@ -695,15 +695,15 @@ function About() {
               {
                 "@type": "AboutPage",
                 name: "About Scanora India",
-                url: "https://www.menulyindia.online/about",
+                url: "https://scanora-official.vercel.app/about",
                 description:
                   "How Scanora empowers Indian restaurants, cafes, and dhabas with zero-commission digital QR menus and table ordering.",
               },
               {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                  { "@type": "ListItem", position: 1, name: "Home", item: "https://www.menulyindia.online/" },
-                  { "@type": "ListItem", position: 2, name: "About Us", item: "https://www.menulyindia.online/about" },
+                  { "@type": "ListItem", position: 1, name: "Home", item: "https://scanora-official.vercel.app/" },
+                  { "@type": "ListItem", position: 2, name: "About Us", item: "https://scanora-official.vercel.app/about" },
                 ],
               },
             ],

@@ -1,5 +1,5 @@
 /**
- * Menuly — Purge Demo/Test Data & Initialize Live Super Admin
+ * Scanora — Purge Demo/Test Data & Initialize Live Super Admin
  * Run with: npx tsx scripts/clean-and-seed.ts
  */
 import { prisma } from "../src/server/db";
@@ -7,11 +7,11 @@ import { hashPassword } from "../src/server/auth/security";
 
 async function main() {
   console.log("==================================================");
-  console.log("🧹 MENULY — CLEANING DEMO DATA & INITIALIZING LIVE SYSTEM");
+  console.log("🧹 SCANORA — CLEANING DEMO DATA & INITIALIZING LIVE SYSTEM");
   console.log("==================================================");
 
   // 1. Delete all junk test users (except official accounts if any)
-  const officialAdminEmail = (process.env.SUPER_ADMIN_EMAIL || "menulyoffcial@gmail.com").toLowerCase().trim();
+  const officialAdminEmail = (process.env.SUPER_ADMIN_EMAIL || "scanoraoffcial@gmail.com").toLowerCase().trim();
 
   console.log("1. Removing junk demo/test records from database...");
   await prisma.otpVerification.deleteMany({});

@@ -316,7 +316,7 @@ function QrPage() {
       width: 320,
       height: 320,
       type: "canvas",
-      data: url || "https://menuly.app",
+      data: url || "https://scanora.app",
       margin: 8,
       ...(showLogo && r?.logo_url ? { image: r.logo_url } : {}),
       qrOptions: { errorCorrectionLevel: "H" },
@@ -555,7 +555,7 @@ function QrPage() {
       }
     }
 
-    const frameId = "menuly-clean-print-frame";
+    const frameId = "scanora-clean-print-frame";
     const existing = document.getElementById(frameId);
     if (existing) existing.remove();
 

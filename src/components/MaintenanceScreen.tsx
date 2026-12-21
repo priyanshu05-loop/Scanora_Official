@@ -23,7 +23,7 @@ interface MaintenanceScreenProps {
 export function MaintenanceScreen({ settings }: MaintenanceScreenProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const whatsappNumber = settings?.supportWhatsApp || "919876543210";
-  const supportEmail = settings?.supportEmail || "menulyofficial@gmail.com";
+  const supportEmail = settings?.supportEmail || "scanoraofficial@gmail.com";
 
   const handleRefresh = () => {
     if (typeof window !== "undefined") {

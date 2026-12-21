@@ -4,7 +4,7 @@ import { Cookie, X, ChevronDown, ChevronUp, ShieldCheck, Lock, Check } from "luc
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
-const CONSENT_STORAGE_KEY = "menuly_cookie_consent";
+const CONSENT_STORAGE_KEY = "scanora_cookie_consent";
 
 export type CookieConsentType = "accepted" | "rejected" | "custom" | "dismissed";
 
@@ -46,15 +46,15 @@ export function CookieConsentBanner() {
       setShowSettings(true);
     };
 
-    window.addEventListener("menuly-open-cookie-banner", handleReopen);
-    return () => window.removeEventListener("menuly-open-cookie-banner", handleReopen);
+    window.addEventListener("scanora-open-cookie-banner", handleReopen);
+    return () => window.removeEventListener("scanora-open-cookie-banner", handleReopen);
   }, []);
 
   const saveConsent = (type: CookieConsentType, prefs?: CookiePreferences) => {
     if (typeof window !== "undefined") {
       localStorage.setItem(CONSENT_STORAGE_KEY, type);
       if (prefs) {
-        localStorage.setItem("menuly_cookie_prefs", JSON.stringify(prefs));
+        localStorage.setItem("scanora_cookie_prefs", JSON.stringify(prefs));
       }
     }
     setVisible(false);

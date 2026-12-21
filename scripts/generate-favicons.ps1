@@ -2,7 +2,7 @@ Add-Type -AssemblyName System.Drawing
 
 $ErrorActionPreference = "Stop"
 
-function Draw-MenulyIcon([int]$size) {
+function Draw-ScanoraIcon([int]$size) {
     $bmp = New-Object System.Drawing.Bitmap($size, $size, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
@@ -94,27 +94,27 @@ if (-not (Test-Path $iconsDir)) {
     New-Item -ItemType Directory -Path $iconsDir -Force | Out-Null
 }
 
-Write-Output "Generating Menuly icons..."
+Write-Output "Generating Scanora icons..."
 
 # Generate 512x512
-$icon512 = Draw-MenulyIcon 512
+$icon512 = Draw-ScanoraIcon 512
 $icon512.Save("public/icons/icon-512.png", [System.Drawing.Imaging.ImageFormat]::Png)
 Write-Output "Saved public/icons/icon-512.png"
 
 # Generate 192x192
-$icon192 = Draw-MenulyIcon 192
+$icon192 = Draw-ScanoraIcon 192
 $icon192.Save("public/icons/icon-192.png", [System.Drawing.Imaging.ImageFormat]::Png)
 Write-Output "Saved public/icons/icon-192.png"
 
 # Generate 180x180 (Apple touch icon)
-$icon180 = Draw-MenulyIcon 180
+$icon180 = Draw-ScanoraIcon 180
 $icon180.Save("public/icons/apple-touch-icon.png", [System.Drawing.Imaging.ImageFormat]::Png)
 Write-Output "Saved public/icons/apple-touch-icon.png"
 
 # Generate 32x32 & 48x48 for favicon.ico
 # To make a valid .ico with proper headers:
 # A 32x32 PNG embedded inside .ico is the standard modern ICO format supported by all browsers and Windows.
-$icon32 = Draw-MenulyIcon 32
+$icon32 = Draw-ScanoraIcon 32
 $ms = New-Object System.IO.MemoryStream
 $icon32.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)
 $pngBytes = $ms.ToArray()

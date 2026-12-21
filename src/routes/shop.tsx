@@ -89,8 +89,8 @@ export const Route = createFileRoute("/shop")({
         content:
           "High quality custom-printed acrylic QR table stands & merchandise. Fast 24-48h dispatch, Cash on Delivery & Kotak UPI across India.",
       },
-      { property: "og:url", content: "https://www.menulyindia.online/shop" },
-      { property: "og:image", content: "https://www.menulyindia.online/assets/shop-stand.png" },
+      { property: "og:url", content: "https://scanora-official.vercel.app/shop" },
+      { property: "og:image", content: "https://scanora-official.vercel.app/assets/shop-stand.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Buy Restaurant QR Code Stands & Table Merchandise — Scanora Shop" },
       {
@@ -98,10 +98,10 @@ export const Route = createFileRoute("/shop")({
         content:
           "High quality custom-printed acrylic QR table stands & merchandise. Fast dispatch & Pan-India COD available.",
       },
-      { name: "twitter:image", content: "https://www.menulyindia.online/assets/shop-stand.png" },
+      { name: "twitter:image", content: "https://scanora-official.vercel.app/assets/shop-stand.png" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.menulyindia.online/shop" },
+      { rel: "canonical", href: "https://scanora-official.vercel.app/shop" },
     ],
   }),
   component: ShopPublic,
@@ -683,7 +683,7 @@ function getInitialProductFromUrl(): string | null {
 function getInitialProducts(): ShopProduct[] {
   if (typeof window !== "undefined") {
     try {
-      const cached = localStorage.getItem("menuly_shop_products_cache");
+      const cached = localStorage.getItem("scanora_shop_products_cache");
       if (cached) {
         const parsed = JSON.parse(cached);
         if (Array.isArray(parsed) && parsed.length > 0) {
@@ -716,7 +716,7 @@ function ShopPublic() {
   const [cart, setCart] = useState<ShopCartItem[]>(() => {
     if (typeof window === "undefined") return [];
     try {
-      const stored = localStorage.getItem("menuly_shop_cart");
+      const stored = localStorage.getItem("scanora_shop_cart");
       return stored ? JSON.parse(stored) : [];
     } catch {
       return [];
@@ -727,7 +727,7 @@ function ShopPublic() {
 
   useEffect(() => {
     try {
-      localStorage.setItem("menuly_shop_cart", JSON.stringify(cart));
+      localStorage.setItem("scanora_shop_cart", JSON.stringify(cart));
     } catch {}
     if (cart.length > 0) {
       setFloatingCartDismissed(false);
@@ -738,7 +738,7 @@ function ShopPublic() {
   const [wishlist, setWishlist] = useState<string[]>(() => {
     if (typeof window === "undefined") return [];
     try {
-      const stored = localStorage.getItem("menuly_shop_wishlist");
+      const stored = localStorage.getItem("scanora_shop_wishlist");
       return stored ? JSON.parse(stored) : [];
     } catch {
       return [];
@@ -748,7 +748,7 @@ function ShopPublic() {
 
   useEffect(() => {
     try {
-      localStorage.setItem("menuly_shop_wishlist", JSON.stringify(wishlist));
+      localStorage.setItem("scanora_shop_wishlist", JSON.stringify(wishlist));
     } catch {}
   }, [wishlist]);
 
@@ -853,7 +853,7 @@ function ShopPublic() {
           setProducts(data.products);
           if (typeof window !== "undefined") {
             try {
-              localStorage.setItem("menuly_shop_products_cache", JSON.stringify(data.products));
+              localStorage.setItem("scanora_shop_products_cache", JSON.stringify(data.products));
             } catch {}
           }
         }
@@ -872,7 +872,7 @@ function ShopPublic() {
   // 2. Auth Check
   const checkCurrentUser = useCallback(async () => {
     if (typeof window === "undefined") return;
-    const token = localStorage.getItem("menuly_token");
+    const token = localStorage.getItem("scanora_token");
     if (!token) {
       setCurrentUser(null);
       setAuthChecked(true);
@@ -955,7 +955,7 @@ function ShopPublic() {
     const shouldCheckout = params.get("checkout") === "1" || params.get("checkout") === "true";
 
     if (shouldCheckout && authChecked) {
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       if (token || currentUser) {
         if (cart.length > 0) {
           setCartOpen(false);
@@ -972,7 +972,7 @@ function ShopPublic() {
 
   // 3. User past orders
   const fetchUserOrders = useCallback(async () => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) return;
     try {
       const res = await fetch("/api/shop/orders/my", {
@@ -1016,7 +1016,7 @@ function ShopPublic() {
       setLoadingReviews(false);
     }
 
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (token) {
       try {
         const elRes = await fetch(`/api/shop/reviews/can-review?productId=${encodeURIComponent(prodId)}`, {
@@ -1195,7 +1195,7 @@ function ShopPublic() {
     // Synchronously update cart in localStorage & state
     let updatedCart: ShopCartItem[] = [];
     try {
-      const stored = localStorage.getItem("menuly_shop_cart");
+      const stored = localStorage.getItem("scanora_shop_cart");
       const currentCart: ShopCartItem[] = stored ? JSON.parse(stored) : [...cart];
       const idx = currentCart.findIndex((i) => i.product.id === liveProd.id);
       if (idx >= 0) {
@@ -1205,13 +1205,13 @@ function ShopPublic() {
       } else {
         updatedCart = [...currentCart, { product: liveProd, quantity: safeQty }];
       }
-      localStorage.setItem("menuly_shop_cart", JSON.stringify(updatedCart));
+      localStorage.setItem("scanora_shop_cart", JSON.stringify(updatedCart));
       setCart(updatedCart);
     } catch {
       addToCart(liveProd, safeQty);
     }
 
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token && !currentUser) {
       toast.info("Redirecting to login. Your cart will be saved!");
       redirectToAuth(true);
@@ -1262,7 +1262,7 @@ function ShopPublic() {
       return;
     }
 
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token && !currentUser) {
       toast.info("Please sign in or register to complete your order. Your cart is saved!");
       redirectToAuth(true);
@@ -1282,7 +1282,7 @@ function ShopPublic() {
     }
     setSendingOtp(true);
     try {
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       const res = await fetch("/api/auth/send-phone-otp", {
         method: "POST",
         headers: {
@@ -1290,7 +1290,7 @@ function ShopPublic() {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
-          email: currentUser?.email || "customer@menuly.app",
+          email: currentUser?.email || "customer@scanora.app",
           phone: clean,
         }),
       });
@@ -1317,7 +1317,7 @@ function ShopPublic() {
     }
     setVerifyingOtp(true);
     try {
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       const res = await fetch("/api/auth/verify-phone-otp", {
         method: "POST",
         headers: {
@@ -1325,7 +1325,7 @@ function ShopPublic() {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({
-          email: currentUser?.email || "customer@menuly.app",
+          email: currentUser?.email || "customer@scanora.app",
           phone: shippingPhone.replace(/\D/g, ""),
           otp: otpCode.trim(),
         }),
@@ -1398,7 +1398,7 @@ function ShopPublic() {
 
     const interval = setInterval(async () => {
       try {
-        const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+        const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
         const res = await fetch(`/api/shop/payments/status?sessionId=${activePaymentSession.id}`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
@@ -1433,7 +1433,7 @@ function ShopPublic() {
     if (!hasPendingUpi) return;
 
     const bgTimer = setInterval(async () => {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
       if (!token) return;
       try {
         const res = await fetch("/api/shop/orders/my", {
@@ -1473,7 +1473,7 @@ function ShopPublic() {
     }
     setVerifyingUtr(true);
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
       const res = await fetch("/api/shop/payments/submit-utr", {
         method: "POST",
         headers: {
@@ -1515,7 +1515,7 @@ function ShopPublic() {
     setCheckingPaymentStatus(true);
     setCheckStatusFeedback(null);
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
       const res = await fetch(`/api/shop/payments/status?sessionId=${activePaymentSession.id}`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
@@ -1551,7 +1551,7 @@ function ShopPublic() {
   // Regenerate UPI QR code when 5-minute timer expires
   const handleRegenerateUpiQr = async () => {
     if (!activePaymentSession) return;
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     try {
       const res = await fetch("/api/shop/payments/create-session", {
         method: "POST",
@@ -1586,7 +1586,7 @@ function ShopPublic() {
       return;
     }
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
       const res = await fetch(`/api/shop/payments/status?sessionId=${ord.paymentSessionId}`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
@@ -1626,7 +1626,7 @@ function ShopPublic() {
       return;
     }
 
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) {
       toast.error("Please log in to confirm your order.");
       redirectToAuth(true);
@@ -1717,7 +1717,7 @@ function ShopPublic() {
 
   // Pay existing pending UPI order from Track Orders modal
   const handlePayOrderUpi = async (ord: ShopOrder) => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) return;
     try {
       let session: ShopPaymentSession | null = null;
@@ -1770,7 +1770,7 @@ function ShopPublic() {
       toast.error("Please enter your review feedback.");
       return;
     }
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) {
       toast.error("Please log in to submit a review.");
       redirectToAuth(false);
@@ -1827,7 +1827,7 @@ function ShopPublic() {
     }
     setTrackLoading(true);
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
       const res = await fetch(`/api/shop/orders/track?orderNumber=${encodeURIComponent(num)}`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
@@ -1864,7 +1864,7 @@ function ShopPublic() {
             name: "Scanora Merchandise & QR Stand Store",
             description:
               "Official store for custom-printed acrylic QR stands, laser-engraved table tents, stickers and merchandise for restaurants across India.",
-            url: "https://www.menulyindia.online/shop",
+            url: "https://scanora-official.vercel.app/shop",
             telephone: "+91-9179878521",
             priceRange: "₹₹",
             currenciesAccepted: "INR",
@@ -1882,7 +1882,7 @@ function ShopPublic() {
                 description: p.description,
                 image: p.image?.startsWith("http")
                   ? p.image
-                  : `https://www.menulyindia.online${p.image}`,
+                  : `https://scanora-official.vercel.app${p.image}`,
                 sku: `MNL-SHOP-${p.id}`,
                 offers: {
                   "@type": "Offer",

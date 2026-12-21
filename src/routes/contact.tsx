@@ -46,18 +46,18 @@ export const Route = createFileRoute("/contact")({
         property: "og:description",
         content: "Get rapid assistance with your restaurant digital QR menu setup and table stand orders.",
       },
-      { property: "og:url", content: "https://www.menulyindia.online/contact" },
-      { property: "og:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
+      { property: "og:url", content: "https://scanora-official.vercel.app/contact" },
+      { property: "og:image", content: "https://scanora-official.vercel.app/assets/scanora-banner.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Contact Scanora India Support" },
       {
         name: "twitter:description",
         content: "Get rapid assistance with your restaurant digital QR menu setup.",
       },
-      { name: "twitter:image", content: "https://www.menulyindia.online/assets/menuly-banner.png" },
+      { name: "twitter:image", content: "https://scanora-official.vercel.app/assets/scanora-banner.png" },
     ],
     links: [
-      { rel: "canonical", href: "https://www.menulyindia.online/contact" },
+      { rel: "canonical", href: "https://scanora-official.vercel.app/contact" },
     ],
   }),
   component: ContactPage,
@@ -97,7 +97,7 @@ function ContactPage() {
   const supportHours = settings?.supportHours || "Mon–Sat, 10:00 AM – 7:00 PM IST";
   const supportSlaText = settings?.supportSlaText || "All bug reports and tickets submitted via this form are dispatched directly to our priority queue and reviewed by engineers within 2 to 4 business hours.";
   const instagramUrl = settings?.instagramUrl || INSTAGRAM_URL;
-  const instagramHandle = settings?.instagramHandle || "@menulyofficial";
+  const instagramHandle = settings?.instagramHandle || "@scanoraofficial";
   const facebookUrl = settings?.facebookUrl || FACEBOOK_URL;
   const facebookName = settings?.facebookName || "Scanora Official";
 
@@ -854,15 +854,15 @@ function ContactPage() {
               {
                 "@type": "ContactPage",
                 name: "Contact Scanora India Support",
-                url: "https://www.menulyindia.online/contact",
+                url: "https://scanora-official.vercel.app/contact",
                 description:
                   "Reach Scanora India restaurant support desk via WhatsApp, email, or feedback portal.",
               },
               {
                 "@type": "BreadcrumbList",
                 itemListElement: [
-                  { "@type": "ListItem", position: 1, name: "Home", item: "https://www.menulyindia.online/" },
-                  { "@type": "ListItem", position: 2, name: "Contact Us", item: "https://www.menulyindia.online/contact" },
+                  { "@type": "ListItem", position: 1, name: "Home", item: "https://scanora-official.vercel.app/" },
+                  { "@type": "ListItem", position: 2, name: "Contact Us", item: "https://scanora-official.vercel.app/contact" },
                 ],
               },
             ],

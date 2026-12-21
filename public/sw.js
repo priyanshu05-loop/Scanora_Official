@@ -1,5 +1,5 @@
 // Scanora Service Worker for Offline Menu Browsing, Data Saving & Instant PWA Updates
-const CACHE_NAME = "menuly-cache-v2";
+const CACHE_NAME = "scanora-cache-v2";
 const STATIC_ASSETS = [
   "/",
   "/manifest.json",

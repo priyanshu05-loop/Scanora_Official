@@ -2,7 +2,7 @@ import type { PlatformSettingsData } from "./service";
 
 export function renderMaintenanceHtml(settings: PlatformSettingsData): string {
   const whatsapp = settings.supportWhatsApp || "919876543210";
-  const email = settings.supportEmail || "menulyofficial@gmail.com";
+  const email = settings.supportEmail || "scanoraofficial@gmail.com";
   const cleanDigits = whatsapp.replace(/\D/g, "");
   const waUrl = `https://wa.me/${cleanDigits}?text=${encodeURIComponent("Hello Scanora Support, I have a query during platform maintenance.")}`;
 

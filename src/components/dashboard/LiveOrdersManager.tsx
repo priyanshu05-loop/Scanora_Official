@@ -105,7 +105,7 @@ export function LiveOrdersManager({
     if (!cleanTableNumber) return "";
     const base = typeof window !== "undefined" && window.location.origin
       ? window.location.origin
-      : "https://menulyindia.online";
+      : "https://scanora-official.vercel.app";
     return `${base}/menu/${restaurantSlug}?table=${encodeURIComponent(cleanTableNumber)}`;
   }, [cleanTableNumber, restaurantSlug]);
 

@@ -140,7 +140,7 @@ export async function getOrCreateUserRestaurant(
     // Generate unique slug
     const cleanBase =
       role === "SUPER_ADMIN"
-        ? "menuly-official"
+        ? "scanora-official"
         : (slugify(userFullName || userEmail.split("@")[0] || "pureveg") || "pureveg");
     const randomSuffix = Math.random().toString(36).slice(2, 6);
     let finalSlug = `${cleanBase}-${randomSuffix}`;
@@ -506,14 +506,14 @@ export async function saveStarterPresets(presets: PresetTemplate[], defaultPrese
       await Promise.all(syncPromises);
     }
 
-    // Re-sync official demo restaurant "menuly-official" atomically inside a single transaction
+    // Re-sync official demo restaurant "scanora-official" atomically inside a single transaction
     const effectiveDefaultKey = defaultPresetId || "dhaba";
     const activePack = presets.find((p) => p.id === effectiveDefaultKey) || presets[0];
 
     const demoRest = await prisma.restaurant.findFirst({
       where: {
         OR: [
-          { slug: "menuly-official" },
+          { slug: "scanora-official" },
           { name: { contains: "Official Demo", mode: "insensitive" } },
         ],
       },
@@ -1076,7 +1076,7 @@ export async function addCategory(userId: string, name: string) {
   });
   if (!restaurant) {
     const user = await prisma.user.findUnique({ where: { id: userId } });
-    const full = await getOrCreateUserRestaurant(userId, user?.email || "owner@menuly.app", user?.fullName);
+    const full = await getOrCreateUserRestaurant(userId, user?.email || "owner@scanora.app", user?.fullName);
     if (!full.restaurant) throw new Error("Restaurant not found.");
     restaurant = await prisma.restaurant.findUnique({ where: { id: full.restaurant.id } });
   }
@@ -1168,7 +1168,7 @@ export async function addDish(
   });
   if (!restaurant) {
     const user = await prisma.user.findUnique({ where: { id: userId } });
-    const full = await getOrCreateUserRestaurant(userId, user?.email || "owner@menuly.app", user?.fullName);
+    const full = await getOrCreateUserRestaurant(userId, user?.email || "owner@scanora.app", user?.fullName);
     if (!full.restaurant) throw new Error("Restaurant not found.");
     restaurant = await prisma.restaurant.findUnique({ where: { id: full.restaurant.id } });
   }

@@ -88,21 +88,21 @@ export const Route = createFileRoute("/_authenticated")({
 function AuthenticatedLayout() {
   const [accountStatus, setAccountStatus] = useState<"CHECKING" | "ACTIVE" | "DELETED" | "BANNED" | "UNAUTHENTICATED">(() => {
     if (typeof window === "undefined") return "ACTIVE";
-    return localStorage.getItem("menuly_token") ? "ACTIVE" : "UNAUTHENTICATED";
+    return localStorage.getItem("scanora_token") ? "ACTIVE" : "UNAUTHENTICATED";
   });
   const [banReason, setBanReason] = useState<string | null>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) {
       // Check cookie fallback
       if (typeof document !== "undefined") {
-        const match = document.cookie.match(/(?:^|;\s*)menuly_token=([^;]*)/);
+        const match = document.cookie.match(/(?:^|;\s*)scanora_token=([^;]*)/);
         if (match && match[1]) {
           const decoded = decodeURIComponent(match[1]);
           if (decoded && decoded !== "undefined" && decoded !== "null") {
-            localStorage.setItem("menuly_token", decoded);
+            localStorage.setItem("scanora_token", decoded);
             setAccountStatus("ACTIVE");
             verifyToken(decoded);
             return;
@@ -124,8 +124,8 @@ function AuthenticatedLayout() {
           if (res.status === 403) {
             const data = await res.json().catch(() => ({}));
             if (data.code === "ACCOUNT_DELETED" || data.isDeleted) {
-              localStorage.removeItem("menuly_token");
-              localStorage.removeItem("menuly_user");
+              localStorage.removeItem("scanora_token");
+              localStorage.removeItem("scanora_user");
               setAccountStatus("DELETED");
               return;
             }
@@ -136,8 +136,8 @@ function AuthenticatedLayout() {
             }
           }
           if (res.status === 401) {
-            localStorage.removeItem("menuly_token");
-            localStorage.removeItem("menuly_user");
+            localStorage.removeItem("scanora_token");
+            localStorage.removeItem("scanora_user");
             setAccountStatus("UNAUTHENTICATED");
             navigate({ to: "/auth", replace: true });
             return;
@@ -145,7 +145,7 @@ function AuthenticatedLayout() {
           if (res.ok) {
             const data = await res.json().catch(() => ({}));
             if (data.user) {
-              localStorage.setItem("menuly_user", JSON.stringify(data.user));
+              localStorage.setItem("scanora_user", JSON.stringify(data.user));
             }
             setAccountStatus("ACTIVE");
             return;
@@ -183,7 +183,7 @@ function AuthenticatedLayout() {
           </div>
           <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
             <Button asChild variant="destructive" className="gap-2 rounded-xl">
-              <a href="mailto:menulyofficial@gmail.com">
+              <a href="mailto:scanoraofficial@gmail.com">
                 <Mail className="size-4" />
                 Contact Scanora Support
               </a>
@@ -231,7 +231,7 @@ function AuthenticatedLayout() {
           </div>
           <div className="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
             <Button asChild className="gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white">
-              <a href="mailto:menulyofficial@gmail.com">
+              <a href="mailto:scanoraofficial@gmail.com">
                 <Mail className="size-4" />
                 Appeal Suspension
               </a>

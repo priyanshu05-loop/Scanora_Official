@@ -78,7 +78,7 @@ describe("Scanora E-Commerce Shop & Merchandise Engine Suite", () => {
       userId: testUserId,
       customerName: "Aman Sharma",
       customerPhone: "9876543210",
-      customerEmail: "aman@menuly.app",
+      customerEmail: "aman@scanora.app",
       shippingAddress: {
         fullName: "Aman Sharma",
         phone: "9876543210",

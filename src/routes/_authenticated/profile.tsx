@@ -183,7 +183,7 @@ function ProfilePage() {
   // Initialize from cache/session & fetch fresh /api/auth/me
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const uStr = localStorage.getItem("menuly_user");
+      const uStr = localStorage.getItem("scanora_user");
       if (uStr) {
         try {
           const u = JSON.parse(uStr);
@@ -200,7 +200,7 @@ function ProfilePage() {
       }
 
       // Re-validate against /api/auth/me to get the freshest phone verification status
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       if (token) {
         fetch("/api/auth/me", {
           headers: { Authorization: `Bearer ${token}` },
@@ -259,7 +259,7 @@ function ProfilePage() {
     }
     setIsSendingPhoneOtp(true);
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
       const res = await fetch("/api/auth/profile/send-phone-otp", {
         method: "POST",
         headers: {
@@ -301,7 +301,7 @@ function ProfilePage() {
     }
     setIsVerifyingPhoneOtp(true);
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
       const res = await fetch("/api/auth/profile/verify-phone-otp", {
         method: "POST",
         headers: {
@@ -325,16 +325,16 @@ function ProfilePage() {
       setPhone(formatted);
 
       if (resData.data?.token && typeof window !== "undefined") {
-        localStorage.setItem("menuly_token", resData.data.token);
-        document.cookie = `menuly_token=${encodeURIComponent(resData.data.token)}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
+        localStorage.setItem("scanora_token", resData.data.token);
+        document.cookie = `scanora_token=${encodeURIComponent(resData.data.token)}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
       }
       if (typeof window !== "undefined") {
-        const storedUser = localStorage.getItem("menuly_user");
+        const storedUser = localStorage.getItem("scanora_user");
         if (storedUser) {
           try {
             const u = JSON.parse(storedUser);
             u.phone = formatted;
-            localStorage.setItem("menuly_user", JSON.stringify(u));
+            localStorage.setItem("scanora_user", JSON.stringify(u));
             setCurrentUser(u);
           } catch {}
         }
@@ -405,11 +405,11 @@ function ProfilePage() {
 
     setSavingProfile(true);
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
       if (token) {
         // Fast optimistic local menu cache update
         try {
-          const cachedMenuRaw = localStorage.getItem("menuly_cached_full_menu");
+          const cachedMenuRaw = localStorage.getItem("scanora_cached_full_menu");
           if (cachedMenuRaw) {
             const cachedMenu = JSON.parse(cachedMenuRaw);
             if (cachedMenu.restaurant) {
@@ -418,7 +418,7 @@ function ProfilePage() {
               cachedMenu.restaurant.description = description.trim() || null;
               cachedMenu.restaurant.logo_url = logo;
               cachedMenu.restaurant.cover_url = coverImage;
-              localStorage.setItem("menuly_cached_full_menu", JSON.stringify(cachedMenu));
+              localStorage.setItem("scanora_cached_full_menu", JSON.stringify(cachedMenu));
             }
           }
         } catch {}
@@ -449,9 +449,9 @@ function ProfilePage() {
 
         // Update local storage with new token and user
         if (resData.data?.token && typeof window !== "undefined") {
-          localStorage.setItem("menuly_token", resData.data.token);
-          localStorage.setItem("menuly_user", JSON.stringify(resData.data.user));
-          document.cookie = `menuly_token=${encodeURIComponent(resData.data.token)}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
+          localStorage.setItem("scanora_token", resData.data.token);
+          localStorage.setItem("scanora_user", JSON.stringify(resData.data.user));
+          document.cookie = `scanora_token=${encodeURIComponent(resData.data.token)}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
           setCurrentUser(resData.data.user);
         }
       } else {
@@ -494,7 +494,7 @@ function ProfilePage() {
 
     setChangingPw(true);
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
       const res = await fetch("/api/auth/profile/change-password", {
         method: "POST",
         headers: {
@@ -527,12 +527,12 @@ function ProfilePage() {
   const handleSignOut = async () => {
     setDemoMode(false);
     if (typeof window !== "undefined") {
-      localStorage.removeItem("menuly_token");
-      localStorage.removeItem("menuly_user");
-      localStorage.removeItem("menuly_demo_mode");
-      localStorage.removeItem("menuly_demo_menu");
-      sessionStorage.removeItem("menuly_admin_auth");
-      document.cookie = "menuly_token=; path=/; max-age=0";
+      localStorage.removeItem("scanora_token");
+      localStorage.removeItem("scanora_user");
+      localStorage.removeItem("scanora_demo_mode");
+      localStorage.removeItem("scanora_demo_menu");
+      sessionStorage.removeItem("scanora_admin_auth");
+      document.cookie = "scanora_token=; path=/; max-age=0";
     }
     await qc.cancelQueries();
     qc.clear();
@@ -576,7 +576,7 @@ function ProfilePage() {
 
                 <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 truncate">
                   <Mail className="size-3.5 shrink-0 text-muted-foreground/70" />
-                  <span className="truncate">{email || currentUser?.email || "owner@menuly.app"}</span>
+                  <span className="truncate">{email || currentUser?.email || "owner@scanora.app"}</span>
                 </p>
 
                 {restaurant?.slug && (
@@ -894,7 +894,7 @@ function ProfilePage() {
                     {/* Live Realistic Preview Card */}
                     <div className="relative w-full h-32 sm:h-38 rounded-xl overflow-hidden border border-border/80 bg-card shadow-xs select-none group">
                       <img
-                        src={getOptimizedBannerUrl(coverImage, restaurantName || "menuly", 1200)}
+                        src={getOptimizedBannerUrl(coverImage, restaurantName || "scanora", 1200)}
                         alt="Restaurant Banner Preview"
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-102"
                       />

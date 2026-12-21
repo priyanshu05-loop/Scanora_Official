@@ -1,6 +1,6 @@
 import { prisma } from "../db";
 
-const BASE_SITE_URL = "https://www.menulyindia.online";
+const BASE_SITE_URL = "https://scanora-official.vercel.app";
 const SITEMAP_CACHE_TTL_MS = 5 * 60 * 1000;
 
 let cachedSitemap: { xml: string; expiresAt: number } | null = null;
@@ -19,7 +19,7 @@ const CORE_ROUTES: Array<{ path: string; priority: string; freq: string }> = [
   { path: "/shop", priority: "0.9", freq: "daily" },
   { path: "/restaurants", priority: "0.9", freq: "daily" },
   { path: "/how-to-use", priority: "0.8", freq: "weekly" },
-  { path: "/menu/menuly-official", priority: "0.8", freq: "weekly" },
+  { path: "/menu/scanora-official", priority: "0.8", freq: "weekly" },
   { path: "/about", priority: "0.7", freq: "monthly" },
   { path: "/contact", priority: "0.7", freq: "monthly" },
   { path: "/community", priority: "0.7", freq: "weekly" },
@@ -58,7 +58,7 @@ export async function generateDynamicSitemapXml(baseUrl = BASE_SITE_URL): Promis
       take: 1000,
     });
 
-    const seenSlugs = new Set<string>(["menuly-official"]);
+    const seenSlugs = new Set<string>(["scanora-official"]);
     for (const rest of restaurants) {
       if (!rest.slug || seenSlugs.has(rest.slug)) continue;
       // Skip synthetic test slugs

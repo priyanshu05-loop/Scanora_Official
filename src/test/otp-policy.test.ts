@@ -9,7 +9,7 @@ import {
 } from "../server/whatsapp/sender";
 
 describe("Scanora OTP Security & Policy Verification Suite", () => {
-  const testEmail = "policy-check@menuly.app";
+  const testEmail = "policy-check@scanora.app";
 
   beforeEach(() => {
     // Fresh context for each test
@@ -99,7 +99,7 @@ describe("Scanora OTP Security & Policy Verification Suite", () => {
     const otpHash = await hashOtp(correctOtp);
     const validUntil = new Date(Date.now() + 10 * 60 * 1000);
 
-    const emailForLock = "lockout-test@menuly.app";
+    const emailForLock = "lockout-test@scanora.app";
     await otpStore.saveOtp({
       email: emailForLock,
       otpHash,
@@ -130,7 +130,7 @@ describe("Scanora OTP Security & Policy Verification Suite", () => {
   });
 
   it("POLICY 5: 60-Second Cooldown prevents OTP Resend spamming", async () => {
-    const cooldownEmail = "cooldown-check@menuly.app";
+    const cooldownEmail = "cooldown-check@scanora.app";
 
     // 1st resend: allowed
     const r1 = await resendUserOtp({ email: cooldownEmail, type: "SIGNUP" });

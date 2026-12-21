@@ -74,14 +74,14 @@ export function AppShell({
 
   const { pendingCount } = useOrdersSync();
 
-  const isDemo = isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("menuly_token");
+  const isDemo = isDemoMode() && typeof window !== "undefined" && !localStorage.getItem("scanora_token");
   const [isSuperAdmin, setIsSuperAdmin] = useState(false);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       try {
-        const u = JSON.parse(localStorage.getItem("menuly_user") || "{}");
-        setIsSuperAdmin(u?.role === "SUPER_ADMIN" || u?.email === "menulyofficial@gmail.com");
+        const u = JSON.parse(localStorage.getItem("scanora_user") || "{}");
+        setIsSuperAdmin(u?.role === "SUPER_ADMIN" || u?.email === "scanoraofficial@gmail.com");
       } catch {
         setIsSuperAdmin(false);
       }
@@ -145,14 +145,14 @@ export function AppShell({
   async function signOut() {
     setDemoMode(false);
     if (typeof window !== "undefined") {
-      localStorage.removeItem("menuly_token");
-      localStorage.removeItem("menuly_user");
-      localStorage.removeItem("menuly_demo_mode");
-      localStorage.removeItem("menuly_demo_menu");
-      localStorage.removeItem("menuly_cached_full_menu");
-      localStorage.removeItem("menuly_cached_full_menu_ts");
-      sessionStorage.removeItem("menuly_admin_auth");
-      document.cookie = "menuly_token=; path=/; max-age=0";
+      localStorage.removeItem("scanora_token");
+      localStorage.removeItem("scanora_user");
+      localStorage.removeItem("scanora_demo_mode");
+      localStorage.removeItem("scanora_demo_menu");
+      localStorage.removeItem("scanora_cached_full_menu");
+      localStorage.removeItem("scanora_cached_full_menu_ts");
+      sessionStorage.removeItem("scanora_admin_auth");
+      document.cookie = "scanora_token=; path=/; max-age=0";
     }
     await qc.cancelQueries();
     qc.clear();

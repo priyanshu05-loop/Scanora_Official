@@ -1,4 +1,4 @@
-# robots.txt for Scanora India (https://www.menulyindia.online)
+# robots.txt for Scanora India (https://scanora-official.vercel.app)
 User-agent: *
 Allow: /
 Allow: /shop
@@ -38,4 +38,4 @@ Disallow: /admin
 Disallow: /api/
 
 # XML Sitemap
-Sitemap: https://www.menulyindia.online/sitemap.xml
+Sitemap: https://scanora-official.vercel.app/sitemap.xml

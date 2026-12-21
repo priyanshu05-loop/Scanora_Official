@@ -12,7 +12,7 @@ describe("AI Smart Menu Digitizer & Scanner Suite", () => {
 
   beforeAll(async () => {
     // Strictly use a dedicated isolated test account so live restaurant menus are never modified
-    const testEmail = "vitest-ai-scanner@menuly.test";
+    const testEmail = "vitest-ai-scanner@scanora.test";
     let user = await prisma.user.findUnique({
       where: { email: testEmail },
       select: { id: true, email: true },
@@ -45,6 +45,8 @@ describe("AI Smart Menu Digitizer & Scanner Suite", () => {
         select: { id: true, slug: true },
       });
     }
+    // The fixture restaurant may pre-date this test user (e.g. after a rename); make sure it is ours.
+    await prisma.restaurant.update({ where: { id: r.id }, data: { ownerId: userId } });
     restaurantId = r.id;
   });
 

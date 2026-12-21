@@ -314,12 +314,12 @@ const DEFAULT_SETTINGS: PlatformSettings = {
   maintenanceMode: false,
   strictVegOnly: true,
   supportWhatsApp: "919999999999",
-  supportEmail: "menulyofficial@gmail.com",
+  supportEmail: "scanoraofficial@gmail.com",
   supportHours: "Mon–Sat, 10:00 AM – 7:00 PM IST",
   supportSlaText:
     "All bug reports and tickets submitted via this form are dispatched directly to our priority queue and reviewed by engineers within 2 to 4 business hours.",
-  instagramUrl: "https://www.instagram.com/menulyofficial",
-  instagramHandle: "@menulyofficial",
+  instagramUrl: "https://www.instagram.com/scanoraofficial",
+  instagramHandle: "@scanoraofficial",
   facebookUrl: "https://www.facebook.com/profile.php?id=61595926229139",
   facebookName: "Scanora Official",
   currency: "₹ (INR)",
@@ -327,7 +327,7 @@ const DEFAULT_SETTINGS: PlatformSettings = {
     "Scan the QR 💥 See the menu 💥 Update prices anytime 💥 Mark sold out in 1 tap 💥 Fast & Responsive 💥 Zero reprinting",
   announcementTickerEnabled: true,
   allowNewSignups: true,
-  demoMenuUrl: "https://www.menulyindia.online/menu/menuly-official",
+  demoMenuUrl: "https://scanora-official.vercel.app/menu/scanora-official",
   defaultStarterPreset: "dhaba",
 };
 
@@ -575,14 +575,14 @@ function AdminPage() {
   } | null>(() => {
     if (typeof window === "undefined") return null;
     try {
-      const uStr = safeStorage.getItem("menuly_user");
+      const uStr = safeStorage.getItem("scanora_user");
       return uStr ? JSON.parse(uStr) : null;
     } catch {
       return null;
     }
   });
 
-  const isMasterAdmin = currentAdminUser?.email === "menulyofficial@gmail.com";
+  const isMasterAdmin = currentAdminUser?.email === "scanoraofficial@gmail.com";
   const adminDisplayName =
     currentAdminUser?.fullName ||
     (currentAdminUser?.email ? currentAdminUser.email.split("@")[0] : "Administrator");
@@ -611,18 +611,18 @@ function AdminPage() {
     try {
       if (typeof window !== "undefined") {
         // If console was explicitly locked by the admin, do NOT auto-unlock!
-        if (safeStorage.getSessionItem("menuly_console_locked") === "true") {
+        if (safeStorage.getSessionItem("scanora_console_locked") === "true") {
           setIsAdminAuth(false);
           return;
         }
 
-        const token = safeStorage.getItem("menuly_token");
-        const userStr = safeStorage.getItem("menuly_user");
+        const token = safeStorage.getItem("scanora_token");
+        const userStr = safeStorage.getItem("scanora_user");
         if (token && userStr) {
           try {
             const u = JSON.parse(userStr);
             if (u?.role === "SUPER_ADMIN" || u?.role === "super_admin") {
-              safeStorage.setSessionItem("menuly_admin_auth", "true");
+              safeStorage.setSessionItem("scanora_admin_auth", "true");
               setCurrentAdminUser(u);
               setIsAdminAuth(true);
               return;
@@ -642,11 +642,11 @@ function AdminPage() {
               if (res?.success && res.data?.user) {
                 const u = res.data.user;
                 if (res.data.token) {
-                  safeStorage.setItem("menuly_token", res.data.token);
+                  safeStorage.setItem("scanora_token", res.data.token);
                 }
-                safeStorage.setItem("menuly_user", JSON.stringify(u));
+                safeStorage.setItem("scanora_user", JSON.stringify(u));
                 if (u?.role === "SUPER_ADMIN" || u?.role === "super_admin") {
-                  safeStorage.setSessionItem("menuly_admin_auth", "true");
+                  safeStorage.setSessionItem("scanora_admin_auth", "true");
                   setCurrentAdminUser(u);
                   setIsAdminAuth(true);
                 }
@@ -655,7 +655,7 @@ function AdminPage() {
             .catch(() => {});
         }
 
-        const authed = safeStorage.getSessionItem("menuly_admin_auth") === "true";
+        const authed = safeStorage.getSessionItem("scanora_admin_auth") === "true";
         if (authed) {
           setIsAdminAuth(true);
         }
@@ -667,10 +667,10 @@ function AdminPage() {
 
   // Fetch Live PostgreSQL Data when Admin is unlocked
   const refetchAdminData = useCallback(() => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) {
       setDataLoading(false);
-      safeStorage.removeSessionItem("menuly_admin_auth");
+      safeStorage.removeSessionItem("scanora_admin_auth");
       setIsAdminAuth(false);
       return;
     }
@@ -735,8 +735,8 @@ function AdminPage() {
 
         if (isAuthError) {
           toast.error("Super Admin session expired. Please sign in again.");
-          safeStorage.removeSessionItem("menuly_admin_auth");
-          safeStorage.removeItem("menuly_token");
+          safeStorage.removeSessionItem("scanora_admin_auth");
+          safeStorage.removeItem("scanora_token");
           setIsAdminAuth(false);
           return;
         }
@@ -821,7 +821,7 @@ function AdminPage() {
   }, [isAdminAuth, refetchAdminData]);
 
   const loadAnalyticsData = async (period = analyticsPeriod) => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) return;
     setAnalyticsLoading(true);
     try {
@@ -883,13 +883,13 @@ function AdminPage() {
       }
 
       // Store credentials and auth flag safely
-      safeStorage.setItem("menuly_token", authToken);
-      safeStorage.setItem("menuly_user", JSON.stringify(userData));
+      safeStorage.setItem("scanora_token", authToken);
+      safeStorage.setItem("scanora_user", JSON.stringify(userData));
       if (typeof document !== "undefined") {
-        document.cookie = `menuly_token=${encodeURIComponent(authToken)}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
+        document.cookie = `scanora_token=${encodeURIComponent(authToken)}; path=/; max-age=${7 * 24 * 60 * 60}; SameSite=Lax`;
       }
-      safeStorage.removeSessionItem("menuly_console_locked");
-      safeStorage.setSessionItem("menuly_admin_auth", "true");
+      safeStorage.removeSessionItem("scanora_console_locked");
+      safeStorage.setSessionItem("scanora_admin_auth", "true");
       setCurrentAdminUser(userData);
       setIsAdminAuth(true);
       toast.success(`Welcome to Executive Command Center, ${userData.fullName || userData.email}!`);
@@ -902,19 +902,19 @@ function AdminPage() {
   };
 
   const handleLock = () => {
-    safeStorage.setSessionItem("menuly_console_locked", "true");
-    safeStorage.removeSessionItem("menuly_admin_auth");
+    safeStorage.setSessionItem("scanora_console_locked", "true");
+    safeStorage.removeSessionItem("scanora_admin_auth");
     setIsAdminAuth(false);
     toast.info("Super Admin console locked. Password required to re-open.");
   };
 
   const handleSignOut = () => {
-    safeStorage.removeSessionItem("menuly_admin_auth");
-    safeStorage.removeSessionItem("menuly_console_locked");
-    safeStorage.removeItem("menuly_token");
-    safeStorage.removeItem("menuly_user");
+    safeStorage.removeSessionItem("scanora_admin_auth");
+    safeStorage.removeSessionItem("scanora_console_locked");
+    safeStorage.removeItem("scanora_token");
+    safeStorage.removeItem("scanora_user");
     if (typeof document !== "undefined") {
-      document.cookie = "menuly_token=; path=/; max-age=0; SameSite=Lax";
+      document.cookie = "scanora_token=; path=/; max-age=0; SameSite=Lax";
     }
     setCurrentAdminUser(null);
     setIsAdminAuth(false);
@@ -926,7 +926,7 @@ function AdminPage() {
     setTickets((prev) => prev.map((t) => (t.id === ticketId ? { ...t, status: newStatus } : t)));
     toast.success(`Ticket #${ticketId} status updated to ${newStatus.replace("_", " ")}`);
 
-    const token = localStorage.getItem("menuly_token");
+    const token = localStorage.getItem("scanora_token");
     if (token) {
       try {
         await fetch("/api/admin/tickets/update", {
@@ -947,7 +947,7 @@ function AdminPage() {
     setTickets((prev) => prev.map((t) => (t.id === ticketId ? { ...t, adminNote: note } : t)));
     toast.success("Resolution note saved to database");
 
-    const token = localStorage.getItem("menuly_token");
+    const token = localStorage.getItem("scanora_token");
     if (token) {
       try {
         await fetch("/api/admin/tickets/update", {
@@ -1021,7 +1021,7 @@ function AdminPage() {
     if (typeof window !== "undefined" && !window.confirm("Are you sure you want to permanently delete this customer feedback?")) {
       return;
     }
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     try {
       const res = await fetch("/api/admin/feedback/delete", {
         method: "POST",
@@ -1055,7 +1055,7 @@ function AdminPage() {
     );
     toast.success("Restaurant status updated");
 
-    const token = localStorage.getItem("menuly_token");
+    const token = localStorage.getItem("scanora_token");
     if (token) {
       try {
         await fetch("/api/admin/restaurant/toggle-status", {
@@ -1073,7 +1073,7 @@ function AdminPage() {
   };
 
   const handleToggleUserRole = async (user: AdminUser) => {
-    if (user.email === "menulyofficial@gmail.com") {
+    if (user.email === "scanoraofficial@gmail.com") {
       toast.error("Master Administrator role cannot be modified.");
       return;
     }
@@ -1081,7 +1081,7 @@ function AdminPage() {
     const dbRole = nextRole === "super_admin" ? "SUPER_ADMIN" : "RESTAURANT_OWNER";
     setUpdatingRoleUserId(user.id);
     try {
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       const res = await fetch("/api/admin/users/update-role", {
         method: "POST",
         headers: {
@@ -1109,7 +1109,7 @@ function AdminPage() {
     if (!userToDelete) return;
     setDeletingUserLoading(true);
     try {
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       const res = await fetch("/api/admin/users/delete", {
         method: "POST",
         headers: {
@@ -1156,7 +1156,7 @@ function AdminPage() {
 
     setBanningUserId(user.id);
     try {
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       const res = await fetch("/api/admin/users/ban", {
         method: "POST",
         headers: {
@@ -1203,7 +1203,7 @@ function AdminPage() {
     if (!editingPhoneUser) return;
     setSavingAdminPhone(true);
     try {
-      const token = safeStorage.getItem("menuly_token");
+      const token = safeStorage.getItem("scanora_token");
       const res = await fetch("/api/admin/users/update-phone", {
         method: "POST",
         headers: {
@@ -1260,7 +1260,7 @@ function AdminPage() {
   const handleRestoreTrash = async (userId: string) => {
     setRestoringTrashId(userId);
     try {
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       const res = await fetch("/api/admin/trash/restore", {
         method: "POST",
         headers: {
@@ -1331,7 +1331,7 @@ function AdminPage() {
     }
     setPurgingTrashId(userId);
     try {
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       const res = await fetch("/api/admin/trash/purge", {
         method: "POST",
         headers: {
@@ -1356,7 +1356,7 @@ function AdminPage() {
   const handleDeletePendingSignup = async (email: string) => {
     if (!confirm(`Discard abandoned registration for ${email}?`)) return;
     try {
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       const res = await fetch("/api/admin/pending-signups/delete", {
         method: "POST",
         headers: {
@@ -1378,7 +1378,7 @@ function AdminPage() {
 
   // Merch Shop Admin Handlers
   const fetchAdminShopData = useCallback(async () => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) return;
     try {
       const [pRes, oRes, payRes] = await Promise.all([
@@ -1404,7 +1404,7 @@ function AdminPage() {
       toast.error("Product name and price are required");
       return;
     }
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) return;
 
     // Parse What's Inside (one line per bullet)
@@ -1481,7 +1481,7 @@ function AdminPage() {
   };
 
   const handleApproveOrderPayment = async (order: ShopOrder) => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) return;
     try {
       if (order.paymentSessionId) {
@@ -1524,7 +1524,7 @@ function AdminPage() {
 
   const handleDeleteShopProduct = async (id: string) => {
     if (!confirm("Are you sure you want to delete this merchandise product?")) return;
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) return;
     try {
       const res = await fetch(`/api/admin/shop/products?id=${id}`, {
@@ -1558,7 +1558,7 @@ function AdminPage() {
   const handleUpdateShopOrderStatus = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!statusDialogOrder) return;
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) return;
 
     setUpdatingShopStatus(true);
@@ -1591,7 +1591,7 @@ function AdminPage() {
   };
 
   const handleUpdatePaymentStatus = async (sessionId: string, status: "PAID" | "FAILED", note?: string) => {
-    const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) return;
     setUpdatingPaymentId(sessionId);
     try {
@@ -1620,7 +1620,7 @@ function AdminPage() {
     if (!restaurantToDelete) return;
     setDeletingRestaurantLoading(true);
     try {
-      const token = localStorage.getItem("menuly_token");
+      const token = localStorage.getItem("scanora_token");
       const res = await fetch("/api/admin/restaurants/delete", {
         method: "POST",
         headers: {
@@ -1646,10 +1646,10 @@ function AdminPage() {
   const savePlatformSettings = async (updated: PlatformSettings, actionToast?: string) => {
     setSettings(updated);
     if (typeof localStorage !== "undefined") {
-      localStorage.setItem("menuly_platform_settings", JSON.stringify(updated));
+      localStorage.setItem("scanora_platform_settings", JSON.stringify(updated));
     }
 
-    const token = typeof localStorage !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof localStorage !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) {
       toast.error("Admin authentication token missing. Please sign in again.");
       return;
@@ -1694,7 +1694,7 @@ function AdminPage() {
   };
 
   const handleSaveStarterPresets = async (customPresets = adminPresets, customDefault = settings.defaultStarterPreset) => {
-    const token = typeof localStorage !== "undefined" ? localStorage.getItem("menuly_token") : null;
+    const token = typeof localStorage !== "undefined" ? localStorage.getItem("scanora_token") : null;
     if (!token) {
       toast.error("Admin authentication token missing. Please sign in again.");
       return;
@@ -3790,7 +3790,7 @@ function AdminPage() {
                           </td>
 
                           <td className="px-5 py-4">
-                            {u.email === "menulyofficial@gmail.com" ? (
+                            {u.email === "scanoraofficial@gmail.com" ? (
                               <span className="rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 inline-flex items-center gap-1">
                                 <ShieldCheck className="size-3" /> Master Admin
                               </span>
@@ -3861,7 +3861,7 @@ function AdminPage() {
                               </Button>
 
                               {/* Role Toggle Button (ONLY visible to Master Admin) */}
-                              {isMasterAdmin && u.email !== "menulyofficial@gmail.com" && (
+                              {isMasterAdmin && u.email !== "scanoraofficial@gmail.com" && (
                                 <Button
                                   size="sm"
                                   variant="outline"
@@ -3887,7 +3887,7 @@ function AdminPage() {
                               )}
 
                               {/* Suspend / Unsuspend Button (ONLY visible to Master Admin) */}
-                              {isMasterAdmin && u.email !== "menulyofficial@gmail.com" && (
+                              {isMasterAdmin && u.email !== "scanoraofficial@gmail.com" && (
                                 <Button
                                   size="sm"
                                   variant="outline"
@@ -3918,7 +3918,7 @@ function AdminPage() {
                               )}
 
                               {/* Move to Trash Button (ONLY visible to Master Admin) */}
-                              {isMasterAdmin && u.email !== "menulyofficial@gmail.com" && (
+                              {isMasterAdmin && u.email !== "scanoraofficial@gmail.com" && (
                                 <Button
                                   size="sm"
                                   variant="ghost"
@@ -4297,7 +4297,7 @@ function AdminPage() {
                           value={settings.supportEmail || ""}
                           onChange={(e) => setSettings({ ...settings, supportEmail: e.target.value })}
                           className="h-11 px-4 text-sm font-medium rounded-xl border-border bg-background"
-                          placeholder="menulyofficial@gmail.com"
+                          placeholder="scanoraofficial@gmail.com"
                         />
                         <p className="text-[11px] text-muted-foreground">Direct customer support email</p>
                       </div>
@@ -4342,7 +4342,7 @@ function AdminPage() {
                             value={settings.instagramUrl || ""}
                             onChange={(e) => setSettings({ ...settings, instagramUrl: e.target.value })}
                             className="h-9 px-3 text-xs rounded-lg border-border bg-background"
-                            placeholder="https://www.instagram.com/menulyofficial"
+                            placeholder="https://www.instagram.com/scanoraofficial"
                           />
                         </div>
                         <div className="space-y-1">
@@ -4351,7 +4351,7 @@ function AdminPage() {
                             value={settings.instagramHandle || ""}
                             onChange={(e) => setSettings({ ...settings, instagramHandle: e.target.value })}
                             className="h-9 px-3 text-xs rounded-lg border-border bg-background"
-                            placeholder="@menulyofficial"
+                            placeholder="@scanoraofficial"
                           />
                         </div>
                       </div>
@@ -4434,7 +4434,7 @@ function AdminPage() {
                         <div className="min-w-0">
                           <p className="font-bold text-xs text-foreground">Email Helpdesk</p>
                           <p className="text-[11px] text-muted-foreground truncate">
-                            {settings.supportEmail || "menulyofficial@gmail.com"}
+                            {settings.supportEmail || "scanoraofficial@gmail.com"}
                           </p>
                         </div>
                       </div>
@@ -4472,7 +4472,7 @@ function AdminPage() {
                           <div className="min-w-0">
                             <p className="font-bold text-xs text-foreground">Instagram</p>
                             <p className="text-[11px] text-muted-foreground truncate">
-                              {settings.instagramHandle || "@menulyofficial"}
+                              {settings.instagramHandle || "@scanoraofficial"}
                             </p>
                           </div>
                         </div>
@@ -4512,7 +4512,7 @@ function AdminPage() {
                     onClick={() => {
                       const updated = {
                         ...settings,
-                        demoMenuUrl: "https://www.menulyindia.online/menu/menuly-official",
+                        demoMenuUrl: "https://scanora-official.vercel.app/menu/scanora-official",
                       };
                       setSettings(updated);
                       savePlatformSettings(updated, "Reset to Scanora Official Demo link!");
@@ -4533,7 +4533,7 @@ function AdminPage() {
                         value={settings.demoMenuUrl || ""}
                         onChange={(e) => setSettings({ ...settings, demoMenuUrl: e.target.value })}
                         className="h-11 px-4 text-sm font-medium rounded-xl border-border bg-background"
-                        placeholder="https://www.menulyindia.online/menu/menuly-official"
+                        placeholder="https://scanora-official.vercel.app/menu/scanora-official"
                       />
                     </div>
 
@@ -4545,7 +4545,7 @@ function AdminPage() {
                         className="text-xs font-bold gap-1.5"
                       >
                         <a
-                          href={settings.demoMenuUrl || "https://www.menulyindia.online/menu/menuly-official"}
+                          href={settings.demoMenuUrl || "https://scanora-official.vercel.app/menu/scanora-official"}
                           target="_blank"
                           rel="noreferrer"
                         >
@@ -4566,7 +4566,7 @@ function AdminPage() {
                   {/* Live QR Preview */}
                   <div className="flex flex-col items-center justify-center p-3 rounded-2xl border bg-white shadow-soft">
                     <img
-                      src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=1a5c38&bgcolor=ffffff&data=${encodeURIComponent(settings.demoMenuUrl || "https://www.menulyindia.online/menu/menuly-official")}&margin=2`}
+                      src={`https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=1a5c38&bgcolor=ffffff&data=${encodeURIComponent(settings.demoMenuUrl || "https://scanora-official.vercel.app/menu/scanora-official")}&margin=2`}
                       alt="Live Demo QR"
                       width={120}
                       height={120}
@@ -4907,7 +4907,7 @@ function AdminPage() {
                             alt={p.name}
                             className="size-16 rounded-xl object-contain bg-muted p-1 border shrink-0"
                             onError={(e) => {
-                              (e.target as HTMLImageElement).src = "/assets/menuly-logo.png";
+                              (e.target as HTMLImageElement).src = "/assets/scanora-logo.png";
                             }}
                           />
                           <div className="flex-1 min-w-0">
@@ -5247,12 +5247,12 @@ function AdminPage() {
                       <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider block">Bank Credit Email / Observer Webhook</span>
                       <div className="flex items-center justify-between mt-1">
                         <span className="font-mono text-[11px] text-foreground truncate pr-2">
-                          https://www.menulyindia.online/api/shop/payments/bank-webhook
+                          https://scanora-official.vercel.app/api/shop/payments/bank-webhook
                         </span>
                         <button
                           type="button"
                           onClick={() => {
-                            navigator.clipboard.writeText("https://www.menulyindia.online/api/shop/payments/bank-webhook");
+                            navigator.clipboard.writeText("https://scanora-official.vercel.app/api/shop/payments/bank-webhook");
                             toast.success("Webhook URL copied!");
                           }}
                           className="text-muted-foreground hover:text-foreground text-xs p-1 shrink-0"
@@ -6339,7 +6339,7 @@ function AdminPage() {
                       <div className="flex items-center gap-2">
                         <Input
                           readOnly
-                          value={`https://menulyindia.online/menu/${inspectingRestaurant.slug}`}
+                          value={`https://scanora-official.vercel.app/menu/${inspectingRestaurant.slug}`}
                           className="h-8 text-xs font-mono bg-secondary/30 select-all"
                         />
                         <Button
@@ -6347,7 +6347,7 @@ function AdminPage() {
                           size="sm"
                           variant="outline"
                           onClick={() => {
-                            navigator.clipboard.writeText(`https://menulyindia.online/menu/${inspectingRestaurant.slug}`);
+                            navigator.clipboard.writeText(`https://scanora-official.vercel.app/menu/${inspectingRestaurant.slug}`);
                             toast.success("Menu URL copied to clipboard");
                           }}
                           className="h-8 px-2.5 text-xs font-semibold gap-1"
@@ -6612,7 +6612,7 @@ function AdminPage() {
                         alt="Preview"
                         className="size-14 rounded-xl object-contain bg-muted border border-border p-1"
                         onError={(e) => {
-                          (e.target as HTMLImageElement).src = "/assets/menuly-logo.png";
+                          (e.target as HTMLImageElement).src = "/assets/scanora-logo.png";
                         }}
                       />
                     )}

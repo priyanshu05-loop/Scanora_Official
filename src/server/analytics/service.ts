@@ -124,7 +124,7 @@ export async function trackVisitor(input: TrackVisitorInput): Promise<{ recorded
 
   // Hashed client IP for visitor privacy & GDPR compliance
   const rawIp = input.clientIp || "unknown";
-  const ipHash = crypto.createHash("sha256").update(`${rawIp}-menuly-salt`).digest("hex").slice(0, 16);
+  const ipHash = crypto.createHash("sha256").update(`${rawIp}-scanora-salt`).digest("hex").slice(0, 16);
   const sessionId = input.sessionId || `sess-${ipHash.slice(0, 8)}-${Date.now().toString(36)}`;
 
   // Update In-Memory Active Visitors Radar

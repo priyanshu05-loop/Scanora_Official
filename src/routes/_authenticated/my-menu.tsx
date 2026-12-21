@@ -549,7 +549,7 @@ function MyMenu() {
     const a = document.createElement("a");
     a.href = url;
     const cleanDate = new Date().toISOString().slice(0, 10);
-    a.download = `menuly-backup-${data.restaurant.slug || "menu"}-${cleanDate}.json`;
+    a.download = `scanora-backup-${data.restaurant.slug || "menu"}-${cleanDate}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -623,7 +623,7 @@ function MyMenu() {
     if (!pendingBackup || isRestoringBackup) return;
     setIsRestoringBackup(true);
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
       const res = await fetch("/api/restaurant/restore-backup", {
         method: "POST",
         headers: {
@@ -1802,7 +1802,7 @@ function MyMenu() {
               <div
                 className={cn(
                   "relative mx-auto h-[min(670px,calc(100vh-120px))] w-full max-w-[355px] xl:max-w-[375px] rounded-[2.5rem] border-[6px] xl:border-[8px] border-foreground/90 bg-card shadow-lift flex flex-col overflow-hidden transition-colors duration-200",
-                  previewDark && "dark menuly-menu-dark bg-[#0d0f12]"
+                  previewDark && "dark scanora-menu-dark bg-[#0d0f12]"
                 )}
               >
                 {/* Top Status Bar & Dynamic Island */}
@@ -1861,7 +1861,7 @@ function MyMenu() {
         <DialogContent
           className={cn(
             "max-h-[92vh] max-w-sm sm:max-w-md overflow-hidden p-0 rounded-3xl border-4 border-foreground/90 transition-colors",
-            previewDark && "dark menuly-menu-dark bg-[#0d0f12]"
+            previewDark && "dark scanora-menu-dark bg-[#0d0f12]"
           )}
         >
           <div

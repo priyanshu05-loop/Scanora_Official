@@ -107,7 +107,7 @@ export function MenuView({
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== "undefined") {
       try {
-        return localStorage.getItem("menuly_menu_theme") === "dark";
+        return localStorage.getItem("scanora_menu_theme") === "dark";
       } catch {
         return false;
       }
@@ -120,7 +120,7 @@ export function MenuView({
       const next = !prev;
       if (typeof window !== "undefined") {
         try {
-          localStorage.setItem("menuly_menu_theme", next ? "dark" : "light");
+          localStorage.setItem("scanora_menu_theme", next ? "dark" : "light");
         } catch {}
       }
       onThemeChange?.(next);
@@ -132,7 +132,7 @@ export function MenuView({
   const [cart, setCart] = useState<Record<string, OrderItem>>(() => {
     if (typeof window !== "undefined" && r?.slug) {
       try {
-        const stored = localStorage.getItem(`menuly_cart_${r.slug}`);
+        const stored = localStorage.getItem(`scanora_cart_${r.slug}`);
         if (stored) {
           const parsed = JSON.parse(stored);
           if (parsed && typeof parsed === "object") return parsed;
@@ -146,9 +146,9 @@ export function MenuView({
     if (typeof window !== "undefined" && r?.slug) {
       try {
         if (Object.keys(cart).length > 0) {
-          localStorage.setItem(`menuly_cart_${r.slug}`, JSON.stringify(cart));
+          localStorage.setItem(`scanora_cart_${r.slug}`, JSON.stringify(cart));
         } else {
-          localStorage.removeItem(`menuly_cart_${r.slug}`);
+          localStorage.removeItem(`scanora_cart_${r.slug}`);
         }
       } catch {}
     }
@@ -165,7 +165,7 @@ export function MenuView({
       const params = new URLSearchParams(window.location.search);
       const urlTable = params.get("table") || params.get("t") || params.get("tableNumber") || params.get("table_number");
       if (urlTable && urlTable.trim()) return urlTable.trim();
-      const lastTable = localStorage.getItem(`menuly_last_table_${r.slug}`);
+      const lastTable = localStorage.getItem(`scanora_last_table_${r.slug}`);
       if (lastTable && lastTable.trim()) return lastTable.trim();
     }
     return "1";
@@ -184,17 +184,17 @@ export function MenuView({
     if (currentTable) {
       setActiveTableNumber(currentTable);
       if (typeof window !== "undefined") {
-        localStorage.setItem(`menuly_last_table_${r.slug}`, currentTable);
+        localStorage.setItem(`scanora_last_table_${r.slug}`, currentTable);
       }
     }
   }, [table, r.slug]);
 
   const [isEditingTable, setIsEditingTable] = useState(false);
   const [dinerName, setDinerName] = useState(() => {
-    return typeof window !== "undefined" ? localStorage.getItem("menuly_diner_name") || "" : "";
+    return typeof window !== "undefined" ? localStorage.getItem("scanora_diner_name") || "" : "";
   });
   const [dinerPhone, setDinerPhone] = useState(() => {
-    return typeof window !== "undefined" ? localStorage.getItem("menuly_diner_phone") || "" : "";
+    return typeof window !== "undefined" ? localStorage.getItem("scanora_diner_phone") || "" : "";
   });
   const [cookingNotes, setCookingNotes] = useState("");
   const [isPlacingOrder, setIsPlacingOrder] = useState(false);
@@ -203,7 +203,7 @@ export function MenuView({
   const [orderHistory, setOrderHistory] = useState<any[]>(() => {
     if (typeof window === "undefined") return [];
     try {
-      const stored = localStorage.getItem(`menuly_order_history_${r.slug}`);
+      const stored = localStorage.getItem(`scanora_order_history_${r.slug}`);
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
@@ -219,7 +219,7 @@ export function MenuView({
   const [activeOrder, setActiveOrder] = useState<any>(() => {
     if (typeof window === "undefined") return null;
     try {
-      const stored = localStorage.getItem(`menuly_active_order_${r.slug}`);
+      const stored = localStorage.getItem(`scanora_active_order_${r.slug}`);
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Date.now() - new Date(parsed.createdAt).getTime() < 8 * 60 * 60 * 1000) {
@@ -243,7 +243,7 @@ export function MenuView({
         : [updatedOrder, ...prev];
       if (typeof window !== "undefined") {
         try {
-          localStorage.setItem(`menuly_order_history_${r.slug}`, JSON.stringify(next));
+          localStorage.setItem(`scanora_order_history_${r.slug}`, JSON.stringify(next));
         } catch {}
       }
       return next;
@@ -269,7 +269,7 @@ export function MenuView({
             setActiveOrder(data.order);
             syncOrderWithHistory(data.order);
             if (typeof window !== "undefined") {
-              localStorage.setItem(`menuly_active_order_${r.slug}`, JSON.stringify(data.order));
+              localStorage.setItem(`scanora_active_order_${r.slug}`, JSON.stringify(data.order));
             }
           }
         }
@@ -364,9 +364,9 @@ export function MenuView({
     setIsPlacingOrder(true);
     try {
       if (typeof window !== "undefined") {
-        localStorage.setItem("menuly_diner_name", cleanName);
-        localStorage.setItem("menuly_diner_phone", dinerPhone.trim());
-        localStorage.setItem(`menuly_last_table_${r.slug}`, finalTable);
+        localStorage.setItem("scanora_diner_name", cleanName);
+        localStorage.setItem("scanora_diner_phone", dinerPhone.trim());
+        localStorage.setItem(`scanora_last_table_${r.slug}`, finalTable);
       }
 
       const res = await fetch("/api/orders/place", {
@@ -398,7 +398,7 @@ export function MenuView({
       setIsFloatingDismissed(false);
       syncOrderWithHistory(order);
       if (typeof window !== "undefined") {
-        localStorage.setItem(`menuly_active_order_${r.slug}`, JSON.stringify(order));
+        localStorage.setItem(`scanora_active_order_${r.slug}`, JSON.stringify(order));
       }
       setCart({});
       setIsOrderDrawerOpen(false);
@@ -596,8 +596,8 @@ export function MenuView({
   return (
     <div
       className={cn(
-        "menuly-menu-scope transition-colors duration-200 font-sans",
-        isDark ? "dark menuly-menu-dark bg-[#0d0f12] text-[#f3f4f6]" : "bg-background text-foreground",
+        "scanora-menu-scope transition-colors duration-200 font-sans",
+        isDark ? "dark scanora-menu-dark bg-[#0d0f12] text-[#f3f4f6]" : "bg-background text-foreground",
         !compact ? "min-h-screen pb-32" : "min-h-full pb-20"
       )}
     >
@@ -1302,7 +1302,7 @@ export function MenuView({
         {/* Footer Branding Badge */}
         <footer className={cn("text-center flex flex-col items-center justify-center gap-2", compact ? "py-6 text-[10px]" : "py-12 text-xs")}>
           <a
-            href="https://www.menulyindia.online/"
+            href="https://scanora-official.vercel.app/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/90 backdrop-blur px-3.5 py-1.5 shadow-xs hover:border-orange-500/50 hover:bg-card transition-all group"
@@ -1326,7 +1326,7 @@ export function MenuView({
         <DialogContent
           className={cn(
             "sm:max-w-md p-0 overflow-hidden rounded-t-3xl sm:rounded-3xl border-border/80 bg-card max-h-[92vh] flex flex-col",
-            isDark && "dark menuly-menu-dark bg-[#15181e] text-[#f3f4f6]"
+            isDark && "dark scanora-menu-dark bg-[#15181e] text-[#f3f4f6]"
           )}
         >
           {selectedDish && (
@@ -1524,7 +1524,7 @@ export function MenuView({
         <DialogContent
           className={cn(
             "sm:max-w-md p-0 overflow-hidden rounded-t-3xl sm:rounded-3xl border-border/80 bg-card max-h-[88vh] flex flex-col",
-            isDark && "dark menuly-menu-dark bg-[#15181e] text-[#f3f4f6]"
+            isDark && "dark scanora-menu-dark bg-[#15181e] text-[#f3f4f6]"
           )}
         >
           <DialogHeader className="p-4 sm:p-5 border-b border-border/60 pb-3 pr-14">
@@ -1617,7 +1617,7 @@ export function MenuView({
                       const val = e.target.value;
                       setActiveTableNumber(val);
                       if (typeof window !== "undefined") {
-                        localStorage.setItem(`menuly_last_table_${r.slug}`, val);
+                        localStorage.setItem(`scanora_last_table_${r.slug}`, val);
                       }
                     }}
                     placeholder="Enter Table # (e.g. 1, 2, Outdoor-A)"
@@ -1638,7 +1638,7 @@ export function MenuView({
                     onChange={(e) => {
                       const val = e.target.value;
                       setDinerName(val);
-                      if (typeof window !== "undefined") localStorage.setItem("menuly_diner_name", val);
+                      if (typeof window !== "undefined") localStorage.setItem("scanora_diner_name", val);
                     }}
                     placeholder="e.g. Rahul Sharma"
                     className="h-8 text-xs rounded-xl bg-card border-border placeholder:text-muted-foreground/60"
@@ -1659,7 +1659,7 @@ export function MenuView({
                       onChange={(e) => {
                         const val = e.target.value;
                         setDinerPhone(val);
-                        if (typeof window !== "undefined") localStorage.setItem("menuly_diner_phone", val);
+                        if (typeof window !== "undefined") localStorage.setItem("scanora_diner_phone", val);
                       }}
                       placeholder="98765 43210"
                       className="h-8 pl-8 text-xs rounded-xl bg-card border-border font-mono placeholder:text-muted-foreground/60"
@@ -1759,7 +1759,7 @@ export function MenuView({
         <DialogContent
           className={cn(
             "sm:max-w-md p-0 overflow-hidden rounded-3xl border-border bg-card",
-            isDark && "dark menuly-menu-dark bg-[#15181e] text-[#f3f4f6]"
+            isDark && "dark scanora-menu-dark bg-[#15181e] text-[#f3f4f6]"
           )}
         >
           {(() => {
@@ -2005,7 +2005,7 @@ export function MenuView({
         <DialogContent
           className={cn(
             "sm:max-w-md max-h-[88vh] overflow-y-auto rounded-3xl border-border bg-card p-5 sm:p-6 space-y-4",
-            isDark && "dark menuly-menu-dark bg-[#15181e] text-[#f3f4f6]"
+            isDark && "dark scanora-menu-dark bg-[#15181e] text-[#f3f4f6]"
           )}
         >
           <DialogHeader className="space-y-1.5 pb-2 border-b border-border/60 pr-14">
@@ -2138,7 +2138,7 @@ export function MenuView({
         <DialogContent
           className={cn(
             "sm:max-w-md rounded-3xl border-border bg-card p-5 sm:p-6 space-y-4",
-            isDark && "dark menuly-menu-dark bg-[#15181e] text-[#f3f4f6]"
+            isDark && "dark scanora-menu-dark bg-[#15181e] text-[#f3f4f6]"
           )}
         >
           <DialogHeader className="text-left space-y-1 pr-14">
@@ -2293,7 +2293,7 @@ export function MenuView({
         <DialogContent
           className={cn(
             "sm:max-w-sm rounded-3xl border-border bg-card p-6 text-center space-y-4",
-            isDark && "dark menuly-menu-dark bg-[#15181e] text-[#f3f4f6]"
+            isDark && "dark scanora-menu-dark bg-[#15181e] text-[#f3f4f6]"
           )}
         >
           <div className="size-12 rounded-full bg-orange-500/10 text-orange-600 mx-auto flex items-center justify-center font-bold">

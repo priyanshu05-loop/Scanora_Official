@@ -93,7 +93,7 @@ describe("Custom Authentication & Security Suite", () => {
     expect(email.subject).not.toContain("[Scanora]");
     expect(email.html).toContain("VERIFICATION CODE");
     expect(email.html).toContain("582910");
-    expect(email.html).toContain("menulyofficial@gmail.com");
+    expect(email.html).toContain("scanoraofficial@gmail.com");
   });
 
   it("checks email availability in real-time and fast-fails on duplicates", async () => {

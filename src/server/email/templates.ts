@@ -285,7 +285,7 @@ export function renderOtpEmail({
         </div>
         <p style="margin: 0 0 6px 0;">
           Sent by <b>Scanora</b> · Digital Dining &amp; QR Solutions<br>
-          Need assistance? Contact us at <a href="mailto:menulyofficial@gmail.com" style="color: #047857; font-weight: 600; text-decoration: none;">menulyofficial@gmail.com</a>
+          Need assistance? Contact us at <a href="mailto:scanoraofficial@gmail.com" style="color: #047857; font-weight: 600; text-decoration: none;">scanoraofficial@gmail.com</a>
         </p>
         <p style="margin: 0; opacity: 0.85;">
           &copy; ${new Date().getFullYear()} Scanora Technologies. All rights reserved.
@@ -317,7 +317,7 @@ Legal & Support Links:
 • Privacy Policy: ${privacyUrl}
 • Support: ${contactUrl}
 
-Contact Support: menulyofficial@gmail.com
+Contact Support: scanoraofficial@gmail.com
 © ${new Date().getFullYear()} Scanora Technologies. All rights reserved.
 `.trim();
 

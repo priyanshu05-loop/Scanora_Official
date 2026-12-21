@@ -16,9 +16,9 @@ export const Route = createFileRoute("/cookies")({
         property: "og:description",
         content: `Read the official Cookie and Local Storage Policy for ${APP_NAME}. Zero cross-site advertising cookies.`,
       },
-      { property: "og:url", content: "https://www.menulyindia.online/cookies" },
+      { property: "og:url", content: "https://scanora-official.vercel.app/cookies" },
     ],
-    links: [{ rel: "canonical", href: "https://www.menulyindia.online/cookies" }],
+    links: [{ rel: "canonical", href: "https://scanora-official.vercel.app/cookies" }],
   }),
   component: CookiePolicyPage,
 });
@@ -72,8 +72,8 @@ function CookiePolicyPage() {
               These cookies and storage items are fundamental to the operation and security of the website. Without them, you cannot log into your restaurant owner portal or access administrative controls.
             </p>
             <div className="rounded-xl border border-border/60 bg-background/60 p-3 text-[11px] font-mono space-y-1">
-              <p><code>menuly_token</code>: Secure session token verifying your authentication status.</p>
-              <p><code>menuly_user</code>: Caches basic owner details to reduce server load.</p>
+              <p><code>scanora_token</code>: Secure session token verifying your authentication status.</p>
+              <p><code>scanora_user</code>: Caches basic owner details to reduce server load.</p>
             </div>
           </div>
 
@@ -143,7 +143,7 @@ function CookiePolicyPage() {
             type="button"
             onClick={() => {
               if (typeof window !== "undefined") {
-                window.dispatchEvent(new Event("menuly-open-cookie-banner"));
+                window.dispatchEvent(new Event("scanora-open-cookie-banner"));
               }
             }}
             className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-primary-foreground shadow-soft hover:bg-primary/90 transition-all cursor-pointer whitespace-nowrap active:scale-95"

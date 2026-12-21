@@ -1,5 +1,6 @@
 import { prisma } from "../db";
 import { sanitizeText, sanitizePhone } from "../security/sanitize";
+import { sendWhatsAppOrderNotification, type OrderNotification } from "../whatsapp/sender";
 
 export type OrderStatus = "PENDING" | "PREPARING" | "SERVED" | "COMPLETED" | "CANCELLED";
 export type PaymentStatus = "UNPAID" | "PAID_AT_COUNTER" | "PAID_ONLINE";
@@ -61,7 +62,49 @@ function extractCancelReason(notes: string | null | undefined): string | null {
 
 function generateOrderNumber(): string {
   const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-  return `#MN-${randomSuffix}`;
+  return `#SC-${randomSuffix}`;
+}
+
+/**
+ * Fire-and-forget WhatsApp notifications for an order. Never throws and never delays the caller.
+ * - NEW_ORDER: restaurant (whatsapp || phone) gets the order, diner gets a confirmation.
+ * - STATUS_UPDATE: diner gets the new status.
+ */
+function notifyOrderByWhatsApp(
+  order: StoredOrder,
+  event: OrderNotification["event"],
+  restaurant?: { name?: string | null; phone?: string | null; whatsapp?: string | null } | null
+): void {
+  void (async () => {
+    let info = restaurant;
+    if (!info || (!info.name && event === "STATUS_UPDATE")) {
+      info = await prisma.restaurant
+        .findUnique({ where: { id: order.restaurantId }, select: { name: true, phone: true, whatsapp: true } })
+        .catch(() => null);
+    }
+    const base = {
+      event,
+      orderNumber: order.orderNumber,
+      restaurantName: info?.name || "Restaurant",
+      tableNumber: order.tableNumber,
+      status: order.status,
+      total: order.grandTotal,
+      items: order.items.map((i) => ({ name: i.name, quantity: i.quantity })),
+      customerName: order.customerName,
+      notes: order.notes,
+      cancelReason: order.cancelReason ?? null,
+    };
+
+    const sends: Promise<unknown>[] = [];
+    const ownerPhone = info?.whatsapp || info?.phone;
+    if (event === "NEW_ORDER" && ownerPhone) {
+      sends.push(sendWhatsAppOrderNotification({ ...base, phone: ownerPhone, recipient: "RESTAURANT" }));
+    }
+    if (order.customerPhone) {
+      sends.push(sendWhatsAppOrderNotification({ ...base, phone: order.customerPhone, recipient: "DINER" }));
+    }
+    await Promise.allSettled(sends);
+  })().catch((err) => console.warn("[Orders] WhatsApp notification error:", err));
 }
 
 export async function createOrder(params: CreateOrderParams): Promise<{
@@ -219,6 +262,8 @@ export async function createOrder(params: CreateOrderParams): Promise<{
   // Always keep in memory cache for sub-millisecond retrieval & real-time polling
   memoryOrders.set(orderRecord.id, orderRecord);
 
+  notifyOrderByWhatsApp(orderRecord, "NEW_ORDER", restaurant);
+
   return {
     success: true,
     status: 201,
@@ -359,6 +404,7 @@ export async function updateOrderStatus(params: UpdateOrderStatusParams): Promis
     return { success: false, status: 404, error: "Order not found." };
   }
 
+  const previousStatus = existing.status;
   const newStatus = status || existing.status;
   const newPaymentStatus = paymentStatus || existing.paymentStatus;
   const updatedAt = new Date().toISOString();
@@ -406,6 +452,10 @@ export async function updateOrderStatus(params: UpdateOrderStatusParams): Promis
     memoryOrders.set(existing.orderNumber, existing);
   } catch (err) {
     console.warn("[Orders] Database status update failed, updated in memory:", err);
+  }
+
+  if (status && newStatus !== previousStatus) {
+    notifyOrderByWhatsApp(existing, "STATUS_UPDATE");
   }
 
   return {

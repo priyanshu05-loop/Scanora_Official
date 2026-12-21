@@ -50,7 +50,7 @@ export const Route = createFileRoute("/restaurants/$slug")({
     const banner =
       loaderData?.coverUrl ||
       loaderData?.logoUrl ||
-      "https://www.menulyindia.online/assets/menuly-banner.png";
+      "https://scanora-official.vercel.app/assets/scanora-banner.png";
 
     return {
       meta: [
@@ -64,7 +64,7 @@ export const Route = createFileRoute("/restaurants/$slug")({
         { property: "og:site_name", content: "Scanora India" },
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
-        { property: "og:url", content: `https://www.menulyindia.online/restaurants/${slug}` },
+        { property: "og:url", content: `https://scanora-official.vercel.app/restaurants/${slug}` },
         { property: "og:image", content: banner },
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: title },
@@ -72,7 +72,7 @@ export const Route = createFileRoute("/restaurants/$slug")({
         { name: "twitter:image", content: banner },
       ],
       links: [
-        { rel: "canonical", href: `https://www.menulyindia.online/restaurants/${slug}` },
+        { rel: "canonical", href: `https://scanora-official.vercel.app/restaurants/${slug}` },
       ],
     };
   },
@@ -915,9 +915,9 @@ function RestaurantStorefrontPage() {
                 {
                   "@type": "Restaurant",
                   name: restaurant.name,
-                  url: `https://www.menulyindia.online/restaurants/${restaurant.slug}`,
-                  hasMenu: `https://www.menulyindia.online/menu/${restaurant.slug}`,
-                  image: restaurant.coverUrl || restaurant.logoUrl || "https://www.menulyindia.online/assets/menuly-banner.png",
+                  url: `https://scanora-official.vercel.app/restaurants/${restaurant.slug}`,
+                  hasMenu: `https://scanora-official.vercel.app/menu/${restaurant.slug}`,
+                  image: restaurant.coverUrl || restaurant.logoUrl || "https://scanora-official.vercel.app/assets/scanora-banner.png",
                   description: restaurant.description || `${restaurant.name} live QR digital menu powered by Scanora India.`,
                   servesCuisine: restaurant.isPureVeg ? "Pure Vegetarian Indian Cuisine" : "Multi-Cuisine Indian",
                   ...(restaurant.address
@@ -935,13 +935,13 @@ function RestaurantStorefrontPage() {
                 {
                   "@type": "BreadcrumbList",
                   itemListElement: [
-                    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.menulyindia.online/" },
-                    { "@type": "ListItem", position: 2, name: "Restaurants", item: "https://www.menulyindia.online/restaurants" },
+                    { "@type": "ListItem", position: 1, name: "Home", item: "https://scanora-official.vercel.app/" },
+                    { "@type": "ListItem", position: 2, name: "Restaurants", item: "https://scanora-official.vercel.app/restaurants" },
                     {
                       "@type": "ListItem",
                       position: 3,
                       name: restaurant.name,
-                      item: `https://www.menulyindia.online/restaurants/${restaurant.slug}`,
+                      item: `https://scanora-official.vercel.app/restaurants/${restaurant.slug}`,
                     },
                   ],
                 },

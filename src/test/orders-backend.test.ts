@@ -67,7 +67,7 @@ describe("Table-Wise Dine-In Order Engine & POS Suite", () => {
     const order = res.order!;
     createdOrderIds.push(order.id);
 
-    expect(order.orderNumber).toMatch(/^#MN-\d{4}$/);
+    expect(order.orderNumber).toMatch(/^#SC-\d{4}$/);
     expect(order.tableNumber).toBe("Table 4");
     expect(order.customerName).toBe("Aman Sharma");
     expect(order.totalItems).toBe(6);

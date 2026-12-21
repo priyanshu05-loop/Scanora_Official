@@ -100,9 +100,9 @@ function Support() {
 
     setIsSubmitting(true);
     try {
-      const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
-      const userStr = typeof window !== "undefined" ? localStorage.getItem("menuly_user") : null;
-      let ownerEmail = "partner@menulyindia.online";
+      const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
+      const userStr = typeof window !== "undefined" ? localStorage.getItem("scanora_user") : null;
+      let ownerEmail = "partner@scanora-official.vercel.app";
       try {
         if (userStr) {
           const u = JSON.parse(userStr);

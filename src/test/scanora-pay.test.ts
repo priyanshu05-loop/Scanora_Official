@@ -7,7 +7,7 @@ import {
   buildKotakDirectUpiUri,
   PHONEPE_SANDBOX_MID,
   PHONEPE_SANDBOX_SALT_KEY,
-} from "../server/payments/menuly-pay";
+} from "../server/payments/scanora-pay";
 
 describe("ScanoraPay In-House Native UPI Payment Gateway Suite", () => {
   it("calculates correct PhonePe SHA256 checksum for initiate payment", () => {

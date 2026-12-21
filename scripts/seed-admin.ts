@@ -1,6 +1,6 @@
 
 /**
- * Menuly — Secure Super Admin Seed Script
+ * Scanora — Secure Super Admin Seed Script
  * Run with: npm run seed:admin
  */
 
@@ -29,7 +29,7 @@ async function main() {
   }
 
   console.log("==================================================");
-  console.log("Menuly Super Admin Provisioning");
+  console.log("Scanora Super Admin Provisioning");
   console.log("==================================================");
   console.log(`Target Email: ${email}`);
 

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/shipping")({
       },
     ],
     links: [
-      { rel: "canonical", href: "https://www.menulyindia.online/shipping" },
+      { rel: "canonical", href: "https://scanora-official.vercel.app/shipping" },
     ],
   }),
   component: ShippingPolicyPage,

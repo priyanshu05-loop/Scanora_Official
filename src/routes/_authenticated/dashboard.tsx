@@ -69,7 +69,7 @@ interface OrderStatsData {
 
 async function fetchOrderStats(): Promise<OrderStatsData | null> {
   if (typeof window === "undefined") return null;
-  const token = localStorage.getItem("menuly_token");
+  const token = localStorage.getItem("scanora_token");
   try {
     const res = await fetch("/api/restaurant/orders/stats", {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -178,8 +178,8 @@ function Dashboard() {
 
   const isSuperAdmin = typeof window !== "undefined" && (() => {
     try {
-      const u = JSON.parse(localStorage.getItem("menuly_user") || "{}");
-      return u?.role === "SUPER_ADMIN" || u?.email === "menulyofficial@gmail.com";
+      const u = JSON.parse(localStorage.getItem("scanora_user") || "{}");
+      return u?.role === "SUPER_ADMIN" || u?.email === "scanoraofficial@gmail.com";
     } catch {
       return false;
     }
@@ -221,7 +221,7 @@ function Dashboard() {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
               <Button asChild variant="destructive" className="gap-2 rounded-xl">
-                <a href="mailto:menulyofficial@gmail.com">
+                <a href="mailto:scanoraofficial@gmail.com">
                   <Mail className="size-4" />
                   Contact Support
                 </a>
@@ -270,7 +270,7 @@ function Dashboard() {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
               <Button asChild className="gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white">
-                <a href="mailto:menulyofficial@gmail.com">
+                <a href="mailto:scanoraofficial@gmail.com">
                   <Mail className="size-4" />
                   Appeal Suspension
                 </a>

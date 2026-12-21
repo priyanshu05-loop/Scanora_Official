@@ -30,7 +30,7 @@ describe("Scanora Comprehensive Security Audit & Hardening Tests", () => {
 
       // Legitimate HTTP/HTTPS and compressed data URLs must pass
       expect(sanitizeUrl("https://images.unsplash.com/photo-paneer")).toBe("https://images.unsplash.com/photo-paneer");
-      expect(sanitizeUrl("http://cdn.menuly.app/badge.png")).toBe("http://cdn.menuly.app/badge.png");
+      expect(sanitizeUrl("http://cdn.scanora.app/badge.png")).toBe("http://cdn.scanora.app/badge.png");
       expect(sanitizeUrl("/icons/apple-touch-icon.png")).toBe("/icons/apple-touch-icon.png");
       expect(sanitizeUrl("data:image/webp;base64,UklGRmYAAABXRUJQVlA4...==")).toBe("data:image/webp;base64,UklGRmYAAABXRUJQVlA4...==");
     });

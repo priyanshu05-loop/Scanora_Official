@@ -3,7 +3,7 @@ import { isDemoMode } from "./restaurant";
 
 function isDemoSession(): boolean {
   if (typeof window === "undefined") return false;
-  return isDemoMode() && !localStorage.getItem("menuly_token");
+  return isDemoMode() && !localStorage.getItem("scanora_token");
 }
 
 export interface RestaurantTable {
@@ -115,13 +115,13 @@ export async function recordQRScan(data: {
 
   try {
     // 1. Update local storage analytics for instant preview
-    const key = `menuly_scans_${data.restaurantId || data.slug || "demo"}`;
+    const key = `scanora_scans_${data.restaurantId || data.slug || "demo"}`;
     const curScans = Number(localStorage.getItem(key) || "0") + 1;
     localStorage.setItem(key, String(curScans));
 
     // If table number present, update table counter
     if (data.tableNumber) {
-      const tableKey = `menuly_table_scans_${data.restaurantId}_${data.tableNumber}`;
+      const tableKey = `scanora_table_scans_${data.restaurantId}_${data.tableNumber}`;
       const curTableScans = Number(localStorage.getItem(tableKey) || "0") + 1;
       localStorage.setItem(tableKey, String(curTableScans));
     }
@@ -141,7 +141,7 @@ export async function recordQRScan(data: {
 
 function getAuthHeader(): Record<string, string> {
   if (typeof window === "undefined") return {};
-  const token = localStorage.getItem("menuly_token");
+  const token = localStorage.getItem("scanora_token");
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
@@ -151,7 +151,7 @@ function getAuthHeader(): Record<string, string> {
 export async function getRestaurantTables(restaurantId: string): Promise<RestaurantTable[]> {
   if (typeof window === "undefined") return [];
 
-  const token = localStorage.getItem("menuly_token");
+  const token = localStorage.getItem("scanora_token");
   if (token) {
     try {
       const res = await fetch("/api/restaurant/tables", { headers: getAuthHeader() });
@@ -185,7 +185,7 @@ export async function saveRestaurantTable(
   tableNumber: string,
   label?: string
 ): Promise<RestaurantTable> {
-  const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+  const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
   if (token) {
     const res = await fetch("/api/restaurant/tables/save", {
       method: "POST",
@@ -217,7 +217,7 @@ export async function saveRestaurantTable(
  * Delete a Table
  */
 export async function deleteRestaurantTable(restaurantId: string, tableId: string): Promise<void> {
-  const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+  const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
   if (token) {
     const res = await fetch("/api/restaurant/tables/delete", {
       method: "POST",
@@ -242,7 +242,7 @@ export async function bulkGenerateTables(
   start: number = 1,
   count: number = 10
 ): Promise<RestaurantTable[]> {
-  const token = typeof window !== "undefined" ? localStorage.getItem("menuly_token") : null;
+  const token = typeof window !== "undefined" ? localStorage.getItem("scanora_token") : null;
   if (token) {
     const res = await fetch("/api/restaurant/tables/bulk", {
       method: "POST",

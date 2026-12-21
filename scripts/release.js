@@ -11,7 +11,7 @@ const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
 const version = pkg.version || "1.2.0";
 
 console.log(`\n========================================`);
-console.log(`🚀 Menuly Deployment & Release Manager (v${version})`);
+console.log(`🚀 Scanora Deployment & Release Manager (v${version})`);
 console.log(`========================================\n`);
 
 try {

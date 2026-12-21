@@ -20,7 +20,7 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
   const cleanupOrderIds: string[] = [];
 
   beforeAll(async () => {
-    const email = "vitest-integration@menuly.test";
+    const email = "vitest-integration@scanora.test";
     let user = await prisma.user.findUnique({
       where: { email },
       select: { id: true, email: true, role: true, fullName: true },
@@ -45,7 +45,7 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
     });
     otherUserToken = signAccessToken({
       userId: "other-vitest-user-id",
-      email: "other@menuly.test",
+      email: "other@scanora.test",
       role: "RESTAURANT_OWNER",
       fullName: "Other User",
     });
@@ -65,6 +65,8 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
         select: { id: true },
       });
     }
+    // The fixture restaurant may pre-date this test user (e.g. after a rename); make sure it is ours.
+    await prisma.restaurant.update({ where: { id: rest.id }, data: { ownerId: user.id } });
     testRestId = rest.id;
   });
 
@@ -91,7 +93,7 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
     });
 
     it("enforces strict CORS origin allowlist on sensitive endpoints", async () => {
-      const req = new Request("https://www.menulyindia.online/api/auth/login", {
+      const req = new Request("https://scanora-official.vercel.app/api/auth/login", {
         method: "OPTIONS",
         headers: { Origin: "https://malicious-third-party.vercel.app" },
       });
@@ -99,12 +101,12 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
       expect(res).not.toBeNull();
       expect(res!.headers.get("Access-Control-Allow-Origin")).toBeNull();
 
-      const allowedReq = new Request("https://www.menulyindia.online/api/auth/login", {
+      const allowedReq = new Request("https://scanora-official.vercel.app/api/auth/login", {
         method: "OPTIONS",
-        headers: { Origin: "https://www.menulyindia.online" },
+        headers: { Origin: "https://scanora-official.vercel.app" },
       });
       const allowedRes = await handleApiRoute(allowedReq);
-      expect(allowedRes!.headers.get("Access-Control-Allow-Origin")).toBe("https://www.menulyindia.online");
+      expect(allowedRes!.headers.get("Access-Control-Allow-Origin")).toBe("https://scanora-official.vercel.app");
     });
 
     it("blocks demoEmail Google auth bypass when NODE_ENV=production or targeting admin", async () => {
@@ -112,10 +114,10 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
       try {
         process.env["NODE_ENV"] = "production";
         const res = await handleApiRoute(
-          new Request("https://www.menulyindia.online/api/auth/google", {
+          new Request("https://scanora-official.vercel.app/api/auth/google", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ demoEmail: "victim@menuly.test" }),
+            body: JSON.stringify({ demoEmail: "victim@scanora.test" }),
           })
         );
         expect(res).not.toBeNull();
@@ -127,12 +129,12 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
       // Even outside production, demoEmail cannot target SUPER_ADMIN_EMAIL
       const prevAdmin = process.env["SUPER_ADMIN_EMAIL"];
       try {
-        process.env["SUPER_ADMIN_EMAIL"] = "boss-admin@menuly.test";
+        process.env["SUPER_ADMIN_EMAIL"] = "boss-admin@scanora.test";
         const adminAttempt = await handleApiRoute(
-          new Request("https://www.menulyindia.online/api/auth/google", {
+          new Request("https://scanora-official.vercel.app/api/auth/google", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ demoEmail: "boss-admin@menuly.test" }),
+            body: JSON.stringify({ demoEmail: "boss-admin@scanora.test" }),
           })
         );
         if (!process.env["GOOGLE_CLIENT_ID"]) {
@@ -146,7 +148,7 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
 
     it("rejects unauthenticated bank-webhook calls and enforces payment session ownership (IDOR protection)", async () => {
       const webhookRes = await handleApiRoute(
-        new Request("https://www.menulyindia.online/api/shop/payments/bank-webhook", {
+        new Request("https://scanora-official.vercel.app/api/shop/payments/bank-webhook", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ amount: 499.01, utr: "123456789012" }),
@@ -155,7 +157,7 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
       expect(webhookRes!.status).toBe(401);
 
       const statusUnauth = await handleApiRoute(
-        new Request("https://www.menulyindia.online/api/shop/payments/status?sessionId=fake_sess")
+        new Request("https://scanora-official.vercel.app/api/shop/payments/status?sessionId=fake_sess")
       );
       expect(statusUnauth!.status).toBe(401);
 
@@ -167,14 +169,14 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
       });
 
       const idorRes = await handleApiRoute(
-        new Request(`https://www.menulyindia.online/api/shop/payments/status?sessionId=${session.id}`, {
+        new Request(`https://scanora-official.vercel.app/api/shop/payments/status?sessionId=${session.id}`, {
           headers: { Authorization: `Bearer ${otherUserToken}` },
         })
       );
       expect(idorRes!.status).toBe(403);
 
       const ownerRes = await handleApiRoute(
-        new Request(`https://www.menulyindia.online/api/shop/payments/status?sessionId=${session.id}`, {
+        new Request(`https://scanora-official.vercel.app/api/shop/payments/status?sessionId=${session.id}`, {
           headers: { Authorization: `Bearer ${testUserToken}` },
         })
       );
@@ -184,7 +186,7 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
     it("rejects oversized AI scan payloads and supports authenticated menu backup restoration", async () => {
       const giantPayload = "A".repeat(8 * 1024 * 1024 + 10);
       const scanRes = await handleApiRoute(
-        new Request("https://www.menulyindia.online/api/restaurant/ai-menu/scan", {
+        new Request("https://scanora-official.vercel.app/api/restaurant/ai-menu/scan", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -196,7 +198,7 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
       expect(scanRes!.status).toBe(413);
 
       const unauthRestore = await handleApiRoute(
-        new Request("https://www.menulyindia.online/api/restaurant/restore-backup", {
+        new Request("https://scanora-official.vercel.app/api/restaurant/restore-backup", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ categories: [] }),
@@ -205,7 +207,7 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
       expect(unauthRestore!.status).toBe(401);
 
       const badRestore = await handleApiRoute(
-        new Request("https://www.menulyindia.online/api/restaurant/restore-backup", {
+        new Request("https://scanora-official.vercel.app/api/restaurant/restore-backup", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -217,7 +219,7 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
       expect(badRestore!.status).toBe(400);
 
       const goodRestore = await handleApiRoute(
-        new Request("https://www.menulyindia.online/api/restaurant/restore-backup", {
+        new Request("https://scanora-official.vercel.app/api/restaurant/restore-backup", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -296,7 +298,7 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
 
       // Unauthenticated order tracking must mask phone number
       const trackRes = await handleApiRoute(
-        new Request(`https://www.menulyindia.online/api/orders/track?orderId=${encodeURIComponent(tamperedRes.order!.id)}`)
+        new Request(`https://scanora-official.vercel.app/api/orders/track?orderId=${encodeURIComponent(tamperedRes.order!.id)}`)
       );
       expect(trackRes!.status).toBe(200);
       const trackJson = await trackRes!.json();
@@ -317,13 +319,13 @@ describe("Scanora Integration, Security, SEO & Responsive UI Suite", () => {
     it("serves valid XML from /sitemap.xml with security headers and excludes admin routes", async () => {
       const xml = await generateDynamicSitemapXml();
       expect(xml).toContain("<urlset");
-      expect(xml).toContain("https://www.menulyindia.online/shop</loc>");
-      expect(xml).toContain("https://www.menulyindia.online/restaurants</loc>");
+      expect(xml).toContain("https://scanora-official.vercel.app/shop</loc>");
+      expect(xml).toContain("https://scanora-official.vercel.app/restaurants</loc>");
       expect(xml).not.toContain("/admin</loc>");
       expect(xml).not.toContain("/dashboard</loc>");
 
       const res = await serverHandler.fetch(
-        new Request("https://www.menulyindia.online/sitemap.xml"),
+        new Request("https://scanora-official.vercel.app/sitemap.xml"),
         {},
         {}
       );
