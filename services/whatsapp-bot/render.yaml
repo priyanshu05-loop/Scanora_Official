@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: scanora-whatsapp-bot
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: services/whatsapp-bot
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /ping
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: API_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SITE_URL
+        value: https://scanora-official.vercel.app
+      - key: AUTO_REPLY
+        value: "true"

@@ -1,58 +1,102 @@
-# 🚀 Menuly WhatsApp Bot — Render 24/7 Deployment Guide
+# Scanora WhatsApp Bot: Deploy on Render
 
-This microservice runs Menuly's official WhatsApp OTP Verification Gateway using Baileys WebSockets.
-It includes **Anti-Sleep Self-Pinging** and **Automated Supabase Session Persistence** so it never goes to sleep and never loses its login session.
+A small Node service that links one WhatsApp number (by QR code) and sends:
+
+- **OTP codes** for signup, login and password reset (`POST /send-otp`)
+- **Order messages**: new order to the restaurant, and order placed / status changes to the diner (`POST /notify-order`)
+- **Auto-replies** to people who message the number with "hi", "menu" or "help" (once per person every 6 hours)
+
+It also has a password-protected **admin dashboard** at `/admin` for scanning the QR code and checking status.
+
+> It uses Baileys (WhatsApp Web protocol), which WhatsApp does not officially support. Use a dedicated number, not your personal one, and avoid bulk messaging.
 
 ---
 
-## 📋 Steps to Deploy on Render (100% Free)
+## 1. Generate a secret
 
-### Step 1: Push Code to GitHub
-Ensure you have committed and pushed the latest code to your GitHub repository:
 ```bash
-git push
+openssl rand -hex 32
 ```
 
-### Step 2: Create Web Service on Render
-1. Open [dashboard.render.com](https://dashboard.render.com) and log in with your GitHub account.
-2. Click **New +** at the top right and select **Web Service**.
-3. Select **"Build and deploy from a Git repository"** and choose your `menuly` repository.
-4. Configure the settings:
-   - **Name**: `menuly-whatsapp-bot`
-   - **Region**: `Singapore` (Fastest for India) or `Frankfurt`
-   - **Branch**: `main`
-   - **Root Directory**: `services/whatsapp-bot`  *(IMPORTANT!)*
-   - **Runtime**: `Node`
-   - **Build Command**: `npm install`
-   - **Start Command**: `npm start`
-   - **Instance Type**: **Free** ($0 / month)
+Use this value as `API_SECRET` on Render **and** as `WHATSAPP_BOT_SECRET` in the web app. It is also the dashboard password.
 
-### Step 3: Add Environment Variables in Render
-Scroll down to the **Environment Variables** section and add:
+## 2. Create the service on Render
 
-| Key | Value | Purpose |
-| :--- | :--- | :--- |
-| `DATABASE_URL` | *(Paste your Supabase Connection String from your .env)* | Auto-syncs WhatsApp session so you never have to scan QR again! |
-| `API_SECRET` | `menuly-whatsapp-secret-2026` | Protects the `/send-otp` endpoint from unauthorized access |
-| `PORT` | `8000` | Port for the HTTP server |
+Option A, Blueprint: In Render choose **New → Blueprint**, pick this repo and set **Blueprint Path** to `services/whatsapp-bot/render.yaml`. Render asks for the `API_SECRET` and `DATABASE_URL` values.
 
-*(Render automatically injects `RENDER_EXTERNAL_URL`, which activates the built-in 10-minute Anti-Sleep self-pinger).*
+Option B, manual: **New → Web Service**, pick this repo, then:
 
-### Step 4: Click "Create Web Service"
-Render will build the service in ~1 minute. Once live, you will get a URL like:
-`https://menuly-whatsapp-bot.onrender.com`
+| Setting | Value |
+|---|---|
+| Name | `scanora-whatsapp-bot` |
+| Region | Singapore |
+| Root Directory | `services/whatsapp-bot` |
+| Runtime | Node |
+| Build Command | `npm install --omit=dev` |
+| Start Command | `npm start` |
+| Instance Type | Free |
+
+## 3. Environment variables (Render)
+
+| Key | Value |
+|---|---|
+| `API_SECRET` | the secret from step 1 |
+| `DATABASE_URL` | your Supabase connection string (same as the web app's `DIRECT_URL`) |
+| `SITE_URL` | `https://scanora-official.vercel.app` |
+| `NODE_VERSION` | `22` |
+
+`DATABASE_URL` lets the bot back up its WhatsApp login to the `platform_settings` table (key `scanora_whatsapp_session`), so redeploys don't need a new QR scan. Render sets `RENDER_EXTERNAL_URL` itself, which turns on a 10-minute keep-alive ping.
+
+## 4. Link the WhatsApp number
+
+1. Open `https://scanora-whatsapp-bot.onrender.com/admin` (use your real Render URL).
+2. Sign in with the `API_SECRET`.
+3. On the phone: **WhatsApp → Settings → Linked devices → Link a device**, then scan the QR.
+4. The dashboard shows **Connected**.
+
+To switch numbers, use **Unlink & relink number** on the dashboard.
+
+## 5. Connect the web app (Vercel + local `.env`)
+
+```ini
+WHATSAPP_BOT_URL="https://scanora-whatsapp-bot.onrender.com"
+WHATSAPP_BOT_SECRET="<same value as API_SECRET>"
+```
+
+Redeploy on Vercel after changing these.
 
 ---
 
-## 🔗 Step 5: Connect to Menuly Website on Vercel
+## Run locally
 
-1. Open your Vercel Project Dashboard (`menuly`).
-2. Go to **Settings** > **Environment Variables**.
-3. Add:
-   - **Key**: `WHATSAPP_BOT_URL`
-   - **Value**: `https://menuly-whatsapp-bot.onrender.com`  *(Your Render URL)*
-   - **Key**: `WHATSAPP_BOT_SECRET`
-   - **Value**: `menuly-whatsapp-secret-2026`
-4. Redeploy Vercel or trigger a new build.
+```bash
+cd services/whatsapp-bot
+cp .env.example .env      # fill in API_SECRET (and DATABASE_URL if you want backup)
+npm install
+npm start                 # http://localhost:8000/admin
+```
 
-**Done!** Now any user registering or requesting verification codes will receive their OTP directly on WhatsApp in <1 second!
+Test (replace the secret and number):
+
+```bash
+curl -X POST http://localhost:8000/send-otp \
+  -H "Content-Type: application/json" -H "x-api-key: $API_SECRET" \
+  -d '{"phone":"9XXXXXXXXX","otp":"123456","type":"SIGNUP"}'
+
+curl -X POST http://localhost:8000/notify-order \
+  -H "Content-Type: application/json" -H "x-api-key: $API_SECRET" \
+  -d '{"phone":"9XXXXXXXXX","recipient":"DINER","event":"NEW_ORDER","orderNumber":"#SC-1234","restaurantName":"Demo Cafe","tableNumber":"5","status":"PENDING","total":420,"items":[{"name":"Masala Dosa","quantity":2}]}'
+```
+
+## API reference
+
+All `POST` endpoints and `/status` need the header `x-api-key: <API_SECRET>`.
+
+| Method | Path | Body / notes |
+|---|---|---|
+| GET | `/ping` | Returns `pong` (health check) |
+| GET | `/` | Public `{ status, connected }` |
+| GET | `/status` | Connection, masked number, uptime, send counters |
+| POST | `/send-otp` | `{ phone, otp, type: SIGNUP \| LOGIN \| PASSWORD_RESET }` |
+| POST | `/notify-order` | `{ phone, recipient: RESTAURANT \| DINER, event: NEW_ORDER \| STATUS_UPDATE, orderNumber, restaurantName, tableNumber, status, total, items[], customerName?, notes?, cancelReason? }` |
+| GET | `/admin` | Dashboard (login with `API_SECRET`) |
