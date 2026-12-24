@@ -2,6 +2,8 @@
   "name": "scanora-whatsapp-bot",
   "version": "2.0.0",
   "private": true,
+  "author": "Priyanshu, Scanora",
+  "license": "UNLICENSED",
   "description": "Scanora WhatsApp gateway: OTPs, order notifications, auto-replies and an admin QR dashboard (Baileys)",
   "type": "module",
   "main": "src/index.mjs",
